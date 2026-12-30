@@ -1,0 +1,10 @@
+[package]
+name = "dinput-stub"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Stand-in DINPUT.dll for unattended tests: logs calls and plays input from a file"
+
+[lib]
+name = "dinput"
+crate-type = ["cdylib"]

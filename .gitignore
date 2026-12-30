@@ -1,0 +1,12 @@
+/target/
+/game-data/
+
+# Game files and Interplay's script source never go in this repo.
+*.[iI][nN][tT]
+*.[dD][aA][tT]
+*.[sS][sS][lL]
+*.[sS][sS][iI]
+*.[sS][sS][wW]
+*.[eE][xX][eE]
+*.[dD][lL][lL]
+*.[zZ][iI][pP]

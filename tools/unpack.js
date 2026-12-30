@@ -1,0 +1,5 @@
+// node unpack.js <game folder> <archive, e.g. DATA.DAT> <file name> <out> : takes one file out of a game archive
+const fs=require('fs');const [,,G,A,N,O]=process.argv;const b=fs.readFileSync(G+'/'+A);let p=0;const u=()=>{const v=b.readUInt32BE(p);p+=4;return v},s=()=>{const l=b[p++];const r=b.toString('latin1',p,p+l);p+=l;return r};
+const n=u();u();u();u();const d=[];for(let i=0;i<n;i++)d.push(s());for(const x of d){const c=u();u();u();u();for(let i=0;i<c;i++){const nm=s(),a=u(),o=u(),z=u(),pk=u();if(nm.toLowerCase()===N.toLowerCase()){let r;if(a!==0x40)r=b.subarray(o,o+z);else{const out=[];let q=o,e=o+pk;while(q<e){let L=b.readInt16BE(q);q+=2;if(L===0)break;if(L<0){for(let k=0;k<-L;k++)out.push(b[q++]);continue}
+const E=q+L,w=Buffer.alloc(4096,0x20);let r1=4078;while(q<E){let f=b[q++];for(let k=0;k<8&&q<E;k++,f>>=1){if(f&1){const c1=b[q++];out.push(c1);w[r1]=c1;r1=r1+1&4095}else{let y=b[q++];const h=b[q++];y|=(h&0xf0)<<4;const len=(h&15)+3;for(let m=0;m<len;m++){const c1=w[y+m&4095];out.push(c1);w[r1]=c1;r1=r1+1&4095}}}}}r=Buffer.from(out)}
+fs.writeFileSync(O,r);console.log(x,nm,'size',z,'got',r.length,'flag',a.toString(16));process.exit()}}}

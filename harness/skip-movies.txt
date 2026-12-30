@@ -1,0 +1,6 @@
+wait 14
+tap 0x01
+wait 8
+tap 0x01
+wait 4
+tap 0x01

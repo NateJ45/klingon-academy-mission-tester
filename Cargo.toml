@@ -1,0 +1,11 @@
+[package]
+name = "ka-tools"
+version = "0.1.0"
+edition = "2024"
+license = "MIT"
+description = "Tests Klingon Academy missions in the real game with nobody playing"
+
+[dependencies]
+
+[workspace]
+members = ["dinput-stub"]

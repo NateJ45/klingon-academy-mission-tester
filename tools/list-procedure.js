@@ -1,0 +1,7 @@
+// node list-procedure.js <script.int> -l | <procedure names...> : lists what a compiled script holds
+const fs=require('fs');const b=fs.readFileSync(process.argv[2]);const n=b.readUInt32BE(42),P=46+n*24,isz=b.readUInt32BE(P);const tab=(P0,sz)=>{const id={};let q=P0+4;while(q<P0+4+sz){const l=b.readUInt16BE(q);if(!l||l===0xffff)break;id[q+2-P0]=b.toString('latin1',q+2,q+2+l).replace(/\0+$/,'');q+=2+l}return id};
+const id=tab(P,isz);const SP=P+4+isz+4;const ssz=b.readUInt32BE(SP);const st=ssz===0xffffffff?{}:tab(SP,ssz);
+let nm={};try{nm=JSON.parse(fs.readFileSync('opnames.json'))}catch{}
+const pr=[];for(let i=0;i<n;i++)pr.push({i,n:id[b.readUInt32BE(46+i*24)],fl:b.readUInt32BE(46+i*24+4),o:b.readUInt32BE(46+i*24+16),na:b.readUInt32BE(46+i*24+20)});const s=pr.filter(x=>x.o).sort((a,c)=>a.o-c.o);
+if(process.argv[3]==='-l'){console.log(pr.map(x=>x.i+':'+x.n+(x.fl?'/'+x.fl:'')).join(' '));process.exit()}
+for(const w of process.argv.slice(3)){const i=s.findIndex(x=>x.n?.toLowerCase()===w.toLowerCase());if(i<0){console.log(w,'none');continue}const e=s[i+1]?.o||b.length;let p=s[i].o,L=[];while(p<e){const at=p,op=b.readUInt16BE(p);p+=2;let t;if(op===0xc001){const v=b.readUInt32BE(p);p+=4;t='i'+v+((v<n)?'{'+pr[v].n+'}':'')}else if(op===0x9001||op===0x9801){const v=b.readUInt32BE(p);p+=4;t=(op===0x9801?'S"'+(st[v]??v):'V"'+(id[v]??v))+'"'}else if(op===0xa001){t='f'+b.readFloatBE(p);p+=4}else t=nm[op.toString(16)]||op.toString(16);L.push(t)}console.log('\n### '+w+' args '+s[i].na+'\n'+L.join(' '))}

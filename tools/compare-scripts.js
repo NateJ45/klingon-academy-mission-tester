@@ -1,0 +1,9 @@
+// node compare-scripts.js <rebuilt.int> <shipped.int> : shows which procedures differ
+const fs=require('fs');const load=f=>{const b=fs.readFileSync(f);const n=b.readUInt32BE(42),P=46+n*24,isz=b.readUInt32BE(P);const tb=(base,size)=>{const m={};let q=base+4;const e=q+size;while(q<e){const l=b.readUInt16BE(q);if(!l||l===0xffff)break;m[q+2-base]=b.toString('latin1',q+2,q+2+l).replace(/\0+$/,'');q+=2+l}return m};
+const id=tb(P,isz);let sb=0,st={};for(const o of [4,8]){const q=P+isz+o,z=b.readUInt32BE(q);if(z>0&&z<b.length){const t=tb(q,z);if(Object.keys(t).length>5){st=t;sb=q;break}}}
+const pr=[];for(let i=0;i<n;i++)pr.push({n:id[b.readUInt32BE(46+i*24)],o:b.readUInt32BE(46+i*24+16)});const s=pr.filter(x=>x.o).sort((a,b)=>a.o-b.o);
+const body={};s.forEach((x,i)=>{const e=i+1<s.length?s[i+1].o:b.length;const L=[];let q=x.o;while(q+1<e){const op=b.readUInt16BE(q);q+=2;if([0xc001,0xa001,0x9001,0x9801].includes(op)&&q+4<=e){const v=b.readUInt32BE(q);q+=4;
+ L.push(op===0xc001?(v>=x.o&&v<=e?'L+'+(v-x.o):'i'+v):op===0xa001?'f'+b.readFloatBE(q-4):(st[v]!==undefined&&op===0x9001?'"'+st[v]+'"':'n'+(id[v]??v)))}else L.push(op.toString(16))}body[x.n]=L});return {b,st,body}};
+const A=load(process.argv[2]),B=load(process.argv[3]);const sa=new Set(Object.values(A.st)),sb=new Set(Object.values(B.st));
+console.log('strings only in rebuilt',[...sa].filter(x=>!sb.has(x)));console.log('strings only in shipped',[...sb].filter(x=>!sa.has(x)));
+let k=0;for(const n of new Set([...Object.keys(A.body),...Object.keys(B.body)])){const a=A.body[n]||[],c=B.body[n]||[];if(a.join(' ')===c.join(' '))continue;if(++k>12)continue;let i=0;while(a[i]===c[i])i++;console.log('PROC',n,'len',a.length,c.length,'\n  rebuilt:',a.slice(Math.max(0,i-6),i+8).join(' '),'\n  shipped:',c.slice(Math.max(0,i-6),i+8).join(' '))}console.log('procedures that differ',k);
