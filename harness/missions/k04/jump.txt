@@ -1,0 +1,119 @@
+//////////////////////////////////////////////////////////////////////// 
+// AUTOMATIC TEST DRIVER (not part of the game) 
+//////////////////////////////////////////////////////////////////////// 
+variable Test_iLeg := 0;
+variable Test_iWait := 0;
+variable Test_bEarly := FALSE;
+variable Test_strGoal := "";
+variable Test_X := 0;
+variable Test_Y := 0;
+variable Test_Z := 0;
+
+procedure Test_Say(variable strText) begin
+   debug("KATEST " + strText + " | system=" + strCurrentSystem + " obj01=" + obj01 + " obj02=" + obj02 + " obj03=" + obj03 + " obj05=" + obj05 + " obj06=" + obj06 + " obj08=" + obj08 + " call=" + System04_PlayerReceivedDistressCall_Complete + " noanswer=" + System04_PlayerDidNotRespond + " warppower=" + GetShipPower(hPlayerShip, "Warp"));
+end
+
+procedure Test_KillEnemies begin
+   variable hShip;
+   variable lCount := 0;
+   hShip := ShipFindFirst("????????");
+   while (hShip != 0) do begin
+      if (validShipHandle(hShip)) then begin
+         if (hShip != hPlayerShip) then begin
+            if (GetSystemName(hShip) == GetSystemName(hPlayerShip)) then begin
+               if (Ship_Relationship(hShip, hPlayerShip) == 2) and (shipGetStatus(shipGetIndex(hShip)) == 3) then begin
+                  debug("KATEST destroying " + shipGetName(hShip));
+                  shipWarpCoreBreach(hShip, 1.0, 0);
+                  lCount += 1;
+               end
+            end
+         end
+      end
+      hShip := ShipFindNext(hShip, "????????");
+   end
+   return lCount;
+end
+procedure Test_Warp(variable strSystem, variable x, variable y, variable z) begin
+   call Test_Say("warp to " + strSystem);
+   Test_strGoal := strSystem;
+   Test_X := x;
+   Test_Y := y;
+   Test_Z := z;
+   SetWarpName(hPlayerShip, strSystem, -1);
+   if (ValidShipHandle(hPlayerShip)) then AICommandWith5Arg("WarpToLocationInAnotherSystem", hPlayerShip, strSystem, x, y, z);
+end
+
+procedure Test_Go(variable iLeg) begin
+   Test_iLeg := iLeg;
+   Test_iWait := 0;
+end
+
+procedure Test_Tick begin
+   variable lKilled := 0;
+   Test_iWait += 1;
+   if (not validShipHandle(hPlayerShip)) then begin
+      debug("KATEST DONE player ship lost");
+      return;
+   end
+   if ((Test_iWait % 5) == 1) then call Test_Say("leg " + Test_iLeg + " tick " + Test_iWait);
+   // the warp drive may not be ready yet: ask again, as a player would
+   if (Test_strGoal != "") then begin
+      if ((Test_iWait % 6) == 1) then AICommandWith2Arg("LoadPowerMacro", hPlayerShip, 7);
+      if (strCurrentSystem == Test_strGoal) then Test_strGoal := "";
+      else if ((Test_iWait % 6) == 0) then call Test_Warp(Test_strGoal, Test_X, Test_Y, Test_Z);
+   end
+   if (Test_iLeg == 0) then begin
+      ShipSetInvulnerable(hPlayerShip, TRUE);
+      AICommandWith2Arg("LoadPowerMacro", hPlayerShip, 7);
+      obj01 := 2;
+      obj02 := 2;
+      debug("KATEST warp: jump to Bernard, speed is " + GetGameSpeed);
+      MoveTo(hPlayerShip, "Bernard", -1);
+      MoveObject(hPlayerShip, -2783479, 600, 11961989);
+      call Test_Go(2);
+   end
+   else if (Test_iLeg == 2) then begin
+      if (Test_iWait == 4) then begin
+         SetGameSpeed(8.0);
+         debug("KATEST warp: speed is now " + GetGameSpeed + " system=" + strCurrentSystem);
+      end
+      if (Test_iWait > 4) and (strCurrentSystem == "Bernard") then call Test_Go(3);
+      if (Test_iWait > 20) then begin
+         debug("KATEST DONE never entered Bernard");
+         return;
+      end
+   end
+   else if (Test_iLeg == 3) then begin
+      if (Test_bEarly == FALSE) and (strCurrentSystem == "Bernard") and (System04_PlayerReceivedDistressCall == FALSE) then begin
+         Test_bEarly := TRUE;
+         call Test_Say("hailing the fleet EARLY");
+         call System04_OnPlayerUseComm(ShipFindByIndex("1111" + "1001"), 2);
+      end
+      if (System04_PlayerReceivedDistressCall_Complete) then begin
+         call Test_Say("hailing the fleet after the call");
+         call System04_OnPlayerUseComm(ShipFindByIndex("1111" + "1001"), 2);
+         call Test_Go(4);
+      end
+   end
+   else if (Test_iLeg == 4) then begin
+      if (Test_iWait == 2) then call Test_Warp("Halsey", 3010296, 145723, 2489233);
+      if (strCurrentSystem == "Halsey") and (Test_iWait > 5) then lKilled := Test_KillEnemies;
+      if (strCurrentSystem == "Halsey") and (obj05 != 0) then begin
+         call Test_Warp("Schroeder", -2345036, -2414, -1882306);
+         call Test_Go(6);
+      end
+   end
+   else if (Test_iLeg == 6) then begin
+      if (strCurrentSystem == "Schroeder") then begin
+         call Test_Say("arrived at Schroeder");
+         call Test_Go(5);
+      end
+   end
+   else if (Test_iLeg == 5) then begin
+      if (Test_iWait > 20) then begin
+         call Test_Say("DONE time is up");
+         return;
+      end
+   end
+   AddTimeDelayCallback(Test_Tick, 3);
+end

@@ -34,7 +34,7 @@ pub fn text(run: &Run) -> String {
         let _ = writeln!(out, "  {name}: {state}");
     }
     if let Some(crash) = &run.crash {
-        let _ = write!(out, "\nCrash record\n{crash}");
+        let _ = write!(out, "\nCrash record\n{}", crate::map::explain(crash));
     }
     let from = run.lines.len().saturating_sub(LAST_LINES);
     let _ = writeln!(
@@ -61,7 +61,12 @@ pub fn summary(run: &Run) -> String {
                 .find(|l| l.starts_with("at "));
             format!("the game crashed {}", at.unwrap_or("at an unknown place"))
         }
-        Verdict::Ended => "the mission reached an ending".into(),
+        Verdict::Ended => match run.passed() {
+            Some(true) => "the mission ended with a pass",
+            Some(false) => "the mission ended with a fail",
+            None => "the mission reached an ending",
+        }
+        .into(),
         Verdict::NeverEnded => "the mission never reached an ending".into(),
         Verdict::Unfinished => "no crash was recorded".into(),
     }

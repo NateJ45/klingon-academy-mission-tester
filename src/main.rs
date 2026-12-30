@@ -1,3 +1,5 @@
+mod map;
+mod play;
 mod report;
 mod run;
 
@@ -7,15 +9,21 @@ use std::{env, fs, path::Path, process::ExitCode};
 const USAGE: &str = "\
 ka-tools check <run folder>            did the mission end, stall or crash?
 ka-tools report <run folder> [repo]    write report.txt and print a filled-in bug form link
-ka-tools bugs <play folder>             write a report for each bug marked with Ctrl+F12, and for a crash
+ka-tools bugs <play folder>            write a report for each bug marked with Ctrl+F12, and for a crash
+ka-tools play <script.int> [steps]     play a mission without the game and print what its script says
+ka-tools explore <script.int> [runs]   play it thousands of times in random ways and list how it ends
 
-A run folder is what harness/run-game.ps1 leaves behind. Nothing is ever sent.";
+A run folder is what harness/run-game.ps1 leaves behind. tools/build-plain.js builds the scripts
+for play and explore. Nothing is ever sent.";
 const REPO: &str = "Refit-Shipyards/klingon-academy-refit";
 
 fn main() -> ExitCode {
     let args: Vec<String> = env::args().skip(1).collect();
     let args: Vec<&str> = args.iter().map(String::as_str).collect();
     let (command, folder, repo) = match args[..] {
+        [command @ ("play" | "explore"), script, ref rest @ ..] => {
+            return play::command(command, Path::new(script), rest);
+        }
         [command @ ("check" | "report" | "bugs"), folder] => (command, Path::new(folder), REPO),
         ["report", folder, repo] => ("report", Path::new(folder), repo),
         _ => {

@@ -1,9 +1,12 @@
 # Plays one mission test in the TEST COPY of the game and says how it ended. Run setup.ps1 first.
 #   powershell -ExecutionPolicy Bypass -File harness\test-mission.ps1 -Mission k04 -Test played-properly
+# Add -Fixed to test the mission with the fixes from the fixes folder.
 # Exit code: 0 the mission ended (passed or failed), 1 it stalled or crashed, 3 the run stopped early or could not start.
 param(
     [Parameter(Mandatory)][string]$Mission,
     [Parameter(Mandatory)][string]$Test,
+    [switch]$Fixed,
+    [int]$Speed = 1,
     [int]$Seconds = 420
 )
 $ErrorActionPreference = 'Stop'
@@ -14,12 +17,13 @@ $game = $settings.game
 $steps = "$PSScriptRoot\missions\$Mission\$Test.txt"
 if (-not (Test-Path $steps)) { throw "there is no test $steps" }
 if (-not (Test-Path "$game\KA-TEST-COPY.txt")) { throw "$game is not marked as a test copy" }
-$out = "$root\target\runs\$Mission-$Test"
+$out = "$root\target\runs\$Mission-$Test" + $(if ($Fixed) { '-fixed' })
+$fixes = @(if ($Fixed) { "-fixes=$Mission" })
 $build = "$out\build"
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory $build | Out-Null
 
-node "$root\tools\preprocess.js" "$($settings.scripts)\$Mission\$Mission.ssl" "$build\plain.ssw" -D__DEBUG
+node "$root\tools\preprocess.js" "$($settings.scripts)\$Mission\$Mission.ssl" "$build\plain.ssw" -D__DEBUG @fixes
 if ($LASTEXITCODE) { throw 'could not read the mission source' }
 node "$PSScriptRoot\add-driver.js" "$build\plain.ssw" $steps "$build\${Mission}x.ssw"
 if ($LASTEXITCODE) { throw 'could not add the test to the mission' }
@@ -33,11 +37,11 @@ if ($LASTEXITCODE) { throw 'could not patch the menu script' }
 Copy-Item "$root\target\i686-pc-windows-msvc\release\dinput.dll" "$game\dinput.dll" -Force
 Copy-Item "$build\${Mission}x.int" "$game\SCRIPTS\$($Mission.ToUpper())X.INT" -Force
 Copy-Item "$build\main.int" "$game\SCRIPTS\MAIN.INT" -Force
-& "$PSScriptRoot\run-game.ps1" -Game $game -Out $out -Input_ "$PSScriptRoot\skip-movies.txt" -Seconds $Seconds -Until 'KATEST DONE' |
+& "$PSScriptRoot\run-game.ps1" -Game $game -Out $out -Input_ "$PSScriptRoot\skip-movies.txt" -Seconds $Seconds -Speed $Speed -InputUntil 'KATEST' -Until 'KATEST DONE', 'Debrief menu' |
     Where-Object { $_ -notmatch '^  window' }
 if (-not (Test-Path "$out\game.log")) { exit 3 }
 '--- steps'
-Select-String -Path "$out\game.log" -Pattern 'KATEST (warp|destroying|hailing|arrived|DONE)|Mission Ends in' |
+Select-String -Path "$out\game.log" -Pattern 'KATEST (warp|destroying|hailing|arrived|mission|DONE)|Mission Ends in' |
     ForEach-Object { $_.Line -replace '^\d+ \S+ (SCRIPT DEBUG: )?', '  ' }
 Push-Location $root
 try { cargo run -q -- check $out; $code = $LASTEXITCODE } finally { Pop-Location }

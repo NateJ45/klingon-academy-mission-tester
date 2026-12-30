@@ -96,6 +96,18 @@ impl Run {
         self.lines.iter().any(|l| l.text.contains(text))
     }
 
+    /// Whether the mission was passed. Only a test logs this.
+    pub fn passed(&self) -> Option<bool> {
+        self.lines.iter().rev().find_map(|l| {
+            let (_, result) = l.text.split_once("KATEST mission ")?;
+            match result.trim() {
+                "passed" => Some(true),
+                "failed" => Some(false),
+                _ => None,
+            }
+        })
+    }
+
     pub fn verdict(&self) -> Verdict {
         if self.crash.is_some() {
             Verdict::Crashed
@@ -191,6 +203,11 @@ pub mod tests {
             "{START}5000 4 K04.SSL(2448): Mission Ends in 20\n6000 4 KATEST DONE time is up"
         );
         assert_eq!(run(&ended).verdict(), Verdict::Ended);
+        assert_eq!(run(&ended).passed(), None);
+        for (word, passed) in [("passed", true), ("failed", false)] {
+            let log = format!("4999 4 K04.SSL(2447): KATEST mission {word}\n{ended}");
+            assert_eq!(run(&log).passed(), Some(passed));
+        }
         let mut crashed = run(&ended);
         crashed.crash = Some("code 0xc0000005".into());
         assert_eq!(crashed.verdict(), Verdict::Crashed);

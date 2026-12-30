@@ -8,6 +8,7 @@
 //! down <scancode>     up <scancode>     tap <scancode>
 //! move <dx> <dy>      press <button>    release <button>
 //! hotkey menu         hotkey fps        hotkey mark
+//! speed <1 to 16>
 //! ```
 //!
 //! With `KA_PLAY=1` it does the opposite: the real mouse and keyboard work as usual, and
@@ -17,6 +18,7 @@
 #![cfg(all(windows, target_arch = "x86"))]
 #![allow(non_snake_case)]
 
+mod clock;
 mod crash;
 mod gamelog;
 mod real;
@@ -152,6 +154,7 @@ fn play(line: &str) {
         return;
     }
     match (verb, a, b) {
+        ("speed", Some(n), _) => gamelog::note(&clock::set_speed(n.max(1) as u32)),
         ("down", Some(c), _) => state().key(c as usize, true),
         ("up", Some(c), _) => state().key(c as usize, false),
         ("tap", Some(c), _) => {
@@ -444,6 +447,10 @@ extern "system" fn DllMain(_module: Ptr, reason: u32, _reserved: Ptr) -> i32 {
 fn start() {
     crash::install();
     START.call_once(|| {
+        if let Some(result) = clock::install() {
+            log(&result);
+            gamelog::note(&result);
+        }
         follow_input();
         real::watch_hotkeys();
     });

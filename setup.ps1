@@ -33,6 +33,11 @@ else {
 New-Item -ItemType Directory "$PSScriptRoot\game-data" -Force | Out-Null
 node "$PSScriptRoot\tools\unpack.js" $Game DATA.DAT MAIN.INT "$PSScriptRoot\game-data\main.int"
 if ($LASTEXITCODE -or -not (Test-Path "$PSScriptRoot\game-data\main.int")) { throw 'could not unpack the menu script' }
+# the values the menu shares with every mission, for playing missions without the game
+foreach ($file in 'GAME.TXT', 'CAMPAIGN.TXT') {
+    node "$PSScriptRoot\tools\unpack.js" $Game DATA.DAT $file "$PSScriptRoot\game-data\$($file.ToLower())"
+    if ($LASTEXITCODE) { throw "could not unpack $file" }
+}
 @{ game = $TestCopy; scripts = $Scripts } | ConvertTo-Json | Set-Content "$PSScriptRoot\game-data\settings.json"
 
 # through cmd, because Windows PowerShell treats normal progress lines as errors
