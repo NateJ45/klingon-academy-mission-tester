@@ -56,7 +56,7 @@ This starts the test copy with your real mouse and keyboard, and shows the game'
 |---|---|
 | Ctrl+F10 | The developer menu Interplay left in the game: invulnerability, collisions, next ship, warp to the target, destroy the target, AI commands, graphics settings and more. |
 | Ctrl+F11 | The frame rate. |
-| Ctrl+F12 | Marks a bug. The game saves a picture, and you get a report when you quit. |
+| Ctrl+F12 | Marks a bug. The game saves a picture, and you get a report when you quit. In the menus and movies there's a report but no picture. |
 
 - While the developer menu is up, the keys it lists (`;`, A, S, D, F, G, H, J, K, L, `.`, Enter, `+`, `-`, `*` and `/`) belong to the menu. They go back to normal when you close it with Ctrl+F10.
 - The first page lists Esc as "Exit sim", so expect it to leave the mission.
