@@ -47,8 +47,13 @@ fn write(level: Option<u32>, text: &str) {
     }
 }
 
+/// Adds a line of our own to the game log.
+pub fn note(text: &str) {
+    write(None, text);
+}
+
 /// Reads a zero-terminated string, stopping at anything unreadable.
-fn text_at(at: usize) -> String {
+pub fn text_at(at: usize) -> String {
     let mut bytes = Vec::new();
     while bytes.len() < 2000 {
         let here = at + bytes.len();

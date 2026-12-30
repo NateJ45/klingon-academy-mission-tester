@@ -17,9 +17,11 @@ pub enum Verdict {
 pub struct Run {
     pub lines: Vec<Line>,
     pub crash: Option<String>,
+    /// Cut short at the moment the player pressed the bug key.
+    pub marked: bool,
 }
 
-#[derive(Debug)]
+#[derive(Debug, Clone)]
 pub struct Line {
     pub seconds: f64,
     pub text: String,
@@ -32,7 +34,62 @@ impl Run {
         Ok(Run {
             lines: parse(&String::from_utf8_lossy(&bytes)),
             crash,
+            marked: false,
         })
+    }
+
+    /// How many times the player pressed the bug key.
+    pub fn marks(&self) -> usize {
+        self.lines
+            .iter()
+            .filter(|l| l.text.starts_with("BUG MARK "))
+            .count()
+    }
+
+    /// The run as it was when the player pressed the bug key for the `n`th time.
+    pub fn until_mark(&self, n: usize) -> Run {
+        let mark = format!("BUG MARK {n}");
+        let end = self.lines.iter().position(|l| l.text == mark);
+        Run {
+            lines: self.lines[..end.map_or(self.lines.len(), |i| i + 1)].to_vec(),
+            crash: None,
+            marked: end.is_some(),
+        }
+    }
+
+    /// Each objective of the current mission, with its last known state.
+    pub fn objectives(&self) -> Vec<(String, i32)> {
+        let mut found: Vec<(&str, &str, i32)> = Vec::new();
+        for l in &self.lines {
+            if l.text.contains("Starting Mission Script") {
+                found.clear();
+            }
+            let Some((_, rest)) = l.text.split_once(": OBJECTIVE ") else {
+                continue;
+            };
+            let (rest, is_text) = match rest.strip_prefix("TEXT ") {
+                Some(rest) => (rest, true),
+                None => (rest, false),
+            };
+            let Some((name, value)) = rest.split_once('=') else {
+                continue;
+            };
+            let i = found.iter().position(|o| o.0 == name).unwrap_or_else(|| {
+                found.push((name, name, 0));
+                found.len() - 1
+            });
+            if is_text {
+                found[i].1 = value;
+            } else if let Ok(state) = value.trim().parse() {
+                found[i].2 = state;
+            }
+        }
+        // some missions add empty lines to space the list out
+        found
+            .iter()
+            .filter(|o| !o.1.trim().is_empty())
+            .map(|o| (o.1.to_string(), o.2))
+            .collect()
     }
 
     pub fn has(&self, text: &str) -> bool {
@@ -107,6 +164,7 @@ pub mod tests {
         Run {
             lines: parse(log),
             crash: None,
+            marked: false,
         }
     }
 
@@ -151,8 +209,26 @@ pub mod tests {
                     "5 4 SCRIPT DEBUG: {name}(2448): Mission Ends in 20"
                 )),
                 crash: None,
+                marked: false,
             };
             assert_eq!(run.mission().as_deref(), Some("K04"));
         }
+    }
+
+    #[test]
+    fn a_bug_mark_keeps_what_came_before_it() {
+        let r = run(
+            "1 4 SCRIPT DEBUG: Mission.ssi(1): Starting Mission Script...\n\
+            2 4 SCRIPT DEBUG: k04.ssl(5): OBJECTIVE TEXT OBJ01=Clear De Gaulle\n\
+            3 4 SCRIPT DEBUG: k04.ssl(6): OBJECTIVE OBJ01=2\n4 - BUG MARK 1\n\
+            5 4 SCRIPT DEBUG: k04.ssl(6): OBJECTIVE OBJ01=5\n6 - BUG MARK 2\n",
+        );
+        assert_eq!(r.marks(), 2);
+        assert_eq!(r.until_mark(1).lines.len(), 4);
+        assert_eq!(
+            r.until_mark(1).objectives(),
+            [("Clear De Gaulle".into(), 2)]
+        );
+        assert_eq!(r.objectives(), [("Clear De Gaulle".into(), 5)]);
     }
 }

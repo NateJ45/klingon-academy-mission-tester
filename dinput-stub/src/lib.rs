@@ -7,14 +7,20 @@
 //! ```text
 //! down <scancode>     up <scancode>     tap <scancode>
 //! move <dx> <dy>      press <button>    release <button>
+//! hotkey menu         hotkey fps        hotkey mark
 //! ```
 //!
-//! Only for a separate test copy of the game, never for normal play.
+//! With `KA_PLAY=1` it does the opposite: the real mouse and keyboard work as usual, and
+//! Ctrl+F10, F11 and F12 run the three hotkeys.
+//!
+//! Only for a separate test copy of the game.
 #![cfg(all(windows, target_arch = "x86"))]
 #![allow(non_snake_case)]
 
 mod crash;
 mod gamelog;
+mod real;
+mod tools;
 
 use std::collections::VecDeque;
 use std::ffi::c_void;
@@ -141,6 +147,10 @@ fn play(line: &str) {
     let a = number(words.next());
     let b = number(words.next());
     log(&format!("input {line}"));
+    if verb == "hotkey" {
+        gamelog::note(&tools::run(line.split_whitespace().nth(1).unwrap_or("")));
+        return;
+    }
     match (verb, a, b) {
         ("down", Some(c), _) => state().key(c as usize, true),
         ("up", Some(c), _) => state().key(c as usize, false),
@@ -431,9 +441,15 @@ extern "system" fn DllMain(_module: Ptr, reason: u32, _reserved: Ptr) -> i32 {
     1
 }
 
-fn create(out: *mut Ptr, version: u32, name: &str) -> Hr {
+fn start() {
     crash::install();
-    START.call_once(follow_input);
+    START.call_once(|| {
+        follow_input();
+        real::watch_hotkeys();
+    });
+}
+
+fn create(out: *mut Ptr, version: u32, name: &str) -> Hr {
     log(&format!("{name} version={version:#x}"));
     let input = Box::new(Input { vtable: &TABLES.0 });
     unsafe { *out = Box::into_raw(input) as Ptr };
@@ -444,11 +460,15 @@ fn create(out: *mut Ptr, version: u32, name: &str) -> Hr {
 /// Called by the game with a valid `out` pointer.
 #[unsafe(no_mangle)]
 pub unsafe extern "system" fn DirectInputCreateA(
-    _h: Ptr,
+    h: Ptr,
     version: u32,
     out: *mut Ptr,
-    _o: Ptr,
+    o: Ptr,
 ) -> Hr {
+    start();
+    if real::wanted() {
+        return unsafe { real::create_a(h, version, out, o) };
+    }
     create(out, version, "DirectInputCreateA")
 }
 
@@ -456,12 +476,16 @@ pub unsafe extern "system" fn DirectInputCreateA(
 /// Called by the game with a valid `out` pointer.
 #[unsafe(no_mangle)]
 pub unsafe extern "system" fn DirectInputCreateEx(
-    _h: Ptr,
+    h: Ptr,
     version: u32,
-    _iid: Ptr,
+    iid: Ptr,
     out: *mut Ptr,
-    _o: Ptr,
+    o: Ptr,
 ) -> Hr {
+    start();
+    if real::wanted() {
+        return unsafe { real::create_ex(h, version, iid, out, o) };
+    }
     create(out, version, "DirectInputCreateEx")
 }
 

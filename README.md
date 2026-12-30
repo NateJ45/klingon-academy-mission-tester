@@ -1,6 +1,6 @@
 # Klingon Academy mission tester
 
-Tests *Star Trek: Klingon Academy* missions in the real game with nobody playing, and turns a crash or a stuck mission into a readable bug report.
+Tests *Star Trek: Klingon Academy* missions in the real game with nobody playing, and turns a crash or a stuck mission into a readable bug report. It also has a debug mode for playing the game yourself, with the developers' own tools switched on.
 
 Made for anyone fixing the original missions, and for [Klingon Academy: Refit](https://github.com/Refit-Shipyards/klingon-academy-refit). It's a fan project, not connected to Interplay or Paramount. There are no game files or mission scripts in here: you need your own copy of the game.
 
@@ -44,7 +44,30 @@ A run takes about 3 to 5 minutes, and the game covers your main screen. It won't
 
 The steps it prints show the objectives: 0 is not decided, 2 is passed, 4 and up is failed. The full game log is in `target\runs\<mission>-<test>\game.log`.
 
-## Make a bug report
+## Play with the developer tools on
+
+```powershell
+powershell -ExecutionPolicy Bypass -File play-debug.ps1 -Mission k16
+```
+
+This starts the test copy with your real mouse and keyboard, and shows the game's log live in a second window. Leave out `-Mission` to start at the normal menus. Click the game once if it isn't the window in front, because Windows won't give it the mouse until it is.
+
+| Key | What it does |
+|---|---|
+| Ctrl+F10 | The developer menu Interplay left in the game: invulnerability, collisions, next ship, warp to the target, destroy the target, AI commands, graphics settings and more. |
+| Ctrl+F11 | The frame rate. |
+| Ctrl+F12 | Marks a bug. The game saves a picture, and you get a report when you quit. |
+
+- While the developer menu is up, the keys it lists (`;`, A, S, D, F, G, H, J, K, L, `.`, Enter, `+`, `-`, `*` and `/`) belong to the menu. They go back to normal when you close it with Ctrl+F10.
+- The first page lists Esc as "Exit sim", so expect it to leave the mission.
+- Opening the menu and moving between its pages is tested. Most of the single commands haven't been tried yet.
+- "Toggle debug" in the script menu does nothing. No other part of the game reads that setting.
+- Every mission except 12 runs as a debug version, which logs its script steps and each change to an objective. If your game has a loose `SCRIPTS\K09X.INT`, mission 9 keeps that file and logs less.
+- After you change the mission source, add `-Rebuild`.
+
+Everything from a session goes in `target\play\<date and time>`: the log, and for each bug you marked a picture (`bug-1.png`) and a report (`bug-1.txt`) with the mission, the objectives and the last 150 log lines. If the game crashes, you get a report for that too.
+
+## Make a bug report from a test
 
 ```powershell
 cargo run -- report target\runs\k04-ignore-distress-call
@@ -68,20 +91,23 @@ To try a script fix, change your copy of the mission source and run the same tes
 
 | Part | What it does |
 |---|---|
-| `dinput-stub/` | A stand-in for the game's mouse and keyboard library, used only in the test copy. It plays input from a file, writes the game's debug log and records crashes. |
+| `dinput-stub/` | A stand-in for the game's mouse and keyboard library, used only in the test copy. In a test it plays input from a file. In debug mode it passes your real input through and adds the three hotkeys. Either way it writes the game's debug log and records crashes. |
+| `play-debug.ps1`, `harness/build-debug.js`, `harness/watch-log.ps1` | Debug mode: start the game, build the debug missions, show the log. |
 | `harness/start-in-mission.js` | Changes the menu script so the game goes straight to one mission. |
 | `harness/add-driver.js` | Adds the test steps to a mission's source before it's compiled. |
 | `tools/` | Unpack a game file, preprocess mission source, list a compiled script, compare two scripts. |
-| `src/` | The `check` and `report` commands. |
+| `src/` | The `check`, `report` and `bugs` commands. |
 
 The released `ka.exe` 1.0.2 still has over 2,000 calls to its debug log, but the two functions that print it were emptied out. The stand-in library points them at a working one, in memory only. If the program isn't the version it knows, it leaves it alone and you get no log.
+
+The developer menu and the frame rate are each one number in the game's memory, which nothing in the released game switches on. The menu's 16 lines are normal game commands that shipped without keys, so debug mode gives them keys while the menu is up. The hotkeys only listen while the game is the window in front.
 
 An antivirus program may not like a home-made `dinput.dll`. You build it yourself from the source here, so you can check what it does.
 
 ## Known limits
 
 - Tried on one PC only, with Windows 11 and dgVoodoo.
-- Pictures of the game come out black, so rely on the log.
+- Pictures taken from outside the game come out black. The ones the game takes itself (Ctrl+F12, or Print Screen) are fine.
 - One test at a time.
 
 This was built with a lot of help from an AI tool (Claude), and checked by running it in the game.

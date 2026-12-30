@@ -27,7 +27,7 @@ else {
     "Copying the game to $TestCopy ..."
     robocopy $Game $TestCopy /E /NFL /NDL /NJH /NP | Out-Null
     if ($LASTEXITCODE -ge 8) { throw "copying failed (robocopy code $LASTEXITCODE)" }
-    'Test copy made by klingon-academy-mission-tester. Not for playing.' | Set-Content $mark
+    'Test copy made by klingon-academy-mission-tester. Not your normal game: tests and debug mode change files in here.' | Set-Content $mark
 }
 
 New-Item -ItemType Directory "$PSScriptRoot\game-data" -Force | Out-Null
@@ -44,3 +44,4 @@ try {
     if ($LASTEXITCODE) { throw 'could not build the stand-in input library' }
 } finally { Pop-Location }
 "Ready. Try: powershell -ExecutionPolicy Bypass -File harness\test-mission.ps1 -Mission k04 -Test played-properly"
+"To play it yourself with the developer tools on: powershell -ExecutionPolicy Bypass -File play-debug.ps1"
