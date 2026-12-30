@@ -42,7 +42,7 @@ powershell -ExecutionPolicy Bypass -File harness\test-mission.ps1 -Mission k04 -
 
 The game covers your main screen. It won't start if you used the PC in the last two minutes, and it closes the game if you touch the mouse or keyboard.
 
-- Add `-Speed 4` to run the game's clock four times as fast. A short test then takes about half a minute.
+- Add `-Speed 4` to run the game's clock four times as fast. A short test then takes about half a minute. **Voices still play at their normal speed,** so in a mission where a timer runs during a conversation, a fast run can turn out differently. Mission 4's normal route fails at speed 4 for that reason. Use it for a quick look, and repeat at normal speed before you call something a bug or a fix.
 - Add `-Fixed` to run the test with our fixes in the mission.
 
 | Test | What it checks | Original | Fixed |

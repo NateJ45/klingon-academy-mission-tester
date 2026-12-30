@@ -36,7 +36,7 @@ A saved spot is not a full save game. It doesn't bring back which ships were des
 | `set <value> <new value>` | Changes a value of the mission's script. |
 | `objective <state> <name>` | Changes how an objective is shown: 0 not decided, 2 passed, 5 failed. The mission often keeps its own value too, so you may need `set` as well. |
 | `safe on`, `safe off` | Makes your ship invulnerable, or not. |
-| `speed <1 to 8>` | Speeds up the game. 1 is normal. |
+| `speed <1 to 8>` | Speeds up the game. 1 is normal. Voices don't speed up. |
 | `values`, `look` | Lists the mission's values, or the ships here, in the log. |
 | `wait <seconds>` | Waits, in game time. |
 | `expect <value> <what it should be>` | Checks a value. `expect system Korrok` checks where you are. |
@@ -65,7 +65,7 @@ expect Objective3_eState 2
 done
 ```
 
-Run it in the game with `harness\test-mission.ps1 -Mission k22 -Test last-ship-captured`. The test passes if every `expect`, `until` and `ending` is right. Add `-Fixed` to run it with the fixes from the `fixes` folder, and `-Speed 4` to run the game's clock faster.
+Run it in the game with `harness\test-mission.ps1 -Mission k22 -Test last-ship-captured`. The test passes if every `expect`, `until` and `ending` is right. Add `-Fixed` to run it with the fixes from the `fixes` folder, and `-Speed 4` for a quick look. Repeat the test at normal speed before you trust the result, because voices don't speed up with the clock.
 
 A conversation stops the game's clock until someone answers. An unattended test has nobody to answer, so do the check before the conversation starts.
 

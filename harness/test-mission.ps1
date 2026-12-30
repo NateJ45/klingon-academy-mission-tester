@@ -44,6 +44,7 @@ if ($live) { [IO.File]::WriteAllText("$game\ka-live.txt", ((Get-Content $steps) 
 & "$PSScriptRoot\run-game.ps1" -Game $game -Out $out -Input_ "$PSScriptRoot\skip-movies.txt" -Seconds $Seconds -Speed $Speed -InputUntil 'KATEST', 'LIVE' -Until 'KATEST DONE', 'LIVE DONE', 'Debrief menu' |
     Where-Object { $_ -notmatch '^  window' }
 if (-not (Test-Path "$out\game.log")) { exit 3 }
+if ($Speed -gt 1) { "note: at speed $Speed the voices lag behind the clock, so repeat this at normal speed before you trust it" }
 '--- steps'
 Select-String -Path "$out\game.log" -Pattern 'KATEST (warp|destroying|hailing|arrived|mission|DONE)|LIVE (does|ok|FAILED|made|destroying|arrived|DONE)|Mission Ends in' |
     ForEach-Object { $_.Line -replace '^\d+ \S+ (SCRIPT DEBUG: )?', '  ' }
