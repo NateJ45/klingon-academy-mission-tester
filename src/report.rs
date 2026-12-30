@@ -19,6 +19,20 @@ pub fn text(run: &Run) -> String {
     );
     let _ = writeln!(out, "System: {}", run.system().unwrap_or("none yet"));
     let _ = writeln!(out, "Result: {}", summary(run));
+    let objectives = run.objectives();
+    if !objectives.is_empty() {
+        out.push_str("\nObjectives\n");
+    }
+    for (name, state) in objectives {
+        let state = match state {
+            0 => "not decided",
+            1 | 2 => "passed",
+            3 => "partly passed",
+            4 => "partly failed",
+            _ => "failed",
+        };
+        let _ = writeln!(out, "  {name}: {state}");
+    }
     if let Some(crash) = &run.crash {
         let _ = write!(out, "\nCrash record\n{crash}");
     }
@@ -35,6 +49,9 @@ pub fn text(run: &Run) -> String {
 }
 
 pub fn summary(run: &Run) -> String {
+    if run.marked {
+        return "the player marked a bug here".into();
+    }
     match run.verdict() {
         Verdict::Crashed => {
             let at = run

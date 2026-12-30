@@ -7,6 +7,7 @@ use std::{env, fs, path::Path, process::ExitCode};
 const USAGE: &str = "\
 ka-tools check <run folder>            did the mission end, stall or crash?
 ka-tools report <run folder> [repo]    write report.txt and print a filled-in bug form link
+ka-tools bugs <play folder>             write a report for each bug marked with Ctrl+F12, and for a crash
 
 A run folder is what harness/run-game.ps1 leaves behind. Nothing is ever sent.";
 const REPO: &str = "Refit-Shipyards/klingon-academy-refit";
@@ -15,7 +16,7 @@ fn main() -> ExitCode {
     let args: Vec<String> = env::args().skip(1).collect();
     let args: Vec<&str> = args.iter().map(String::as_str).collect();
     let (command, folder, repo) = match args[..] {
-        [command @ ("check" | "report"), folder] => (command, Path::new(folder), REPO),
+        [command @ ("check" | "report" | "bugs"), folder] => (command, Path::new(folder), REPO),
         ["report", folder, repo] => ("report", Path::new(folder), repo),
         _ => {
             eprintln!("{USAGE}");
@@ -30,16 +31,23 @@ fn main() -> ExitCode {
         }
     };
     if command == "report" {
-        let file = folder.join("report.txt");
-        if let Err(e) = fs::write(&file, report::text(&run)) {
-            eprintln!("cannot write {}: {e}", file.display());
-            return ExitCode::from(2);
+        return save_report(&run, folder, "report.txt", repo);
+    }
+    if command == "bugs" {
+        let marks = run.marks();
+        for n in 1..=marks {
+            let code = save_report(&run.until_mark(n), folder, &format!("bug-{n}.txt"), repo);
+            if code != ExitCode::SUCCESS {
+                return code;
+            }
         }
-        println!(
-            "Report: {}\nForm:   {}",
-            file.display(),
-            report::form_link(repo, &run)
-        );
+        if run.crash.is_some() {
+            println!("The game crashed.");
+            return save_report(&run, folder, "crash-report.txt", repo);
+        }
+        if marks == 0 {
+            println!("No bugs were marked.");
+        }
         return ExitCode::SUCCESS;
     }
     let (mission, system) = (
@@ -52,4 +60,15 @@ fn main() -> ExitCode {
         Verdict::Crashed | Verdict::NeverEnded => ExitCode::from(1),
         Verdict::Unfinished => ExitCode::from(3),
     }
+}
+
+fn save_report(run: &Run, folder: &Path, name: &str, repo: &str) -> ExitCode {
+    let file = folder.join(name);
+    if let Err(e) = fs::write(&file, report::text(run)) {
+        eprintln!("cannot write {}: {e}", file.display());
+        return ExitCode::from(2);
+    }
+    println!("Report: {}", file.display());
+    println!("Form:   {}", report::form_link(repo, run));
+    ExitCode::SUCCESS
 }
