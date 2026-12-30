@@ -54,8 +54,9 @@ impl Run {
     /// The mission's script name, from the first script line that is not in the shared library.
     pub fn mission(&self) -> Option<String> {
         self.lines.iter().find_map(|l| {
-            let (file, _) = l.text.strip_prefix("SCRIPT DEBUG: ")?.split_once(".SSL(")?;
-            (!file.contains('\\')).then(|| file.to_uppercase())
+            let text = l.text.strip_prefix("SCRIPT DEBUG: ")?.to_uppercase();
+            let (file, _) = text.split_once(".SSL(")?;
+            (!file.contains('\\')).then(|| file.to_string())
         })
     }
 
@@ -140,5 +141,18 @@ pub mod tests {
     #[test]
     fn a_message_with_a_line_break_stays_together() {
         assert_eq!(run("1 - one\ntwo\n2 - three").lines[0].text, "one two");
+    }
+
+    #[test]
+    fn finds_the_mission_in_small_or_capital_letters() {
+        for name in ["K04.SSL", "k04.ssl"] {
+            let run = Run {
+                lines: parse(&format!(
+                    "5 4 SCRIPT DEBUG: {name}(2448): Mission Ends in 20"
+                )),
+                crash: None,
+            };
+            assert_eq!(run.mission().as_deref(), Some("K04"));
+        }
     }
 }
