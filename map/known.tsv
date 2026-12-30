@@ -1,0 +1,20 @@
+# Functions and numbers in memory worked out by hand, for ka.exe 1.0.2 (loads at 0x400000).
+# address	kind	name	note
+004BF3D0	function	debugPrint	printf style log. Emptied in the released game: it only returns 1
+004BF3E0	function	debugPrintLevel	the same with a level number first. Emptied too
+004B8D10	function	registerScriptCommand	links a script command number (ecx) to its function (edx)
+006B75D0	function	toggleDeveloperMenu	flips g_showDeveloperMenu
+006B7200	function	toggleFrameRate	flips g_showFrameRate
+006B19B0	function	isDeveloperMenuShown	
+004C39D0	function	runKeyCommand	looks a key code up in the key list in use and calls its command
+004C3910	function	takeScreenshot	asks for one picture, with a short wait between two
+004C6790	function	developerMenuBack	leaves a page of the developer menu, or the mission on the first page
+00A3F9DC	data	g_showDeveloperMenu	set to 1 to draw the developer menu
+00A3F9D8	data	g_showFrameRate	set to 1 to draw the frame rate
+009A5F08	data	g_toggleDebug	set by "Toggle debug" in the developer menu. Nothing reads it
+009A6E2C	data	g_takePicture	set to 1 to save scrnNNNN.bmp, in missions only
+009E0200	data	g_invulnerable	set by "Invulnerability on" in the developer menu
+009A4F98	data	g_developerMenuPage	the page that is open
+00778C88	data	g_developerMenuMain	the first page: its name, then 16 lines of {function, name, page}
+009A50A0	data	g_keyCommands	table of key commands, 16 bytes each: function, name, flag
+009A5F04	data	g_keyListCount	how many key lists are stacked up

@@ -1,6 +1,6 @@
 # Klingon Academy mission tester
 
-Tests *Star Trek: Klingon Academy* missions in the real game with nobody playing, and turns a crash or a stuck mission into a readable bug report. It also has a debug mode for playing the game yourself, with the developers' own tools switched on.
+Tests *Star Trek: Klingon Academy* missions in the real game with nobody playing, and turns a crash or a stuck mission into a readable bug report. It also has a debug mode for playing the game yourself, with the developers' own tools switched on, and [a map of the game's program](map/README.md) for tracing a problem to the code behind it.
 
 Made for anyone fixing the original missions, and for [Klingon Academy: Refit](https://github.com/Refit-Shipyards/klingon-academy-refit). It's a fan project, not connected to Interplay or Paramount. There are no game files or mission scripts in here: you need your own copy of the game.
 
@@ -95,7 +95,8 @@ To try a script fix, change your copy of the mission source and run the same tes
 | `play-debug.ps1`, `harness/build-debug.js`, `harness/watch-log.ps1` | Debug mode: start the game, build the debug missions, show the log. |
 | `harness/start-in-mission.js` | Changes the menu script so the game goes straight to one mission. |
 | `harness/add-driver.js` | Adds the test steps to a mission's source before it's compiled. |
-| `tools/` | Unpack a game file, preprocess mission source, list a compiled script, compare two scripts. |
+| `tools/` | Unpack a game file, preprocess mission source, list a compiled script, compare two scripts, find the number of every script command. |
+| `map/` | What is known about the functions in `ka.exe`, and the script that has Ghidra name them. |
 | `src/` | The `check`, `report` and `bugs` commands. |
 
 The released `ka.exe` 1.0.2 still has over 2,000 calls to its debug log, but the two functions that print it were emptied out. The stand-in library points them at a working one, in memory only. If the program isn't the version it knows, it leaves it alone and you get no log.
