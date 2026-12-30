@@ -9,6 +9,7 @@ function addLive(t) {
   const capture = /procedure Ship_OnBoardedGeneric\b/i.test(t)
     ? 'call Ship_OnBoardedGeneric(hShip, hPlayerShip, 2147483648 bwor 10);'
     : 'debug("LIVE FAILED this mission does not listen for captures");';
+  const mission = (/"(k\d\d)\.ssl"/i.exec(t)?.[1] ?? 'unknown').toLowerCase();
   const each = make => own.map(n => '   ' + make(n)).join('\n');
   return addStart(t, 'Live_Tick', 1) + `
 ////////////////////////////////////////////////////////////////////////
@@ -19,6 +20,8 @@ variable Live_lTick := 0;
 variable Live_lWait := 0;
 variable Live_lGoal := 0;
 variable Live_lEnding := 0;
+variable Live_lDivider := 0;
+variable Live_lResume := 0;
 variable Live_lUntil := 0;
 variable Live_strUntil := "";
 variable Live_strUntilIs := "";
@@ -137,6 +140,20 @@ procedure Live_Warp begin
    AICommandWith5Arg("WarpToLocationInAnotherSystem", hPlayerShip, Live_strGoal, 3000000, 1000, 3000000);
 end
 
+// Lines after "# live control" were sent while playing. A mission that starts later must not do them again.
+procedure Live_Start begin
+   variable strLine;
+   Live_lResume := 1;
+   strLine := GetLineFromFile("ka-live.txt", 1);
+   while (strLine != "EOF") do begin
+      if (strLine == "# live control") then Live_lDivider := Live_lResume;
+      Live_lResume += 1;
+      strLine := GetLineFromFile("ka-live.txt", Live_lResume);
+   end
+   debug("LIVE playing ${mission}");
+   debug("LIVE systems " + lstSystems);
+end
+
 procedure Live_Do(variable strLine) begin
    variable strVerb;
    variable strRest := "";
@@ -180,6 +197,9 @@ procedure Live_Do(variable strLine) begin
       shipSetObjectiveState(hPlayerShip, strMore, atoi(strFirst));
       debug("OBJECTIVE " + strMore + "=" + strFirst);
    end
+   else if (strVerb == "only") then begin
+      if (strRest != "${mission}") and (Live_lLine < Live_lResume) then Live_lLine := Live_lResume;
+   end
    else if (strVerb == "values") then call Live_Values;
    else if (strVerb == "look") then call Live_Look;
    else if (strVerb == "speed") then SetGameSpeed(1.2 * atoi(strRest));
@@ -205,7 +225,7 @@ end
 procedure Live_Tick begin
    variable strLine;
    if (validShipHandle(hPlayerShip)) then begin
-      if (Live_lTick == 0) then debug("LIVE systems " + lstSystems);
+      if (Live_lTick == 0) then call Live_Start;
       if ((Live_lTick % 5) == 0) then call Live_Look;
       Live_lTick += 1;
       if (Live_strGoal != "") then begin
@@ -242,6 +262,7 @@ procedure Live_Tick begin
          strLine := GetLineFromFile("ka-live.txt", Live_lLine);
          while (strLine != "EOF") do begin
             Live_lLine += 1;
+            if (Live_lDivider > 0) and (Live_lLine == (Live_lDivider + 1)) then Live_lLine := Live_lResume;
             call Live_Do(strLine);
             if (Live_strGoal != "") or (Live_lWait > 0) or (Live_lUntil > 0) or (Live_lEnding > 0) then strLine := "EOF";
             else strLine := GetLineFromFile("ka-live.txt", Live_lLine);

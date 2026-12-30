@@ -24,7 +24,7 @@ $form.Location = New-Object Drawing.Point ($screen.WorkingArea.X + 40), ($screen
 function Send([string]$line) {
     # one whole line at a time, because the game may read the file at any moment
     foreach ($try in 1..20) {
-        try { [IO.File]::AppendAllText($Commands, "$line`r`n"); break } catch { Start-Sleep -Milliseconds 20 }
+        try { [IO.File]::AppendAllText($Commands, "$line`n"); break } catch { Start-Sleep -Milliseconds 20 }
     }
 }
 function Add-Button($panel, [string]$text, [scriptblock]$do) {
@@ -104,8 +104,9 @@ function Save-Spot {
     $folder = Join-Path $Scenes $(if ($state.mission) { $state.mission } else { 'other' })
     New-Item -ItemType Directory $folder -Force | Out-Null
     $file = Join-Path $folder "$($state.system -replace '[^\w ]', '' -replace ' +', '-') $(Get-Date -Format 'yyyy-MM-dd HHmmss').live"
-    # handles are only good for the game that made them, so they stay out
-    $lines = @($state.values.GetEnumerator() | Where-Object { $_.Key -cnotmatch '^h[A-Z]' -and $_.Value -ne '' } | ForEach-Object { "set $($_.Key) $($_.Value)" })
+    # Handles are only good for the game that made them. And a new game has to load each system's ships itself,
+    # so what says that a system has been visited or loaded stays out too.
+    $lines = @($state.values.GetEnumerator() | Where-Object { $_.Key -cnotmatch '^h[A-Z]' -and $_.Key -notmatch 'FirstTime|Visited|Loaded$|ShipsInit|TimeIn$' -and $_.Value -ne '' } | ForEach-Object { "set $($_.Key) $($_.Value)" })
     [IO.File]::WriteAllLines($file, @("# $($state.mission) in $($state.system), saved $(Get-Date -Format 'yyyy-MM-dd HH:mm')") + $lines + "jump $($state.system)")
     $answer.Text = "Saved to $file"
 }
@@ -115,6 +116,12 @@ function Read-Line([string]$line) {
     if ($text -match '^LIVE (.*)$') {
         $live = $Matches[1]
         switch -Regex -CaseSensitive ($live) {
+            '^playing (.*)$' {
+                # another mission, or the same one again: nothing on show is true any more
+                $state.mission = $Matches[1]; $state.values.Clear(); $state.newShips = @(); $state.save = $false
+                $places.Items.Clear(); $ships.Items.Clear(); $objectives.Items.Clear(); $values.Items.Clear()
+                break
+            }
             '^system (.*)$' { $state.system = $Matches[1]; $state.newShips = @(); $where.Text = "$($state.mission.ToUpper())  $($Matches[1])".Trim(); break }
             '^systems (.*)$' {
                 foreach ($m in [regex]::Matches($Matches[1], '\d+\|#(.*?)#(?=\d+\||$)')) { [void]$places.Items.Add($m.Groups[1].Value) }

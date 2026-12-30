@@ -22,7 +22,7 @@ cargo run --release -- explore target\scripts\k04\k04x.int 2000
 It plays the mission 2,000 times. Each time it warps, hails, scans, destroys, captures, loses ships and waits in a different order. Then it lists every way the mission can turn out, with the shortest route to each one.
 
 - **DEAD END** means the mission never ended, and 12 more tries from that point didn't find an ending either. Those are the ones to look at.
-- **This still ends it** means the mission is only waiting for something, and says what.
+- **This still ends it** means the mission is only waiting for something. It lists the steps, and then every system is visited once more.
 - **Problems in the script** lists orders to ships that aren't there and similar slips.
 
 The result is a lead, not proof. **Always check it in the real game** before you call it a bug.

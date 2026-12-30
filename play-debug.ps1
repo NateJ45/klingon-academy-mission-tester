@@ -38,7 +38,8 @@ if ($Mission) {
 
 # what the live control window sends, and what the missions follow
 $commands = "$game\ka-live.txt"
-Set-Content $commands $(if ($Spot) { Get-Content $Spot | Where-Object { $_.Trim() -and $_ -notmatch '^\s*#' } } else { '# live control' }) -Encoding Ascii
+$first = @(if ($Spot) { "only $($Mission.ToLower())"; Get-Content $Spot | Where-Object { $_.Trim() -and $_ -notmatch '^\s*#' } }) + '# live control'
+[IO.File]::WriteAllText($commands, ($first -join "`n") + "`n")
 
 $out = "$root\target\play\$(Get-Date -Format 'yyyy-MM-dd-HHmmss')"
 New-Item -ItemType Directory $out -Force | Out-Null

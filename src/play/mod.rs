@@ -222,7 +222,10 @@ fn print(found: &explore::Findings) -> ExitCode {
         Some(acts) if acts.is_empty() => "one more round through every system ends it".into(),
         Some(acts) => {
             let acts: Vec<String> = acts.iter().map(|a| a.to_string()).collect();
-            format!("this still ends it: {}", acts.join("; "))
+            format!(
+                "this still ends it, with a last round through every system: {}",
+                acts.join("; ")
+            )
         }
     };
     for (outcome, (n, r)) in &outcomes {

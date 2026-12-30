@@ -19,7 +19,7 @@ Start debug mode with a mission, for example `play-debug.ps1 -Mission k16`. Afte
 - **Mission values** lists every value the mission's script keeps, with the one before it if it changed. Open the tab again to refresh it. Double-click one to change it.
 - **Save this spot** writes the mission's values and your system to `game-data\spots`. **Load a spot** puts them back, and `play-debug.ps1 -Mission k16 -Spot <file>` starts there.
 
-A saved spot is not a full save game. It doesn't bring back which ships were destroyed, their damage or where they were, and it leaves out values that point at ships. It's meant for getting to a scene quickly.
+A saved spot is not a full save game. It doesn't bring back which ships were destroyed, their damage or where they were, so a system you had cleared is full again. It leaves out the values that point at ships or say which systems were visited. It's meant for getting to a scene quickly.
 
 ## The commands
 

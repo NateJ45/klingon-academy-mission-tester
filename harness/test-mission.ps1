@@ -40,7 +40,7 @@ if ($LASTEXITCODE) { throw 'could not patch the menu script' }
 Copy-Item "$root\target\i686-pc-windows-msvc\release\dinput.dll" "$game\dinput.dll" -Force
 Copy-Item "$build\${Mission}x.int" "$game\SCRIPTS\$($Mission.ToUpper())X.INT" -Force
 Copy-Item "$build\main.int" "$game\SCRIPTS\MAIN.INT" -Force
-if ($live) { Copy-Item $steps "$game\ka-live.txt" -Force } elseif (Test-Path "$game\ka-live.txt") { Remove-Item "$game\ka-live.txt" -Force }
+if ($live) { [IO.File]::WriteAllText("$game\ka-live.txt", ((Get-Content $steps) -join "`n") + "`n") } elseif (Test-Path "$game\ka-live.txt") { Remove-Item "$game\ka-live.txt" -Force }
 & "$PSScriptRoot\run-game.ps1" -Game $game -Out $out -Input_ "$PSScriptRoot\skip-movies.txt" -Seconds $Seconds -Speed $Speed -InputUntil 'KATEST', 'LIVE' -Until 'KATEST DONE', 'LIVE DONE', 'Debrief menu' |
     Where-Object { $_ -notmatch '^  window' }
 if (-not (Test-Path "$out\game.log")) { exit 3 }
@@ -51,6 +51,7 @@ if ($live) {
     $log = Get-Content "$out\game.log"
     if ($log -match 'LIVE FAILED') { 'the test failed'; exit 1 }
     if ($log -match 'LIVE DONE') { 'the test passed'; exit 0 }
+    'the test failed: the game stopped before the last step'; exit 1
 }
 Push-Location $root
 try { cargo run -q -- check $out; $code = $LASTEXITCODE } finally { Pop-Location }
