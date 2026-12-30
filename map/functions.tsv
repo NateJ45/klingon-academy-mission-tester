@@ -1,0 +1,1775 @@
+# Every function in ka.exe 1.0.2 that has a name or a known class or source file. Made by NameEverything.java.
+# address	name	class	place in the class's table	source file	how it is known
+00401750				resource/Marines.c	names its source file
+00401930	maybe_Attackers			resource/Marines.c	its own log message (a guess)
+0040204a	maybe_Defenders				its own log message (a guess)
+00402910				resource/Marines.c	names its source file
+00402c00				resource/Marines.c	names its source file
+00403bf0				resource/Marines.c	names its source file
+0040f790	CharVector_0	CharVector	0		in the class's table
+0040f7f0	OpVector_0	OpVector	0		in the class's table
+00413e00	caseD_0				recognised library code
+0042caf0	Sphere_1	Sphere	1		in the class's table
+0042cb60	Sphere_0	Sphere	0		in the class's table
+0042cb80	Sphere_4	Sphere	4		in the class's table
+0042cc20	Sphere_2	Sphere	2		in the class's table
+0042cc40	Sphere_3	Sphere	3		in the class's table
+0042cc70	Geometry_2	Geometry	2		in the class's table
+0042cca0	Geometry_3	Geometry	3		in the class's table
+0042ce80	Geometry_0	Geometry	0		in the class's table
+0042ceb0	Geometry_1	Geometry	1		in the class's table
+00432850	ScreenButton_1	ScreenButton	1		in the class's table
+004328c0	ScreenButton_2	ScreenButton	2		in the class's table
+00432ae0	ScreenButton_0	ScreenButton	0		in the class's table
+00432cc0	ScreenButton_3	ScreenButton	3		in the class's table
+00432d80	ScreenImage_0	ScreenImage	0		in the class's table
+00432db0	ScreenImage_3	ScreenImage	3		in the class's table
+00433040	ScreenListBox_1	ScreenListBox	1		in the class's table
+004331a0	ScreenListBox_2	ScreenListBox	2		in the class's table
+004335f0	ScreenListBox_0	ScreenListBox	0		in the class's table
+004366d0	ScreenControl_1	ScreenControl	1		in the class's table
+004366e0	ScreenControl_2	ScreenControl	2		in the class's table
+00436ab0	ScreenShipDisplay_0	ScreenShipDisplay	0		in the class's table
+00436b00	ScreenShipDisplay_3	ScreenShipDisplay	3		in the class's table
+00436cc0	ScreenSlider_1	ScreenSlider	1		in the class's table
+00436d10	ScreenSlider_2	ScreenSlider	2		in the class's table
+00436d70	ScreenSlider_0	ScreenSlider	0		in the class's table
+00437190	ScreenTextControl_1	ScreenTextControl	1		in the class's table
+004371e0	ScreenTextControl_2	ScreenTextControl	2		in the class's table
+00437370	ScreenTextControl_0	ScreenTextControl	0		in the class's table
+004375b0	ScreenTextInputControl_1	ScreenTextInputControl	1		in the class's table
+00437600	ScreenTextInputControl_2	ScreenTextInputControl	2		in the class's table
+00437790	ScreenTextInputControl_0	ScreenTextInputControl	0		in the class's table
+00437890	ScreenTextControl_3	ScreenTextControl	3		in the class's table
+004378b0	ScreenTextInputControl_3	ScreenTextInputControl	3		in the class's table
+00441ba0	ActiveSockIter_0	ActiveSockIter	0		in the class's table
+00441d00	cmd_addshiptoscenario				script command
+00441da0	cmd_addshiptoscenariowithcost				script command
+00441e70	cmd_msishost				script command
+00441ea0	cmd_msgetgamename				script command
+00441ed0	cmd_msgetmyslot				script command
+00441f00	cmd_msgetvictoryconditions				script command
+00441f20	cmd_msgetgametype				script command
+00441f50	cmd_msgettime				script command
+00441f70	cmd_msgetrepair				script command
+00441fa0	cmd_msgetdifficulty				script command
+00441fc0	cmd_msgetkills				script command
+00441ff0	cmd_msgetsharepoints				script command
+00442010	cmd_msgetshippoints				script command
+00442030	cmd_msgetnumslots				script command
+00442050	cmd_msgetnumplayers				script command
+00442090	cmd_msgetnumbots				script command
+004420d0	cmd_msclearslotinfo				script command
+00442110	cmd_msgetslotstatus				script command
+00442170	cmd_msgetslotname				script command
+004421d0	cmd_msGetSlotGenericString				script command
+00442270	cmd_msSetSlotGenericString				script command
+00442330	cmd_msgetslotrace				script command
+00442390	cmd_msgetslotshiptype				script command
+004423f0	cmd_msgetslotshipname				script command
+00442480	cmd_msgetslotplayernum				script command
+004424d0	cmd_msgetslotteam				script command
+00442530	cmd_msgetslotescort				script command
+00442590	cmd_msgetslotislocal				script command
+004425f0	cmd_abandonShipsForSlot				script command
+00442630	cmd_mssetslotinfo				script command
+00442730	cmd_mssendslotinfoupdate				script command
+00442cd0	cmd_netcallback				script command
+00442ed0	cmd_setnetcallbackhandler				script command
+004431d0	cmd_clearnetcallback				script command
+00443260	cmd_clearnetcallbackhandler				script command
+00443380	cmd_setplayerdisconnecthandler				script command
+00443410	cmd_setlatejoinhandler				script command
+004434c0	cmd_setswitchshiphandler				script command
+00443550	cmd_settakeovershiphandler				script command
+004435a0	cmd_postchatmessage				script command
+004435f0	cmd_postpregamechatmessage				script command
+00443640	cmd_getshipfromnetid				script command
+004436a0	cmd_getnetidfromship				script command
+00443700	cmd_getplayerfromship				script command
+00443770	cmd_getnetIdFromSlot				script command
+004437d0	cmd_getShipFromSlot				script command
+00443840	cmd_outputDebugString				script command
+00443890	cmd_getslotcrew				script command
+004438f0	cmd_getslotcrewexperience				script command
+00443950	cmd_getslotmarines				script command
+004439b0	cmd_getslotmarinesexperience				script command
+00443a10	cmd_getsloteliteofficer				script command
+00443ab0	cmd_getslotshippointcost				script command
+00443b10	cmd_getslottotalpointcost				script command
+00443b70	cmd_shipsetelites				script command
+00443d70	cmd_shipsetlifeforms				script command
+00443eb0	cmd_msgetslotcustomshipname				script command
+00443f40	cmd_switchships				script command
+00443fd0	cmd_islocalship				script command
+00444060	cmd_setelitecost				script command
+004440e0	cmd_setlifeformcost				script command
+004441b0	cmd_getservertime				script command
+004441d0	cmd_getlatejoinflag				script command
+0045d200	ScenarioData_0	ScenarioData	0		in the class's table
+0045d220	CampaignData_0	CampaignData	0		in the class's table
+0045d2a0	QuickMatchData_0	QuickMatchData	0		in the class's table
+004688a0	PacketSockStream_13	PacketSockStream	13		in the class's table
+00468b20	PacketSockStream_5	PacketSockStream	5		in the class's table
+00468b60	PacketSockStream_8	PacketSockStream	8		in the class's table
+00468ba0	PacketSockStream_6	PacketSockStream	6		in the class's table
+00468d80	PacketSockStream_9	PacketSockStream	9		in the class's table
+00468f50	PacketSockStream_10	PacketSockStream	10		in the class's table
+00468f80	PacketSockStream_11	PacketSockStream	11		in the class's table
+004691d0	PacketSockListenStream_4	PacketSockListenStream	4		in the class's table
+004692f0	PacketSockListenStream_11	PacketSockListenStream	11		in the class's table
+00469300	PacketSockListenStream_12	PacketSockListenStream	12		in the class's table
+00469310	PacketSockStream_0	PacketSockStream	0		in the class's table
+00469330	PacketSockGroupStream_0	PacketSockGroupStream	0		in the class's table
+00469350	PacketSockListenStream_0	PacketSockListenStream	0		in the class's table
+004693e0	PacketSockDGRAM_10	PacketSockDGRAM	10		in the class's table
+004694b0	PacketSockDGRAM_0	PacketSockDGRAM	0		in the class's table
+0046a290	Sock_3	Sock	3		in the class's table
+0046a2d0	Sock_5	Sock	5		in the class's table
+0046a2e0	Sock_6	Sock	6		in the class's table
+0046a2f0	Sock_7	Sock	7		in the class's table
+0046a300	Sock_8	Sock	8		in the class's table
+0046a310	Sock_1	Sock	1		in the class's table
+0046a340	Sock_2	Sock	2		in the class's table
+0046a520	Sock_9	Sock	9		in the class's table
+0046a8a0	Sock_0	Sock	0		in the class's table
+0046a910	SockGroup_0	SockGroup	0		in the class's table
+0046aa50	SockStream_4	SockStream	4		in the class's table
+0046aac0	SockStream_13	SockStream	13		in the class's table
+0046aad0	SockStream_5	SockStream	5		in the class's table
+0046ab10	SockStream_10	SockStream	10		in the class's table
+0046ac00	SockStream_11	SockStream	11		in the class's table
+0046acf0	SockStream_12	SockStream	12		in the class's table
+0046ad70	SockStream_8	SockStream	8		in the class's table
+0046ad80	SockStream_14	SockStream	14		in the class's table
+0046ae50	SockListenStream_10	SockListenStream	10		in the class's table
+0046af10	SockListenStream_4	SockListenStream	4		in the class's table
+0046b000	SockStream_0	SockStream	0		in the class's table
+0046b020	SockListenStream_0	SockListenStream	0		in the class's table
+0046b330	SockDGRAM_4	SockDGRAM	4		in the class's table
+0046b3a0	SockDGRAM_10	SockDGRAM	10		in the class's table
+0046b450	SockDGRAM_0	SockDGRAM	0		in the class's table
+0046d410	maybe_AudioOpen				its own log message (a guess)
+0046f3d0				Bmp.c	names its source file
+0046f650				Bmp.c	names its source file
+0046fad0				Breakdwn.c	names its source file
+0046fda0				Breakdwn.c	names its source file
+0047eaf0				Dialog.c	names its source file
+0047f160	maybe_executeReply				its own log message (a guess)
+00487440	maybe_engineerRestoreDCValues				its own log message (a guess)
+00496480				History.c	names its source file
+00496890	maybe_iconMgrClose				its own log message (a guess)
+00496b50	cmd_shipsetnumphotons				script command
+00496bf0	cmd_shipgetnumphotons				script command
+00496c60	cmd_shipgetmaxphotons				script command
+00496cd0	cmd_shipcheckresource				script command
+00498430	cmd_createlib				script command
+004984a0	cmd_deletelib				script command
+00498510	cmd_addlibentry				script command
+00498680	cmd_deletelibentry				script command
+00498720	cmd_loadship				script command
+004987a0	cmd_loadshipat				script command
+00498950	cmd_loadshipstate				script command
+00498a10	cmd_loadshipstateat				script command
+00498c00	cmd_loadobject				script command
+00498c80	cmd_shipaction				script command
+00498df0	cmd_moveobject				script command
+00498f60	cmd_deleteobject				script command
+00498fb0	cmd_shipname				script command
+00499050	cmd_shipphotoncolor				script command
+004990f0	cmd_shipsetplayer				script command
+00499140	cmd_shipmainpower				script command
+00499150	cmd_shipresource				script command
+00499160	cmd_shipresourcestate				script command
+00499170	cmd_shipprimarypower				script command
+00499180	cmd_shipsecondarypower				script command
+00499190	cmd_shipsystem				script command
+004991a0	cmd_shipsystemresource				script command
+004991b0	cmd_shipdamagelocation				script command
+004991d0	cmd_displaybridge				script command
+00499200	cmd_display3d				script command
+00499280	cmd_objectrange				script command
+00499370	cmd_sayoptscored				script command
+004994c0	cmd_incrementscore				script command
+00499510	cmd_getscore				script command
+00499530	cmd_setscore				script command
+00499570	cmd_getstardate				script command
+00499590	cmd_setstardate				script command
+004995d0	cmd_getshipstat				script command
+004996b0	cmd_getshippower				script command
+00499790	cmd_getshipspeed				script command
+00499820	cmd_setusehandler				script command
+00499900	cmd_addeventhandlertoship				script command
+004999e0	cmd_addtimedelaycallback				script command
+00499a90	cmd_deletetimedelaycallback				script command
+00499ae0	cmd_deletealltimedelaycallbacks				script command
+00499af0	cmd_setactivatehandler				script command
+00499bd0	cmd_registersolarsystem				script command
+00499c60	cmd_regsolarsystemexit				script command
+00499cf0	cmd_initverbalcallbacks				script command
+00499d00	cmd_closeverbalcallbacks				script command
+00499d10	cmd_initdebriefblocks				script command
+00499d20	cmd_initstatstrings				script command
+00499d30	cmd_initobjectiveblocks				script command
+00499d40	cmd_setverbalhandler				script command
+00499d90	cmd_addhuddialog				script command
+00499fa0	cmd_addlbxdialog				script command
+0049a0e0	cmd_addlbxtitle				script command
+0049a1d0	cmd_addlbxstardate				script command
+0049a2c0	cmd_setlbxmode				script command
+0049a2d0	cmd_unsetlbxmode				script command
+0049a5e0	cmd_boardedhandler				script command
+0049a680	cmd_shipdisablehandler				script command
+0049a720	cmd_shipdeathhandler				script command
+0049a7c0	cmd_shipdeletehandler				script command
+0049a860	cmd_shipdamagehandler				script command
+0049a900	cmd_findobj				script command
+0049a980	cmd_warp				script command
+0049aab0	cmd_turnon				script command
+0049ab60	cmd_turnoff				script command
+0049ac10	cmd_shipsetrelv				script command
+0049adf0	cmd_shipsetabsv				script command
+0049af80	cmd_shipsetaim				script command
+0049b0e0	cmd_shipsetcourse				script command
+0049b270	cmd_addhail				script command
+0049b340	cmd_addstarfleethail				script command
+0049b390	cmd_removehail				script command
+0049b480	cmd_inrangeof				script command
+0049b560	cmd_iterateover				script command
+0049b5f0	cmd_validshiphandle				script command
+0049b660	cmd_validhandle				script command
+0049b6d0	cmd_shipgetname				script command
+0049b750	cmd_shipgetaiplanname				script command
+0049b7e0	cmd_getshiporientation				script command
+0049b890	cmd_getshiprate				script command
+0049b960	cmd_setshiprate				script command
+0049ba70	cmd_blowshipup				script command
+0049bae0	cmd_debug				script command
+0049bb40	cmd_movetooffset				script command
+0049bcf0	cmd_movebetween				script command
+0049be20	cmd_damageshipsys				script command
+0049bf60	cmd_damagesubsys				script command
+0049c0c0	cmd_exitgame				script command
+0049c0d0	cmd_getresstate				script command
+0049c1d0	cmd_manualtractoron				script command
+0049c280	cmd_manualtractoroff				script command
+0049c2e0	cmd_istractoring				script command
+0049c380	cmd_istractored				script command
+0049c420	cmd_mmsaymessage				script command
+0049c530	cmd_mmsayoption				script command
+0049c680	cmd_mmsayreply				script command
+0049c780	cmd_mmsayoptscored				script command
+0049c910	cmd_netsyncgame				script command
+0049c930	cmd_netismaster				script command
+0049c950	cmd_netenumplayers				script command
+0049c970	cmd_netenumships				script command
+0049c9c0	cmd_netaddship				script command
+0049ca50	cmd_registernetjoincallback				script command
+0049ca60	cmd_nettossinfohandler				script command
+0049ca70	cmd_nettossinfo				script command
+0049ca90	cmd_netdisconnecthandler				script command
+0049caa0	cmd_netshutdownhandler				script command
+0049cab0	cmd_netregisterrobot				script command
+0049caf0	cmd_netregisterball				script command
+0049cb30	cmd_netishuman				script command
+0049cb60	cmd_netmastername				script command
+0049cb80	cmd_netmasterhandler				script command
+0049cb90	cmd_netsetteam				script command
+0049cbd0	cmd_netgetteam				script command
+0049cc00	cmd_netgetslot				script command
+0049cc30	cmd_netgetnumplayers				script command
+0049cc50	cmd_waitforkeypress				script command
+0049cc80	cmd_billboardinsert				script command
+0049cca0	cmd_billboardupdate				script command
+0049ccc0	cmd_billboardcolor				script command
+0049cce0	cmd_billboarddelete				script command
+0049ccf0	cmd_shipsetdefaultmessage				script command
+0049cf30	cmd_shipflushdefaultmessages				script command
+0049cfa0	cmd_iogetfilelistship				script command
+0049d050	cmd_iogetstr				script command
+0049d110	cmd_iogetint				script command
+0049d1b0	cmd_srand				script command
+0049d350	cmd_random				script command
+0049d3c0	cmd_history				script command
+0049d400	cmd_historyflush				script command
+0049d410	cmd_setshipspeed				script command
+0049d510	cmd_timerset				script command
+0049d520	cmd_timerget				script command
+0049d560	cmd_filewrite				script command
+0049d680	cmd_getwarptargetname				script command
+0049d720	cmd_getwarpqssname				script command
+0049d960	cmd_setwarptarget				script command
+0049da60	cmd_setwarpqss				script command
+0049dce0	cmd_setwarpname				script command
+0049de30	cmd_shipgetprimaryname				script command
+0049ded0	cmd_shipgetsecondaryname				script command
+0049df70	cmd_setexitmissioncallback				script command
+0049dfc0	cmd_optionsinterface				script command
+0049dfd0	cmd_getobjradius				script command
+0049e050	cmd_moveto				script command
+0049e160	cmd_movetoqss				script command
+0049e3c0	cmd_movetowarptarget				script command
+0049e4a0	cmd_closesimulator				script command
+0049e4c0	cmd_initsimulator				script command
+0049e4d0	cmd_setstatusbar			Intextra.c	script command
+0049e640	cmd_updatestatusbar			Intextra.c	script command
+0049e760	cmd_deletestatusbar			Intextra.c	script command
+0049e7c0	cmd_shipmodifyresource				script command
+0049e890	cmd_shipresourcefailhandler				script command
+0049e910	cmd_getshipreseff				script command
+0049e9e0	cmd_shipsetalertstatus				script command
+0049ea60	cmd_shipsetidentified				script command
+0049eb00	cmd_shipgetalertstatus				script command
+0049eba0	cmd_shipalerthandler				script command
+0049ec00	cmd_shipsetfriendly				script command
+0049ec90	cmd_getwarptargetplanet				script command
+0049ed00	cmd_shipaddobjective				script command
+0049ee40	cmd_shipdeleteobjective				script command
+0049eef0	cmd_shipsetobjectivestate				script command
+0049efe0	cmd_shipsetobjectivelevel				script command
+0049f0d0	cmd_shipsetobjectivevisible				script command
+0049f1c0	cmd_shipdeleteobjectives				script command
+0049f220	cmd_shipsethidden				script command
+0049f2c0	cmd_shipsetscan				script command
+0049f360	cmd_fadetocolor				script command
+0049f550	cmd_fadefromcolor				script command
+0049f750	cmd_shipgetwarpname				script command
+0049f7f0	cmd_version				script command
+0049f820	cmd_getnumplanets				script command
+0049f840	cmd_getplanet				script command
+0049f8f0	cmd_setwarpsuccess				script command
+0049f940	cmd_setprewarp				script command
+0049f990	cmd_setwarpcomplete				script command
+0049f9e0	cmd_shipsetwarpposoffset				script command
+0049fb90	cmd_shipsetwarpposbetween				script command
+0049fcc0	cmd_shipsetwarppos				script command
+0049fe50	cmd_mainmenu				script command
+0049ffa0	cmd_mainmenubutton				script command
+004a0130	cmd_getdifficulty				script command
+004a0190	cmd_pausegame				script command
+004a01d0	cmd_shipgetwarppos				script command
+004a0290	cmd_getpos				script command
+004a0350	cmd_shipgetrelativepos				script command
+004a04f0	cmd_shipdisableresource				script command
+004a05b0	cmd_shipenableresource				script command
+004a0670	cmd_getsystemname				script command
+004a0720	cmd_getshipname				script command
+004a07a0	cmd_getresefeff				script command
+004a0880	cmd_shipsetunscannable				script command
+004a0920	cmd_setdefaultentercall				script command
+004a0970	cmd_setdefaultexitcall				script command
+004a09c0	cmd_objsettarget				script command
+004a0c70	cmd_shipsettarget				script command
+004a0d40	cmd_shipgettarget				script command
+004a0df0	cmd_shipsetdeathmsg				script command
+004a0f30	cmd_shipsetdisabledmsg				script command
+004a1070	cmd_shipgetsubtargetstr				script command
+004a1110	cmd_saveexports				script command
+004a1210	cmd_loadexports				script command
+004a1310	cmd_warpnow				script command
+004a1440	cmd_doeditexports				script command
+004a1750	cmd_readlinefile				script command
+004a19c0	cmd_atoi				script command
+004a1a20	cmd_docaptainslog				script command
+004a1cb0	cmd_musictransong				script command
+004a1de0	cmd_musicstop				script command
+004a1df0	cmd_musicforcestop				script command
+004a1e00	cmd_shipgetarmorrating				script command
+004a1e70	cmd_shipsetarmorrating				script command
+004a1f20	cmd_setdiamediacallback				script command
+004a1f70	cmd_moveinfrontof				script command
+004a20a0	cmd_objectgetname				script command
+004a2120	cmd_spacesetcolor				script command
+004a22b0	cmd_mmqmessage				script command
+004a2390	cmd_stringsget				script command
+004a2480	cmd_mmqflush				script command
+004a2490	cmd_spacesetmissionnum				script command
+004a24f0	cmd_shipsetdbaseindexmsg				script command
+004a2770	cmd_warpaddsys				script command
+004a2820	cmd_warpquerysys				script command
+004a2910	cmd_warpdelsys				script command
+004a2a90	cmd_warpdelallsys				script command
+004a2ac0	cmd_arrayadd				script command
+004a2b80	cmd_arraysetelement				script command
+004a2c70	cmd_arrayclear				script command
+004a2cb0	cmd_arrayclose				script command
+004a2cc0	cmd_arraynew				script command
+004a2ce0	cmd_arrayquery				script command
+004a2da0	cmd_arrayfree				script command
+004a2de0	cmd_arraygetnumelements				script command
+004a2e40	cmd_queryengine				script command
+004a2f30	cmd_setmissionavalible				script command
+004a2fc0	cmd_shipsetcombatmusicdelay				script command
+004a3020	cmd_getplayerdeathreason				script command
+004a3040	cmd_shipgetresflags				script command
+004a3150	cmd_shiprepairresource				script command
+004a3270	cmd_scriptkeystart				script command
+004a32c0	cmd_scriptkeyadd				script command
+004a34d0	cmd_scriptkeyend				script command
+004a34e0	cmd_playercollideplanetmsgs				script command
+004a35e0	cmd_shipsetbridgeview				script command
+004a3680	cmd_showcredits				script command
+004a36a0	cmd_checkcd				script command
+004a3700	cmd_strlen				script command
+004a3750	cmd_exitinterface				script command
+004a3770	cmd_countpeople				script command
+004a3850	cmd_throttleresource				script command
+004a39e0	cmd_dothingtoothership				script command
+004a3ac0	cmd_selectanimation				script command
+004a3b50	cmd_addsystemobjective				script command
+004a3c30	cmd_addinsystemobjective				script command
+004a3d60	cmd_addinsystemptobjective				script command
+004a3fb0	cmd_setdefaultwarplocation				script command
+004a4180	cmd_setnavobjectivevisible				script command
+004a4210	cmd_setnavobjectivehidden				script command
+004a42a0	cmd_setmissiondeadline				script command
+004a4310	cmd_setmissiondeadlinewarning				script command
+004a4380	cmd_getrelativemissiontime				script command
+004a43c0	cmd_initmissiondeadline				script command
+004a43e0	cmd_closemissiondeadline				script command
+004a4400	cmd_setmissiondeadlinehandler				script command
+004a4450	cmd_setlbxabortcallback				script command
+004a44a0	cmd_shipdestroyresource				script command
+004a45a0	cmd_addrandomlegendaryofficer				script command
+004a4600	cmd_getexperience				script command
+004a46b0	cmd_getcommprecision				script command
+004a4780	cmd_setexperience				script command
+004a4890	cmd_restorecrew				script command
+004a48f0	cmd_restoremarines				script command
+004a4950	cmd_shipsetindex				script command
+004a49f0	cmd_shipfindbyindex				script command
+004a4a60	cmd_shipgetindex				script command
+004a4b00	cmd_shipgetstatus				script command
+004a4b60	cmd_shipfindfirst				script command
+004a4bd0	cmd_shipfindnext				script command
+004a4c90	cmd_inithuddialogs				script command
+004a4ca0	cmd_closehuddialogs				script command
+004a4cb0	cmd_getsubstring				script command
+004a4e00	cmd_getnthwordinstring				script command
+004a4ef0	cmd_getstringfromuser				script command
+004a4fd0	cmd_qbgetsystem				script command
+004a5000	cmd_shipsetinvulnerable				script command
+004a50c0	cmd_shipsetmaxmarines				script command
+004a5180	cmd_shipsetmaxcrew				script command
+004a5240	cmd_shipgetmaxlifeforms				script command
+004a52c0	cmd_shipIsEnemyOfMine				script command
+004a53a0	cmd_getNearestEnemy				script command
+004a5430	cmd_getShipDistance				script command
+004a5520	cmd_shipwarpcorebreach				script command
+004a5640	cmd_shipisfriendly				script command
+004a56c0	cmd_setboardingpartytarget				script command
+004a57f0	cmd_getboardingpartytarget				script command
+004a5900	cmd_countenemymarines				script command
+004a59e0	cmd_shipconvertcrew				script command
+004a5aa0	cmd_getshipqss				script command
+004a5ba0	cmd_setfleetcommander				script command
+004a5cd0	cmd_shiphulkifyship				script command
+004a5da0	cmd_getlinefromfile				script command
+004a5e70	cmd_sethudnamecolor				script command
+004a5f30	cmd_sethudnamecolor2				script command
+004a5ff0	cmd_shipgetjamteam				script command
+004a6070	cmd_shipsetjamteam				script command
+004a6130	cmd_fadelbxin				script command
+004a62b0	cmd_fadelbxout				script command
+004a6430	cmd_repairsingleresource				script command
+004a6550	cmd_qbgetship				script command
+004a6620	cmd_qbgetsystemcoords				script command
+004a6690	cmd_setteamrelationship				script command
+004a6770	cmd_getteamrelationship				script command
+004a6810	cmd_setdebrieftitle				script command
+004a6870	cmd_adddebriefblock				script command
+004a6920	cmd_setstatstring				script command
+004a69b0	cmd_addobjectiveblock				script command
+004a6a50	cmd_addlegendaryofficer				script command
+004a6b10	cmd_removelegendaryofficer				script command
+004a6bd0	cmd_shipcollide				script command
+004a6c90	cmd_tallydamage				script command
+004a6d90	cmd_musicsetsong				script command
+004a6df0	cmd_shipmakesilent				script command
+004a6eb0	cmd_getshipclass				script command
+004a6f60	cmd_getgamespeed				script command
+004a6f90	cmd_setgamespeed				script command
+004a7000	cmd_getteambyindex				script command
+004a7070	cmd_getshipaxis				script command
+004a7180	cmd_makeuncapturable				script command
+004a7200	cmd_shipsetcargo				script command
+004a72c0	cmd_shipgetcargo				script command
+004a7370	cmd_iscelestial				script command
+004a73f0	cmd_sethelmscreenmap				script command
+004a7450	cmd_musicfade				script command
+004a74a0	cmd_setneutralteam				script command
+004a74f0	cmd_getkillcredit				script command
+004a7580	cmd_checkrelease				script command
+004a7590	cmd_setenemyteam				script command
+004a75e0	cmd_initSystemAllowance				script command
+004a7630	cmd_setSystemAllowance				script command
+004a76d0	cmd_setmfdline				script command
+004a7860	cmd_setmfdlinesecondary				script command
+004a79f0	cmd_flushmfdlines				script command
+004a7a00	cmd_setwarploadscreen				script command
+004a7ac0	cmd_setpropercd				script command
+004a7b10	cmd_setsciencescanline				script command
+004a7ba0	cmd_setspacedustmode				script command
+004a7bf0	cmd_pauseplayershipambientswhenmovieplays				script command
+004a7c40	cmd_playambientsound				script command
+004a7ce0	cmd_stopambientsound				script command
+004a7d30	cmd_setgamearea				script command
+004a7d80	cmd_ship_isinmask				script command
+004a7e50	cmd_shipfindfirstdoa				script command
+004a7ec0	cmd_shipfindnextdoa				script command
+004a7f90	cmd_aicommandwith1arg				script command
+004a80a0	cmd_aicommandwith2arg				script command
+004a80b0	cmd_aicommandwith3arg				script command
+004a80c0	cmd_aicommandwith4arg				script command
+004a80d0	cmd_aicommandwith5arg				script command
+004a80e0	cmd_aicommandwith6arg				script command
+004a80f0	cmd_aicommandwith7arg				script command
+004a8100	cmd_aicommandwith8arg				script command
+004a8110	cmd_aicommandwith9arg				script command
+004a8120	cmd_aicommandwith10arg				script command
+004a8130	cmd_aicommandwith11arg				script command
+004a8140	cmd_aicommandwith12arg				script command
+004a8150	cmd_aicommandwith13arg				script command
+004a8160	cmd_aicommandwith14arg				script command
+004a8170	cmd_aicommandwith15arg				script command
+004a8180	cmd_aicommandwith16arg				script command
+004a8c80	cmd_fillwin3x3				script command
+004a8d30	cmd_format				script command
+004a8ec0	cmd_print				script command
+004a8f50	cmd_selectfilelist				script command
+004a90b0	cmd_tokenize				script command
+004a92e0	cmd_printrect				script command
+004a9410	cmd_selectwin				script command
+004a9490	cmd_display				script command
+004a94f0	cmd_displayraw				script command
+004a9550	cmd_fadein				script command
+004a95e0	cmd_fadeout				script command
+004a9680	cmd_movieflags				script command
+004a96b0	cmd_playmovie				script command
+004a9780	cmd_playmovierect				script command
+004a98b0	cmd_stopmovie				script command
+004a98d0	cmd_deleteregion				script command
+004a9940	cmd_activateregion				script command
+004a9980	cmd_checkregion				script command
+004a9b90	cmd_addregionproc				script command
+004a9d00	cmd_addregionrightproc				script command
+004a9df0	cmd_createwin				script command
+004a9f00	cmd_resizewin				script command
+004aa010	cmd_scalewin				script command
+004aa120	cmd_deletewin				script command
+004aa510	cmd_saymessagetimeout				script command
+004aa610	cmd_gotoxy				script command
+004aa7f0	cmd_addbutton				script command
+004aa9a0	cmd_addbuttontext				script command
+004aaa60	cmd_addbuttongfx				script command
+004aabe0	cmd_addbuttonproc				script command
+004aad50	cmd_addbuttonrightproc				script command
+004aae40	cmd_showwin				script command
+004aae50	cmd_deletebutton				script command
+004aaef0	cmd_fillwin				script command
+004ab020	cmd_fillrect				script command
+004ab240	cmd_hidemouse				script command
+004ab250	cmd_showmouse				script command
+004ab260	cmd_mouseshape				script command
+004ab340	cmd_setglobalmousefunc				script command
+004ab350	cmd_displaygfx				script command
+004ab3e0	cmd_loadpalettetable				script command
+004ab440	cmd_addnamedevent				script command
+004ab4a0	cmd_addnamedhandler				script command
+004ab500	cmd_clearnamed				script command
+004ab550	cmd_signalnamed				script command
+004ab5a0	cmd_addkey				script command
+004ab660	cmd_deletekey				script command
+004ab6e0	cmd_refreshmouse				script command
+004ab730	cmd_setfont				script command
+004ab780	cmd_settextflags				script command
+004ab7d0	cmd_settextcolor				script command
+004aba70	cmd_sethighlightcolor				script command
+004abc80	cmd_sayoptionflags				script command
+004ac3d0	cmd_soundplay				script command
+004ac480	cmd_soundpause				script command
+004ac510	cmd_soundresume				script command
+004ac5a0	cmd_soundstop				script command
+004ac630	cmd_soundrewind				script command
+004ac6b0	cmd_sounddelete				script command
+004ac730	cmd_setoneoptpause				script command
+004b8d10	registerScriptCommand				worked out by hand
+004b8f80	maybe_getNetIdFromShip				its own log message (a guess)
+004ba460	maybe_GetShipPower				its own log message (a guess)
+004ba6c0	maybe_setUseHandlerInterpret				its own log message (a guess)
+004ba740	maybe_setActivateHandlerInterpret				its own log message (a guess)
+004ba7b0	maybe_interpretAddEventHandlerToShip				its own log message (a guess)
+004ba920	maybe_interpretGetHandle				its own log message (a guess)
+004bc6a0	maybe_interpretGetShipStat				its own log message (a guess)
+004bc750	maybe_interpretGetShipResEff				its own log message (a guess)
+004bc810	maybe_interpretGetResEfEff				its own log message (a guess)
+004bd0b0	maybe_moveShipInFrontOf				its own log message (a guess)
+004bf3d0	debugPrint				worked out by hand
+004bf3e0	debugPrintLevel				worked out by hand
+004c3910	takeScreenshot				worked out by hand
+004c39d0	runKeyCommand				worked out by hand
+004c4ba0				Key.c	names its source file
+004c6790	developerMenuBack				worked out by hand
+004ca5c0	maybe_librarySetDatabaseLocation				its own log message (a guess)
+004cb140	maybe_findDiskEntry				its own log message (a guess)
+004d6680				main.cpp	names its source file
+004e84a0	maybe_strmgrGetString				its own log message (a guess)
+004e90d0	maybe_copyFile			Misc.c	its own log message (a guess)
+004eac10	maybe_mouseSetFrame				its own log message (a guess)
+004ec840	maybe_subtitle				its own log message (a guess)
+004ee7c0	maybe_musicLoadSongs				its own log message (a guess)
+004f06b0				navstat.cpp	names its source file
+004f7c30	maybe_nevs_initonce				its own log message (a guess)
+004f8090	maybe_nevs_update				its own log message (a guess)
+004fba20	maybe_loadObjectData				its own log message (a guess)
+005046d0				Phaser.cpp	names its source file
+00509770				Pointmgr.c	names its source file
+005098e0				Pointmgr.c	names its source file
+00509a00				Pointmgr.c	names its source file
+0050b320				Power.c	names its source file
+0050f440				Power.c	names its source file
+0050f8b0				Power.c	names its source file
+005115c0	RCloakShip_2	RCloakShip	2		in the class's table
+00511630	RCloakShipWhenNotFacing_2	RCloakShipWhenNotFacing	2		in the class's table
+00511730	RUncloakShip_2	RUncloakShip	2		in the class's table
+00511ac0	TimeToDecloak_2	TimeToDecloak	2		in the class's table
+00511d90	MonitorCloaking_2	MonitorCloaking	2		in the class's table
+00511ed0	GetMaxETA_2	GetMaxETA	2		in the class's table
+00512100	RProcess_3	RProcess	3		in the class's table
+00512110	RProcess_5	RProcess	5		in the class's table
+00512120	RCloakShip_0	RCloakShip	0		in the class's table
+00512150	RCloakShipWhenNotFacing_0	RCloakShipWhenNotFacing	0		in the class's table
+00512180	RUncloakShip_0	RUncloakShip	0		in the class's table
+005121b0	ETA_0	ETA	0		in the class's table
+005121f0	TimeToDecloak_0	TimeToDecloak	0		in the class's table
+00512220	MonitorCloaking_0	MonitorCloaking	0		in the class's table
+00512250	GetMaxETA_0	GetMaxETA	0		in the class's table
+00512680	maybe_regionAddPoint				its own log message (a guess)
+00512720	maybe_regionDelete				its own log message (a guess)
+00512760	maybe_regionAddName				its own log message (a guess)
+00512790	maybe_regionGetName				its own log message (a guess)
+005127b0	maybe_regionGetUserData				its own log message (a guess)
+005127d0	maybe_regionSetUserData				its own log message (a guess)
+00515f00	FastOrbitAttackProcess_2	FastOrbitAttackProcess	2		in the class's table
+005161e0	FastOrbitAttackPlan_7	FastOrbitAttackPlan	7		in the class's table
+00516340	FastOrbitAttackPlan_0	FastOrbitAttackPlan	0		in the class's table
+005169e0	SimpleRetreatProcess_2	SimpleRetreatProcess	2		in the class's table
+00516e90	SimpleRetreatPlan_7	SimpleRetreatPlan	7		in the class's table
+00517000	SimpleRetreatPlan_0	SimpleRetreatPlan	0		in the class's table
+00517620	PolarRetreatProcess_2	PolarRetreatProcess	2		in the class's table
+00517af0	PolarRetreatPlan_7	PolarRetreatPlan	7		in the class's table
+00517ce0	PolarRetreatPlan_0	PolarRetreatPlan	0		in the class's table
+00518370	FightInPlacePlan_7	FightInPlacePlan	7		in the class's table
+00518620	FightInPlacePlan_0	FightInPlacePlan	0		in the class's table
+00518cd0	FaceAndFollowPlan_7	FaceAndFollowPlan	7		in the class's table
+00518f10	FaceAndFollowPlan_0	FaceAndFollowPlan	0		in the class's table
+005195a0	DiveInToDistancePlan_7	DiveInToDistancePlan	7		in the class's table
+005196d0	DiveInToDistancePlan_0	DiveInToDistancePlan	0		in the class's table
+00519d50	PreferredTargetPlan_7	PreferredTargetPlan	7		in the class's table
+00519e80	PreferredTargetPlan_0	PreferredTargetPlan	0		in the class's table
+00519fe0	DiveFullVelPlan_7	DiveFullVelPlan	7		in the class's table
+0051a3d0	DiveHalfVelPlan_7	DiveHalfVelPlan	7		in the class's table
+0051a7e0	DiveQuarterVelPlan_7	DiveQuarterVelPlan	7		in the class's table
+0051ac00	MainFightPlan_7	MainFightPlan	7		in the class's table
+0051ac40	MainFightPlan_0	MainFightPlan	0		in the class's table
+0051b5c0	MonitorFightPlanTarget_2	MonitorFightPlanTarget	2		in the class's table
+0051ba00	FightPlan_0	FightPlan	0		in the class's table
+0051cae0	AdjustCollisionAvoidanceFlags_2	AdjustCollisionAvoidanceFlags	2		in the class's table
+0051ccd0	SetFullCollisionAvoidanceFlags_2	SetFullCollisionAvoidanceFlags	2		in the class's table
+0051cd70	EmergencyReverseManeuver1_2	EmergencyReverseManeuver1	2		in the class's table
+0051dc10	EmergencyReverseManeuverPlan1_7	EmergencyReverseManeuverPlan1	7		in the class's table
+0051def0	EmergencyReverseManeuverPlan1_0	EmergencyReverseManeuverPlan1	0		in the class's table
+0051e890	EmergencyReverseManeuver2_2	EmergencyReverseManeuver2	2		in the class's table
+0051f330	EmergencyReverseManeuverPlan2_7	EmergencyReverseManeuverPlan2	7		in the class's table
+0051f710	EmergencyReverseManeuverPlan2_0	EmergencyReverseManeuverPlan2	0		in the class's table
+00520050	EmergencyStopManeuverPlan1_7	EmergencyStopManeuverPlan1	7		in the class's table
+005203d0	EmergencyStopManeuverPlan1_0	EmergencyStopManeuverPlan1	0		in the class's table
+00520b20	EmergencyTurnProcess_2	EmergencyTurnProcess	2		in the class's table
+00520d40	EmergencyStopProcess_2	EmergencyStopProcess	2		in the class's table
+00521030	FollowTargetShipDuringInSystemWarpPlan_7	FollowTargetShipDuringInSystemWarpPlan	7		in the class's table
+00521050	FollowTargetShipDuringInSystemWarpPlan_0	FollowTargetShipDuringInSystemWarpPlan	0		in the class's table
+00521b70	FollowTargetShipDuringOutSystemWarpPlan_7	FollowTargetShipDuringOutSystemWarpPlan	7		in the class's table
+00521c20	FollowTargetShipDuringOutSystemWarpPlan_0	FollowTargetShipDuringOutSystemWarpPlan	0		in the class's table
+00522980	WarpToTargetShipDuringCombat_7	WarpToTargetShipDuringCombat	7		in the class's table
+005229a0	WarpToTargetShipDuringCombat_0	WarpToTargetShipDuringCombat	0		in the class's table
+005233f0	HighSpeedPotShotsFromDistanceProcess_2	HighSpeedPotShotsFromDistanceProcess	2		in the class's table
+00524350	HighSpeedPotShotsFromDistancePlan_7	HighSpeedPotShotsFromDistancePlan	7		in the class's table
+00524440	HighSpeedPotShotsFromDistancePlan_0	HighSpeedPotShotsFromDistancePlan	0		in the class's table
+00524a60	ResetTerrainLoiterUnderAppropriateCircumstances_2	ResetTerrainLoiterUnderAppropriateCircumstances	2		in the class's table
+00524e40	ResetAttackFromTerrainUnderAppropriateCircumstances_2	ResetAttackFromTerrainUnderAppropriateCircumstances	2		in the class's table
+00525060	DefendTerrainAttackPlan_0	DefendTerrainAttackPlan	0		in the class's table
+00526bf0	LoiterInAsteroidBeltProcess_2	LoiterInAsteroidBeltProcess	2		in the class's table
+00527050	LoiterInAsteroidBeltPlan_0	LoiterInAsteroidBeltPlan	0		in the class's table
+005273a0	DefendAsteroidBeltLoiterPlan_0	DefendAsteroidBeltLoiterPlan	0		in the class's table
+00527860	LoiterInAtmosphereProcess_2	LoiterInAtmosphereProcess	2		in the class's table
+00527c60	DefendAtmosphereLoiterPlan_0	DefendAtmosphereLoiterPlan	0		in the class's table
+005281f0	SearchForCloakedShipWhileFightingPlan_7	SearchForCloakedShipWhileFightingPlan	7		in the class's table
+00528270	SearchForCloakedShipWhileFightingPlan_0	SearchForCloakedShipWhileFightingPlan	0		in the class's table
+00528cf0	LeaveTerrainBeforeWarpingPlan_7	LeaveTerrainBeforeWarpingPlan	7		in the class's table
+00528df0	LeaveTerrainBeforeWarpingPlan_0	LeaveTerrainBeforeWarpingPlan	0		in the class's table
+00529380	FlyAwayFromTargetShipProcess_2	FlyAwayFromTargetShipProcess	2		in the class's table
+00529c30	FlyAwayFromTargetShipPlan_7	FlyAwayFromTargetShipPlan	7		in the class's table
+00529cf0	FlyAwayFromTargetShipPlan_0	FlyAwayFromTargetShipPlan	0		in the class's table
+0052a570	CloakFlyToSideDecloakUnloadHeaviesProcess_2	CloakFlyToSideDecloakUnloadHeaviesProcess	2		in the class's table
+0052b980	CloakFlyToSideDecloakUnloadHeaviesPlan_7	CloakFlyToSideDecloakUnloadHeaviesPlan	7		in the class's table
+0052bc00	CloakFlyToSideDecloakUnloadHeaviesPlan_0	CloakFlyToSideDecloakUnloadHeaviesPlan	0		in the class's table
+0052c720	DelayUntilNewPlanLoadedPlan_7	DelayUntilNewPlanLoadedPlan	7		in the class's table
+0052c740	DelayUntilNewPlanLoadedPlan_0	DelayUntilNewPlanLoadedPlan	0		in the class's table
+0052cd70	CloakFlyToShipDecloakUnloadWeaponsProcess_2	CloakFlyToShipDecloakUnloadWeaponsProcess	2		in the class's table
+0052d6b0	CloakFlyToShipDecloakUnloadWeaponsPlan_0	CloakFlyToShipDecloakUnloadWeaponsPlan	0		in the class's table
+0052e140	PrintProcess_2	PrintProcess	2		in the class's table
+0052e490	FastOrbitAttackProcess_0	FastOrbitAttackProcess	0		in the class's table
+0052e4c0	RProcess_2	RProcess	2		in the class's table
+0052e4d0	RSequential_7	RSequential	7		in the class's table
+0052e4f0	RSequential_0	RSequential	0		in the class's table
+0052e590	RDisabling_7	RDisabling	7		in the class's table
+0052e5b0	RDisabling_0	RDisabling	0		in the class's table
+0052e640	RSucceed_4	RSucceed	4		in the class's table
+0052e6a0	RSucceed_5	RSucceed	5		in the class's table
+0052e6b0	RSucceed_0	RSucceed	0		in the class's table
+0052e6e0	FastOrbitAttackPlan_1	FastOrbitAttackPlan	1		in the class's table
+0052e710	RPlan_0	RPlan	0		in the class's table
+0052e720	ShipLearningPlan_1	ShipLearningPlan	1		in the class's table
+0052e750	SimpleRetreatProcess_0	SimpleRetreatProcess	0		in the class's table
+0052e780	SimpleRetreatPlan_1	SimpleRetreatPlan	1		in the class's table
+0052e7f0	PolarRetreatProcess_0	PolarRetreatProcess	0		in the class's table
+0052e820	PolarRetreatPlan_1	PolarRetreatPlan	1		in the class's table
+0052e880	FightInPlacePlan_1	FightInPlacePlan	1		in the class's table
+0052e930	FaceAndFollowPlan_1	FaceAndFollowPlan	1		in the class's table
+0052e960	DiveInToDistancePlan_1	DiveInToDistancePlan	1		in the class's table
+0052e990	PreferredTargetPlan_1	PreferredTargetPlan	1		in the class's table
+0052e9c0	DiveFullVelPlan_1	DiveFullVelPlan	1		in the class's table
+0052e9f0	DiveHalfVelPlan_1	DiveHalfVelPlan	1		in the class's table
+0052ea20	DiveQuarterVelPlan_1	DiveQuarterVelPlan	1		in the class's table
+0052ea50	MainFightPlan_1	MainFightPlan	1		in the class's table
+0052ea80	MonitorFightPlanTarget_0	MonitorFightPlanTarget	0		in the class's table
+0052eab0	RPlan_2	RPlan	2		in the class's table
+0052eac0	RPlan_3	RPlan	3		in the class's table
+0052ead0	RPlan_4	RPlan	4		in the class's table
+0052eae0	RPlan_7	RPlan	7		in the class's table
+0052eaf0	FightPlan_1	FightPlan	1		in the class's table
+0052eb10	AdjustCollisionAvoidanceFlags_0	AdjustCollisionAvoidanceFlags	0		in the class's table
+0052eb40	SetFullCollisionAvoidanceFlags_0	SetFullCollisionAvoidanceFlags	0		in the class's table
+0052ebd0	EmergencyReverseManeuver1_0	EmergencyReverseManeuver1	0		in the class's table
+0052ec00	RConditional_7	RConditional	7		in the class's table
+0052ec20	RConditional_0	RConditional	0		in the class's table
+0052ecb0	EmergencyReverseManeuverPlan1_1	EmergencyReverseManeuverPlan1	1		in the class's table
+0052ece0	EmergencyReverseManeuver2_0	EmergencyReverseManeuver2	0		in the class's table
+0052ed10	EmergencyReverseManeuverPlan2_1	EmergencyReverseManeuverPlan2	1		in the class's table
+0052ed40	EmergencyStopManeuverPlan1_1	EmergencyStopManeuverPlan1	1		in the class's table
+0052ed70	EmergencyTurnProcess_0	EmergencyTurnProcess	0		in the class's table
+0052eda0	EmergencyStopProcess_0	EmergencyStopProcess	0		in the class's table
+0052edd0	RIfThenElse_7	RIfThenElse	7		in the class's table
+0052ee00	RIfThenElse_0	RIfThenElse	0		in the class's table
+0052eea0	FollowTargetShipDuringInSystemWarpPlan_1	FollowTargetShipDuringInSystemWarpPlan	1		in the class's table
+0052eec0	FollowTargetShipDuringOutSystemWarpPlan_1	FollowTargetShipDuringOutSystemWarpPlan	1		in the class's table
+0052eee0	WarpToTargetShipDuringCombat_1	WarpToTargetShipDuringCombat	1		in the class's table
+0052ef10	HighSpeedPotShotsFromDistanceProcess_0	HighSpeedPotShotsFromDistanceProcess	0		in the class's table
+0052ef40	HighSpeedPotShotsFromDistancePlan_1	HighSpeedPotShotsFromDistancePlan	1		in the class's table
+0052f060	ResetTerrainLoiterUnderAppropriateCircumstances_0	ResetTerrainLoiterUnderAppropriateCircumstances	0		in the class's table
+0052f090	ResetAttackFromTerrainUnderAppropriateCircumstances_0	ResetAttackFromTerrainUnderAppropriateCircumstances	0		in the class's table
+0052f0c0	DefendTerrainAttackPlan_1	DefendTerrainAttackPlan	1		in the class's table
+0052f0f0	LoiterInAsteroidBeltProcess_0	LoiterInAsteroidBeltProcess	0		in the class's table
+0052f120	LoiterInAsteroidBeltPlan_1	LoiterInAsteroidBeltPlan	1		in the class's table
+0052f150	DefendAsteroidBeltLoiterPlan_1	DefendAsteroidBeltLoiterPlan	1		in the class's table
+0052f180	LoiterInAtmosphereProcess_0	LoiterInAtmosphereProcess	0		in the class's table
+0052f1b0	DefendAtmosphereLoiterPlan_1	DefendAtmosphereLoiterPlan	1		in the class's table
+0052f1e0	RConcurrent_7	RConcurrent	7		in the class's table
+0052f200	RConcurrent_0	RConcurrent	0		in the class's table
+0052f290	RecurrentIfThenElse_7	RecurrentIfThenElse	7		in the class's table
+0052f2c0	RecurrentIfThenElse_0	RecurrentIfThenElse	0		in the class's table
+0052f360	SearchForCloakedShipWhileFightingPlan_1	SearchForCloakedShipWhileFightingPlan	1		in the class's table
+0052f380	LeaveTerrainBeforeWarpingPlan_1	LeaveTerrainBeforeWarpingPlan	1		in the class's table
+0052f3b0	FlyAwayFromTargetShipProcess_0	FlyAwayFromTargetShipProcess	0		in the class's table
+0052f3e0	FlyAwayFromTargetShipPlan_1	FlyAwayFromTargetShipPlan	1		in the class's table
+0052f410	CloakFlyToSideDecloakUnloadHeaviesProcess_0	CloakFlyToSideDecloakUnloadHeaviesProcess	0		in the class's table
+0052f440	CloakFlyToSideDecloakUnloadHeaviesPlan_1	CloakFlyToSideDecloakUnloadHeaviesPlan	1		in the class's table
+0052f470	DelayUntilNewPlanLoadedPlan_1	DelayUntilNewPlanLoadedPlan	1		in the class's table
+0052f4a0	CloakFlyToShipDecloakUnloadWeaponsProcess_0	CloakFlyToShipDecloakUnloadWeaponsProcess	0		in the class's table
+0052f4c0	CloakFlyToShipDecloakUnloadWeaponsPlan_1	CloakFlyToShipDecloakUnloadWeaponsPlan	1		in the class's table
+0052f4f0	PrintProcess_0	PrintProcess	0		in the class's table
+0052f990	FighterLaunchProcess_2	FighterLaunchProcess	2		in the class's table
+00530750	FighterLaunchPlan_0	FighterLaunchPlan	0		in the class's table
+00530a20	FighterRetrievalProcess_2	FighterRetrievalProcess	2		in the class's table
+00530f50	FighterRetrievalPlan_0	FighterRetrievalPlan	0		in the class's table
+00531300	RetrieveFightersProcess_2	RetrieveFightersProcess	2		in the class's table
+00531ae0	RetrieveFightersPlan_7	RetrieveFightersPlan	7		in the class's table
+00531ba0	RetrieveFightersPlan_0	RetrieveFightersPlan	0		in the class's table
+00532370	FighterLaunchProcess_0	FighterLaunchProcess	0		in the class's table
+005323a0	FighterLaunchPlan_1	FighterLaunchPlan	1		in the class's table
+005323d0	FighterRetrievalProcess_0	FighterRetrievalProcess	0		in the class's table
+00532400	FighterRetrievalPlan_1	FighterRetrievalPlan	1		in the class's table
+00532430	RetrieveFightersProcess_0	RetrieveFightersProcess	0		in the class's table
+00532460	RetrieveFightersPlan_1	RetrieveFightersPlan	1		in the class's table
+00532cf0	RCurvePoint_0	RCurvePoint	0		in the class's table
+00532da0	RCurvePoint_2	RCurvePoint	2		in the class's table
+00532f70	RCurvePoint_4	RCurvePoint	4		in the class's table
+00535380	RCurvePoint_1	RCurvePoint	1		in the class's table
+00535910	RSphereTangentToRayAndCurve_0	RSphereTangentToRayAndCurve	0		in the class's table
+00535b20	RSphereTangentToCurveAndThroughPoint_0	RSphereTangentToCurveAndThroughPoint	0		in the class's table
+00535eb0	RFollowCurve_2	RFollowCurve	2		in the class's table
+00536540	R1ArgFunction_1	R1ArgFunction	1		in the class's table
+00536550	R1ArgFunction_3	R1ArgFunction	3		in the class's table
+00536560	R1ArgFunction_5	R1ArgFunction	5		in the class's table
+00536600	RSphereTangentToCurveAndThroughPoint_2	RSphereTangentToCurveAndThroughPoint	2		in the class's table
+00536610	RSphereTangentToCurveAndThroughPoint_4	RSphereTangentToCurveAndThroughPoint	4		in the class's table
+00536780	RSphereTangentToRayAndCurve_2	RSphereTangentToRayAndCurve	2		in the class's table
+00536790	RSphereTangentToRayAndCurve_4	RSphereTangentToRayAndCurve	4		in the class's table
+005367c0	RFollowCurve_0	RFollowCurve	0		in the class's table
+00539290	RPlan_8	RPlan	8		in the class's table
+00539bf0	RPlan_6	RPlan	6		in the class's table
+00539d70	RPlan_5	RPlan	5		in the class's table
+00539f30	IncorporateExternalRewardAndHarm_2	IncorporateExternalRewardAndHarm	2		in the class's table
+0053a1b0	LearningPlan_2	LearningPlan	2		in the class's table
+0053a260	LearningPlan_3	LearningPlan	3		in the class's table
+0053a3a0	LearningPlan_4	LearningPlan	4		in the class's table
+0053a600	LearningPlan_6	LearningPlan	6		in the class's table
+0053a690	LearningPlan_5	LearningPlan	5		in the class's table
+0053aba0	RIA_1	RIA	1		in the class's table
+0053ad60	RPlanner_1	RPlanner	1		in the class's table
+0053b110	RNewLeaf_2	RNewLeaf	2		in the class's table
+0053b1d0	RPlanNodeDone_2	RPlanNodeDone	2		in the class's table
+0053c3c0	MinOfProcess_2	MinOfProcess	2		in the class's table
+0053c510	MaxOfProcess_2	MaxOfProcess	2		in the class's table
+0053c660	BoxedValueOfProcess_2	BoxedValueOfProcess	2		in the class's table
+0053c820	AddProcess_2	AddProcess	2		in the class's table
+0053c960	SubtractProcess_2	SubtractProcess	2		in the class's table
+0053caa0	MultiplyProcess_2	MultiplyProcess	2		in the class's table
+0053cbe0	DivideProcess_2	DivideProcess	2		in the class's table
+0053cd60	RPlan_1	RPlan	1		in the class's table
+0053cd80	IncorporateExternalRewardAndHarm_0	IncorporateExternalRewardAndHarm	0		in the class's table
+0053cda0	LearningPlan_9	LearningPlan	9		in the class's table
+0053cdb0	LearningPlan_10	LearningPlan	10		in the class's table
+0053cdc0	LearningPlan_11	LearningPlan	11		in the class's table
+0053cdd0	LearningPlan_12	LearningPlan	12		in the class's table
+0053cde0	LearningPlan_13	LearningPlan	13		in the class's table
+0053cdf0	LearningPlan_14	LearningPlan	14		in the class's table
+0053ce00	LearningPlan_1	LearningPlan	1		in the class's table
+0053ce20	RReactor_0	RReactor	0		in the class's table
+0053ce40	RIA_2	RIA	2		in the class's table
+0053cf40	RIA_3	RIA	3		in the class's table
+0053cf50	RIA_4	RIA	4		in the class's table
+0053cf60	RIA_5	RIA	5		in the class's table
+0053cf70	RIA_0	RIA	0		in the class's table
+0053cfc0	RPlanner_0	RPlanner	0		in the class's table
+0053d030	RNewLeaf_0	RNewLeaf	0		in the class's table
+0053d060	RPlanNodeDone_0	RPlanNodeDone	0		in the class's table
+0053d090	MinOfProcess_0	MinOfProcess	0		in the class's table
+0053d0c0	MaxOfProcess_0	MaxOfProcess	0		in the class's table
+0053d0f0	BoxedValueOfProcess_0	BoxedValueOfProcess	0		in the class's table
+0053d120	AddProcess_0	AddProcess	0		in the class's table
+0053d150	SubtractProcess_0	SubtractProcess	0		in the class's table
+0053d180	MultiplyProcess_0	MultiplyProcess	0		in the class's table
+0053d1b0	DivideProcess_0	DivideProcess	0		in the class's table
+0054f200	QuarticForEllipsePtProblem_0	QuarticForEllipsePtProblem	0		in the class's table
+0054f220	QuarticForEllipsePtProblem_2	QuarticForEllipsePtProblem	2		in the class's table
+0054f250	QuarticForEllipsePtProblem_4	QuarticForEllipsePtProblem	4		in the class's table
+005594e0				RMotion.cpp	names its source file
+00578f70	RLinePathSegment_1	RLinePathSegment	1		in the class's table
+00579440	RCirclePathSegment_1	RCirclePathSegment	1		in the class's table
+005796d0	RCurvePathSegment_1	RCurvePathSegment	1		in the class's table
+005797b0	RPathSegment_0	RPathSegment	0		in the class's table
+005797d0	RLinePathSegment_0	RLinePathSegment	0		in the class's table
+00579800	RCirclePathSegment_0	RCirclePathSegment	0		in the class's table
+00579830	RCurvePathSegment_0	RCurvePathSegment	0		in the class's table
+00579c50	RPhotonAI_3	RPhotonAI	3		in the class's table
+0057a860	RGuidePhoton_2	RGuidePhoton	2		in the class's table
+0057ac00	RPhotonAI_0	RPhotonAI	0		in the class's table
+0057ac40	RGuidePhoton_0	RGuidePhoton	0		in the class's table
+0057ae00	LoiterAroundShipPlan_7	LoiterAroundShipPlan	7		in the class's table
+0057ae70	LoiterAroundShipPlan_0	LoiterAroundShipPlan	0		in the class's table
+0057b360	AIGunnerPlan_0	AIGunnerPlan	0		in the class's table
+0057b530	BoardShipPlan_7	BoardShipPlan	7		in the class's table
+0057b550	BoardShipPlan_0	BoardShipPlan	0		in the class's table
+0057c370	BoardingPartyAttackResourcePlan_7	BoardingPartyAttackResourcePlan	7		in the class's table
+0057c4b0	BoardingPartyAttackResourcePlan_0	BoardingPartyAttackResourcePlan	0		in the class's table
+0057d310	BoardShipThenLoiterPlan_0	BoardShipThenLoiterPlan	0		in the class's table
+0057d480	RetrieveBoardingPartyPlan_0	RetrieveBoardingPartyPlan	0		in the class's table
+0057dca0	StickToTargetShipPlan_0	StickToTargetShipPlan	0		in the class's table
+0057e6e0	JustStickToTargetShipPlan_0	JustStickToTargetShipPlan	0		in the class's table
+0057ebc0	SearchForCloakedShipPlan_0	SearchForCloakedShipPlan	0		in the class's table
+0057f480	WarpToWhereTargetShipIsWarpingToPlan_7	WarpToWhereTargetShipIsWarpingToPlan	7		in the class's table
+0057f560	WarpToWhereTargetShipIsWarpingToPlan_0	WarpToWhereTargetShipIsWarpingToPlan	0		in the class's table
+0057fef0	WarpToWhereTargetShipIsAtPlan_7	WarpToWhereTargetShipIsAtPlan	7		in the class's table
+0057ffd0	WarpToWhereTargetShipIsAtPlan_0	WarpToWhereTargetShipIsAtPlan	0		in the class's table
+00580780	MonitorJustSearchForCloakedShipPlanTarget_2	MonitorJustSearchForCloakedShipPlanTarget	2		in the class's table
+005808a0	JustSearchForCloakedShipPlan_0	JustSearchForCloakedShipPlan	0		in the class's table
+00580be0	TractorAndPummelPlan_0	TractorAndPummelPlan	0		in the class's table
+00581370	TractorAndPummelSubPlan_7	TractorAndPummelSubPlan	7		in the class's table
+005813a0	TractorAndPummelSubPlan_0	TractorAndPummelSubPlan	0		in the class's table
+00581c30	TractorAndPummelSubPlanB_7	TractorAndPummelSubPlanB	7		in the class's table
+00581c60	TractorAndPummelSubPlanB_0	TractorAndPummelSubPlanB	0		in the class's table
+00582840	TransportToShipPlan_0	TransportToShipPlan	0		in the class's table
+00582e50	FlyInDirectionPlan_0	FlyInDirectionPlan	0		in the class's table
+00583160	DiveNowPlan_0	DiveNowPlan	0		in the class's table
+00583980	DiveAndVeerPlan_0	DiveAndVeerPlan	0		in the class's table
+00584680	DiveAttackSiteAndVeerPlan_0	DiveAttackSiteAndVeerPlan	0		in the class's table
+00585260	DiveAttackSiteAndVeerPlanB_0	DiveAttackSiteAndVeerPlanB	0		in the class's table
+00585d70	StickToAttackSiteAndVeerPlan_0	StickToAttackSiteAndVeerPlan	0		in the class's table
+005866e0	EvasiveRunPlan_0	EvasiveRunPlan	0		in the class's table
+00586ce0	BlindlyShootPlan_0	BlindlyShootPlan	0		in the class's table
+00586e30	BuzzAroundPointPlan_0	BuzzAroundPointPlan	0		in the class's table
+00587120	BuzzAroundShipPlan_0	BuzzAroundShipPlan	0		in the class's table
+005874d0	LoiterAroundCurrentLocationPlan_0	LoiterAroundCurrentLocationPlan	0		in the class's table
+00587830	BuzzAroundShipThenPointPlan_0	BuzzAroundShipThenPointPlan	0		in the class's table
+00587920	CameraFollowPlan_0	CameraFollowPlan	0		in the class's table
+00587d20	CameraFollowPlan2_0	CameraFollowPlan2	0		in the class's table
+00588000	ShootPhaser1xPlan_0	ShootPhaser1xPlan	0		in the class's table
+00588390	ShootPhoton1xPlan_0	ShootPhoton1xPlan	0		in the class's table
+00588720	FleeShipPlan_0	FleeShipPlan	0		in the class's table
+00588ca0	FlyToShipThenAIOffPlan_0	FlyToShipThenAIOffPlan	0		in the class's table
+00589270	AIOffPlan_0	AIOffPlan	0		in the class's table
+005892f0	HideBehindPlanetPlan_7	HideBehindPlanetPlan	7		in the class's table
+00589320	HideBehindPlanetPlan_0	HideBehindPlanetPlan	0		in the class's table
+005898d0	JustShootPlan_0	JustShootPlan	0		in the class's table
+005899a0	OrbitPlan_0	OrbitPlan	0		in the class's table
+00589d30	ShipOrbitShipPlan_0	ShipOrbitShipPlan	0		in the class's table
+0058a110	ShipOrbitAndFaceShipPlan_0	ShipOrbitAndFaceShipPlan	0		in the class's table
+0058a430	StopAndFacePlan_0	StopAndFacePlan	0		in the class's table
+0058a9d0	FaceAndShootPlan_7	FaceAndShootPlan	7		in the class's table
+0058a9e0	FaceAndShootPlan_0	FaceAndShootPlan	0		in the class's table
+0058afc0	FaceAndShootPlan2_7	FaceAndShootPlan2	7		in the class's table
+0058afd0	FaceAndShootPlan2_0	FaceAndShootPlan2	0		in the class's table
+0058b550	TractorPlan_0	TractorPlan	0		in the class's table
+0058bb60	TractorAndGoToPointPlan_0	TractorAndGoToPointPlan	0		in the class's table
+0058c1d0	SpinAndShootPlan_0	SpinAndShootPlan	0		in the class's table
+0058c3c0	SpinInPlaceAndShootPlan_0	SpinInPlaceAndShootPlan	0		in the class's table
+0058c570	SpinAndShootAndBlowUpPlan_0	SpinAndShootAndBlowUpPlan	0		in the class's table
+0058c780	StopPlan_0	StopPlan	0		in the class's table
+0058ca10	StopThenAIOffPlan_0	StopThenAIOffPlan	0		in the class's table
+0058cd60	FleeEnemiesPlan_0	FleeEnemiesPlan	0		in the class's table
+0058d020	FollowPlan_0	FollowPlan	0		in the class's table
+0058d340	TurnOffCollisionAvoidanceIfCloseAndSlow_2	TurnOffCollisionAvoidanceIfCloseAndSlow	2		in the class's table
+0058d550	FollowAndShootPlan_0	FollowAndShootPlan	0		in the class's table
+0058d930	FollowShipPlan_0	FollowShipPlan	0		in the class's table
+0058e060	ProbeFollowShipPlan_0	ProbeFollowShipPlan	0		in the class's table
+0058e620	MonitorFollowShipEvenIntoWarp_2	MonitorFollowShipEvenIntoWarp	2		in the class's table
+0058e730	FollowShipEvenIntoWarpPlan_0	FollowShipEvenIntoWarpPlan	0		in the class's table
+0058eaf0	FollowShipPlan2_0	FollowShipPlan2	0		in the class's table
+0058eea0	GoToPlan_0	GoToPlan	0		in the class's table
+0058f190	GoToPtAvoidingEnemiesPlan_0	GoToPtAvoidingEnemiesPlan	0		in the class's table
+0058f480	HelmsmanMaintainCoursePlan_0	HelmsmanMaintainCoursePlan	0		in the class's table
+0058f700	HelmsmanEvasiveManeuversPlan_0	HelmsmanEvasiveManeuversPlan	0		in the class's table
+0058f980	HelmsmanFollowTargetAuxPlan_0	HelmsmanFollowTargetAuxPlan	0		in the class's table
+0058fdb0	RamAttackPlan_0	RamAttackPlan	0		in the class's table
+00590130	MonitorDumbAttackPlanTarget_2	MonitorDumbAttackPlanTarget	2		in the class's table
+00590250	DumbAttackPlan_0	DumbAttackPlan	0		in the class's table
+00590490	ShootAtWhatUserTargetedPlan_0	ShootAtWhatUserTargetedPlan	0		in the class's table
+00590550	TractorFightPlan_7	TractorFightPlan	7		in the class's table
+00590590	TractorFightPlan_0	TractorFightPlan	0		in the class's table
+00590b10	TractorFightPlan2_7	TractorFightPlan2	7		in the class's table
+00590b40	TractorFightPlan2_0	TractorFightPlan2	0		in the class's table
+005910f0	XFollowPlan_0	XFollowPlan	0		in the class's table
+00591410	XStopPlan_0	XStopPlan	0		in the class's table
+00591610	WaitPlan_0	WaitPlan	0		in the class's table
+00591b60	WaitInOrbitPlan_0	WaitInOrbitPlan	0		in the class's table
+00592060	WaitInOrbitForEnemyToGetClosePlan_0	WaitInOrbitForEnemyToGetClosePlan	0		in the class's table
+00592590	WaitToSeeEnemyPlan_7	WaitToSeeEnemyPlan	7		in the class's table
+00592600	WaitToSeeEnemyPlan_0	WaitToSeeEnemyPlan	0		in the class's table
+00592a80	AttackApproachPlan_0	AttackApproachPlan	0		in the class's table
+005930f0	PreferredTargetChoicePlan_7	PreferredTargetChoicePlan	7		in the class's table
+00593140	PreferredTargetChoicePlan_0	PreferredTargetChoicePlan	0		in the class's table
+005931c0	EvadePlan_7	EvadePlan	7		in the class's table
+00593210	EvadePlan_0	EvadePlan	0		in the class's table
+00593460	TractorChooseTargetPlan_7	TractorChooseTargetPlan	7		in the class's table
+00593490	TractorChooseTargetPlan_0	TractorChooseTargetPlan	0		in the class's table
+005939b0	CoastThenStopPlan_0	CoastThenStopPlan	0		in the class's table
+00593c10	WarpToPlanetInAnotherSystemPlan_0	WarpToPlanetInAnotherSystemPlan	0		in the class's table
+00594870	WarpToLocationInAnotherSystemPlan_0	WarpToLocationInAnotherSystemPlan	0		in the class's table
+00595280	WarpToLocationInSameSystemPlan_0	WarpToLocationInSameSystemPlan	0		in the class's table
+00595aa0	WarpToPlanetInSameSystemPlan_0	WarpToPlanetInSameSystemPlan	0		in the class's table
+005964e0	GDDSRamAttackPlan_7	GDDSRamAttackPlan	7		in the class's table
+005966e0	GDDSRamAttackPlan_0	GDDSRamAttackPlan	0		in the class's table
+00596b70	LastStandPlan_7	LastStandPlan	7		in the class's table
+00596cb0	BlowUpNearEnemyPlan_7	BlowUpNearEnemyPlan	7		in the class's table
+00596ce0	BlowUpNearEnemyPlan_0	BlowUpNearEnemyPlan	0		in the class's table
+00596ff0	WebCannonAndPummelPlan_7	WebCannonAndPummelPlan	7		in the class's table
+00597050	WebCannonAndPummelPlan_0	WebCannonAndPummelPlan	0		in the class's table
+005977a0	WebShipPlanMonitor_2	WebShipPlanMonitor	2		in the class's table
+005979b0	WebShipPlan_0	WebShipPlan	0		in the class's table
+00597ed0	CameraFlyByPlan_0	CameraFlyByPlan	0		in the class's table
+005980f0	CameraPanPlan_0	CameraPanPlan	0		in the class's table
+005983a0	LoiterAroundShipPlan_1	LoiterAroundShipPlan	1		in the class's table
+005983d0	AIGunnerPlan_1	AIGunnerPlan	1		in the class's table
+00598400	RSynchronousRecurrent_7	RSynchronousRecurrent	7		in the class's table
+00598420	RSynchronousRecurrent_0	RSynchronousRecurrent	0		in the class's table
+005984b0	BoardShipPlan_1	BoardShipPlan	1		in the class's table
+005984e0	BoardingPartyAttackResourcePlan_1	BoardingPartyAttackResourcePlan	1		in the class's table
+00598510	BoardShipThenLoiterPlan_1	BoardShipThenLoiterPlan	1		in the class's table
+00598540	RetrieveBoardingPartyPlan_1	RetrieveBoardingPartyPlan	1		in the class's table
+00598570	StickToTargetShipPlan_1	StickToTargetShipPlan	1		in the class's table
+005985a0	JustStickToTargetShipPlan_1	JustStickToTargetShipPlan	1		in the class's table
+005985d0	SearchForCloakedShipPlan_1	SearchForCloakedShipPlan	1		in the class's table
+00598600	WarpToWhereTargetShipIsWarpingToPlan_1	WarpToWhereTargetShipIsWarpingToPlan	1		in the class's table
+00598630	WarpToWhereTargetShipIsAtPlan_1	WarpToWhereTargetShipIsAtPlan	1		in the class's table
+00598660	MonitorJustSearchForCloakedShipPlanTarget_0	MonitorJustSearchForCloakedShipPlanTarget	0		in the class's table
+00598690	JustSearchForCloakedShipPlan_1	JustSearchForCloakedShipPlan	1		in the class's table
+005986c0	TractorAndPummelPlan_1	TractorAndPummelPlan	1		in the class's table
+005986e0	TractorAndPummelSubPlan_1	TractorAndPummelSubPlan	1		in the class's table
+00598700	TractorAndPummelSubPlanB_1	TractorAndPummelSubPlanB	1		in the class's table
+00598720	TransportToShipPlan_1	TransportToShipPlan	1		in the class's table
+00598750	FlyInDirectionPlan_1	FlyInDirectionPlan	1		in the class's table
+00598780	DiveNowPlan_1	DiveNowPlan	1		in the class's table
+005987d0	DiveAndVeerPlan_1	DiveAndVeerPlan	1		in the class's table
+00598800	DiveAttackSiteAndVeerPlan_1	DiveAttackSiteAndVeerPlan	1		in the class's table
+00598830	DiveAttackSiteAndVeerPlanB_1	DiveAttackSiteAndVeerPlanB	1		in the class's table
+00598860	StickToAttackSiteAndVeerPlan_1	StickToAttackSiteAndVeerPlan	1		in the class's table
+00598890	EvasiveRunPlan_1	EvasiveRunPlan	1		in the class's table
+005988c0	BlindlyShootPlan_1	BlindlyShootPlan	1		in the class's table
+005988f0	BuzzAroundPointPlan_1	BuzzAroundPointPlan	1		in the class's table
+00598920	BuzzAroundShipPlan_1	BuzzAroundShipPlan	1		in the class's table
+00598950	LoiterAroundCurrentLocationPlan_1	LoiterAroundCurrentLocationPlan	1		in the class's table
+00598980	BuzzAroundShipThenPointPlan_1	BuzzAroundShipThenPointPlan	1		in the class's table
+005989b0	CameraFollowPlan_1	CameraFollowPlan	1		in the class's table
+005989d0	CameraFollowPlan2_1	CameraFollowPlan2	1		in the class's table
+00598a00	ShootPhaser1xPlan_1	ShootPhaser1xPlan	1		in the class's table
+00598a20	ShootPhoton1xPlan_1	ShootPhoton1xPlan	1		in the class's table
+00598a40	FleeShipPlan_1	FleeShipPlan	1		in the class's table
+00598a70	FlyToShipThenAIOffPlan_1	FlyToShipThenAIOffPlan	1		in the class's table
+00598aa0	AIOffPlan_1	AIOffPlan	1		in the class's table
+00598ad0	RFail_4	RFail	4		in the class's table
+00598b30	RFail_5	RFail	5		in the class's table
+00598b40	RFail_0	RFail	0		in the class's table
+00598b70	HideBehindPlanetPlan_1	HideBehindPlanetPlan	1		in the class's table
+00598ba0	JustShootPlan_1	JustShootPlan	1		in the class's table
+00598bd0	OrbitPlan_1	OrbitPlan	1		in the class's table
+00598c00	ShipOrbitShipPlan_1	ShipOrbitShipPlan	1		in the class's table
+00598c30	ShipOrbitAndFaceShipPlan_1	ShipOrbitAndFaceShipPlan	1		in the class's table
+00598c60	StopAndFacePlan_1	StopAndFacePlan	1		in the class's table
+00598c90	FaceAndShootPlan_1	FaceAndShootPlan	1		in the class's table
+00598cb0	FaceAndShootPlan2_1	FaceAndShootPlan2	1		in the class's table
+00598ce0	TractorPlan_1	TractorPlan	1		in the class's table
+00598d00	TractorAndGoToPointPlan_1	TractorAndGoToPointPlan	1		in the class's table
+00598d20	SpinAndShootPlan_1	SpinAndShootPlan	1		in the class's table
+00598d50	SpinInPlaceAndShootPlan_1	SpinInPlaceAndShootPlan	1		in the class's table
+00598d80	SpinAndShootAndBlowUpPlan_1	SpinAndShootAndBlowUpPlan	1		in the class's table
+00598db0	StopPlan_1	StopPlan	1		in the class's table
+00598de0	StopThenAIOffPlan_1	StopThenAIOffPlan	1		in the class's table
+00598e10	FleeEnemiesPlan_1	FleeEnemiesPlan	1		in the class's table
+00598e40	FollowPlan_1	FollowPlan	1		in the class's table
+00598e70	TurnOffCollisionAvoidanceIfCloseAndSlow_0	TurnOffCollisionAvoidanceIfCloseAndSlow	0		in the class's table
+00598ea0	FollowAndShootPlan_1	FollowAndShootPlan	1		in the class's table
+00598ed0	FollowShipPlan_1	FollowShipPlan	1		in the class's table
+00598f00	ProbeFollowShipPlan_1	ProbeFollowShipPlan	1		in the class's table
+00598f30	MonitorFollowShipEvenIntoWarp_0	MonitorFollowShipEvenIntoWarp	0		in the class's table
+00598f60	FollowShipEvenIntoWarpPlan_1	FollowShipEvenIntoWarpPlan	1		in the class's table
+00598f90	FollowShipPlan2_1	FollowShipPlan2	1		in the class's table
+00598fc0	GoToPlan_1	GoToPlan	1		in the class's table
+00598ff0	GoToPtAvoidingEnemiesPlan_1	GoToPtAvoidingEnemiesPlan	1		in the class's table
+00599020	HelmsmanMaintainCoursePlan_1	HelmsmanMaintainCoursePlan	1		in the class's table
+00599050	HelmsmanEvasiveManeuversPlan_1	HelmsmanEvasiveManeuversPlan	1		in the class's table
+00599080	HelmsmanFollowTargetAuxPlan_1	HelmsmanFollowTargetAuxPlan	1		in the class's table
+005990b0	HelmsmanFollowTargetPlan_1	HelmsmanFollowTargetPlan	1		in the class's table
+005990e0	RamAttackPlan_1	RamAttackPlan	1		in the class's table
+00599110	MonitorDumbAttackPlanTarget_0	MonitorDumbAttackPlanTarget	0		in the class's table
+00599140	DumbAttackPlan_1	DumbAttackPlan	1		in the class's table
+00599170	ShootAtWhatUserTargetedPlan_1	ShootAtWhatUserTargetedPlan	1		in the class's table
+005991a0	TractorFightPlan_1	TractorFightPlan	1		in the class's table
+005991d0	TractorFightPlan2_1	TractorFightPlan2	1		in the class's table
+005991f0	XFollowPlan_1	XFollowPlan	1		in the class's table
+00599220	XStopPlan_1	XStopPlan	1		in the class's table
+00599250	WaitPlan_1	WaitPlan	1		in the class's table
+00599280	WaitInOrbitPlan_1	WaitInOrbitPlan	1		in the class's table
+005992b0	WaitInOrbitForEnemyToGetClosePlan_1	WaitInOrbitForEnemyToGetClosePlan	1		in the class's table
+005992e0	WaitToSeeEnemyPlan_1	WaitToSeeEnemyPlan	1		in the class's table
+00599310	AttackApproachPlan_1	AttackApproachPlan	1		in the class's table
+005993c0	PreferredTargetChoicePlan_1	PreferredTargetChoicePlan	1		in the class's table
+005993f0	EvadePlan_1	EvadePlan	1		in the class's table
+00599420	TractorChooseTargetPlan_1	TractorChooseTargetPlan	1		in the class's table
+00599450	CoastThenStopPlan_1	CoastThenStopPlan	1		in the class's table
+00599480	WarpToPlanetInAnotherSystemPlan_1	WarpToPlanetInAnotherSystemPlan	1		in the class's table
+005994b0	WarpToLocationInAnotherSystemPlan_1	WarpToLocationInAnotherSystemPlan	1		in the class's table
+005994e0	WarpToLocationInSameSystemPlan_1	WarpToLocationInSameSystemPlan	1		in the class's table
+00599510	WarpToPlanetInSameSystemPlan_1	WarpToPlanetInSameSystemPlan	1		in the class's table
+00599530	GDDSRamAttackPlan_1	GDDSRamAttackPlan	1		in the class's table
+00599560	LastStandPlan_1	LastStandPlan	1		in the class's table
+00599590	BlowUpNearEnemyPlan_1	BlowUpNearEnemyPlan	1		in the class's table
+005995c0	WebCannonAndPummelPlan_1	WebCannonAndPummelPlan	1		in the class's table
+005995f0	WebShipPlanMonitor_0	WebShipPlanMonitor	0		in the class's table
+00599620	WebShipPlan_1	WebShipPlan	1		in the class's table
+00599650	CameraFlyByPlan_1	CameraFlyByPlan	1		in the class's table
+00599680	CameraPanPlan_1	CameraPanPlan	1		in the class's table
+0059a600	StickToTargetShipNearPlanetProcess_2	StickToTargetShipNearPlanetProcess	2		in the class's table
+0059c3d0	StickToTargetShipNearPlanetPlan_7	StickToTargetShipNearPlanetPlan	7		in the class's table
+0059c3f0	StickToTargetShipNearPlanetPlan_0	StickToTargetShipNearPlanetPlan	0		in the class's table
+0059cab0	FlyAwayFromTargetShipNearPlanetProcess_2	FlyAwayFromTargetShipNearPlanetProcess	2		in the class's table
+0059d620	FlyAwayFromTargetShipNearPlanetPlan_7	FlyAwayFromTargetShipNearPlanetPlan	7		in the class's table
+0059d680	FlyAwayFromTargetShipNearPlanetPlan_0	FlyAwayFromTargetShipNearPlanetPlan	0		in the class's table
+0059dcf0	DiveAtTargetShipNearPlanetProcess_2	DiveAtTargetShipNearPlanetProcess	2		in the class's table
+0059fd70	DiveAtTargetShipNearPlanetPlan_7	DiveAtTargetShipNearPlanetPlan	7		in the class's table
+0059ff00	DiveAtTargetShipNearPlanetPlan_0	DiveAtTargetShipNearPlanetPlan	0		in the class's table
+005a0670	LoiterAbovePointNearPlanetProcess_2	LoiterAbovePointNearPlanetProcess	2		in the class's table
+005a0ce0	LookForEnemyNearPlanetPlan_7	LookForEnemyNearPlanetPlan	7		in the class's table
+005a0d20	LookForEnemyNearPlanetPlan_0	LookForEnemyNearPlanetPlan	0		in the class's table
+005a1870	StickToTargetShipNearPlanetProcess_0	StickToTargetShipNearPlanetProcess	0		in the class's table
+005a18a0	StickToTargetShipNearPlanetPlan_1	StickToTargetShipNearPlanetPlan	1		in the class's table
+005a18d0	FlyAwayFromTargetShipNearPlanetProcess_0	FlyAwayFromTargetShipNearPlanetProcess	0		in the class's table
+005a1900	FlyAwayFromTargetShipNearPlanetPlan_1	FlyAwayFromTargetShipNearPlanetPlan	1		in the class's table
+005a1930	DiveAtTargetShipNearPlanetProcess_0	DiveAtTargetShipNearPlanetProcess	0		in the class's table
+005a1960	DiveAtTargetShipNearPlanetPlan_1	DiveAtTargetShipNearPlanetPlan	1		in the class's table
+005a1990	LoiterAbovePointNearPlanetProcess_0	LoiterAbovePointNearPlanetProcess	0		in the class's table
+005a19c0	LookForEnemyNearPlanetPlan_1	LookForEnemyNearPlanetPlan	1		in the class's table
+005a22d0	MonitorPowerForNonPlayerOnly_2	MonitorPowerForNonPlayerOnly	2		in the class's table
+005a23a0	maybe_getNextNonCommentLine				its own log message (a guess)
+005a84f0	PowerManagementWhileFlyingAwayFrom_2	PowerManagementWhileFlyingAwayFrom	2		in the class's table
+005a8b60	PowerManagementWhileFightingInPlace_2	PowerManagementWhileFightingInPlace	2		in the class's table
+005a99b0	PowerManagementWhileGoingTowardsEnemy_2	PowerManagementWhileGoingTowardsEnemy	2		in the class's table
+005aa670	PowerManagementWhileBoarding_2	PowerManagementWhileBoarding	2		in the class's table
+005ab040	PowerManagementWhileTractoring_2	PowerManagementWhileTractoring	2		in the class's table
+005ab8b0	PowerManagementWhileSearchingForCloakedShip_2	PowerManagementWhileSearchingForCloakedShip	2		in the class's table
+005abf40	PowerManagementWhileFightingTractoring_2	PowerManagementWhileFightingTractoring	2		in the class's table
+005acbd0	PowerManagementWhileUsingGDDS_2	PowerManagementWhileUsingGDDS	2		in the class's table
+005ad4e0	PowerManagementWhileWarping_2	PowerManagementWhileWarping	2		in the class's table
+005ad550	MonitorPowerForNonPlayerOnly_0	MonitorPowerForNonPlayerOnly	0		in the class's table
+005ad580	PowerManagementWhileFlyingAwayFrom_0	PowerManagementWhileFlyingAwayFrom	0		in the class's table
+005ad5b0	PowerManagementWhileFightingInPlace_0	PowerManagementWhileFightingInPlace	0		in the class's table
+005ad5e0	PowerManagementWhileGoingTowardsEnemy_0	PowerManagementWhileGoingTowardsEnemy	0		in the class's table
+005ad610	PowerManagementWhileBoarding_0	PowerManagementWhileBoarding	0		in the class's table
+005ad640	PowerManagementWhileTractoring_0	PowerManagementWhileTractoring	0		in the class's table
+005ad670	PowerManagementWhileSearchingForCloakedShip_0	PowerManagementWhileSearchingForCloakedShip	0		in the class's table
+005ad6a0	PowerManagementWhileFightingTractoring_0	PowerManagementWhileFightingTractoring	0		in the class's table
+005ad6d0	PowerManagementWhileUsingGDDS_0	PowerManagementWhileUsingGDDS	0		in the class's table
+005ad700	PowerManagementWhileWarping_0	PowerManagementWhileWarping	0		in the class's table
+005b0f70	RReactor_1	RReactor	1		in the class's table
+005b1640	RProcess_1	RProcess	1		in the class's table
+005b1670	RProcess_4	RProcess	4		in the class's table
+005b1830	RProcess_6	RProcess	6		in the class's table
+005b1870	RProcess_7	RProcess	7		in the class's table
+005b18c0	RProcess_8	RProcess	8		in the class's table
+005b1db0	RSequential_3	RSequential	3		in the class's table
+005b1de0	RSequential_4	RSequential	4		in the class's table
+005b1e70	RSequential_5	RSequential	5		in the class's table
+005b1ea0	RSequential_6	RSequential	6		in the class's table
+005b1ef0	RSequential_1	RSequential	1		in the class's table
+005b24b0	RConcurrent_3	RConcurrent	3		in the class's table
+005b24e0	RConcurrent_4	RConcurrent	4		in the class's table
+005b2570	RConcurrent_5	RConcurrent	5		in the class's table
+005b25a0	RConcurrent_6	RConcurrent	6		in the class's table
+005b25f0	RConcurrent_1	RConcurrent	1		in the class's table
+005b34f0	RConditional_3	RConditional	3		in the class's table
+005b3520	RConditional_4	RConditional	4		in the class's table
+005b35b0	RConditional_5	RConditional	5		in the class's table
+005b35e0	RConditional_6	RConditional	6		in the class's table
+005b3630	RConditional_1	RConditional	1		in the class's table
+005b36c0	RNegation_3	RNegation	3		in the class's table
+005b36e0	RNegation_4	RNegation	4		in the class's table
+005b3750	RNegation_5	RNegation	5		in the class's table
+005b3770	RNegation_6	RNegation	6		in the class's table
+005b37c0	RNegation_1	RNegation	1		in the class's table
+005b3e60	RDisabling_3	RDisabling	3		in the class's table
+005b3e90	RDisabling_4	RDisabling	4		in the class's table
+005b3f20	RDisabling_5	RDisabling	5		in the class's table
+005b3f50	RDisabling_6	RDisabling	6		in the class's table
+005b3fa0	RDisabling_1	RDisabling	1		in the class's table
+005b4010	RSynchronousRecurrent_3	RSynchronousRecurrent	3		in the class's table
+005b4040	RSynchronousRecurrent_4	RSynchronousRecurrent	4		in the class's table
+005b40d0	RSynchronousRecurrent_5	RSynchronousRecurrent	5		in the class's table
+005b4100	RSynchronousRecurrent_6	RSynchronousRecurrent	6		in the class's table
+005b4150	RSynchronousRecurrent_1	RSynchronousRecurrent	1		in the class's table
+005b41d0	RASynchronousRecurrent_3	RASynchronousRecurrent	3		in the class's table
+005b4200	RASynchronousRecurrent_4	RASynchronousRecurrent	4		in the class's table
+005b4290	RASynchronousRecurrent_5	RASynchronousRecurrent	5		in the class's table
+005b42c0	RASynchronousRecurrent_6	RASynchronousRecurrent	6		in the class's table
+005b4310	RASynchronousRecurrent_1	RASynchronousRecurrent	1		in the class's table
+005b43e0	RIfThenElse_3	RIfThenElse	3		in the class's table
+005b4420	RIfThenElse_4	RIfThenElse	4		in the class's table
+005b44c0	RIfThenElse_5	RIfThenElse	5		in the class's table
+005b4500	RIfThenElse_6	RIfThenElse	6		in the class's table
+005b4560	RIfThenElse_1	RIfThenElse	1		in the class's table
+005b4600	RecurrentIfThenElse_3	RecurrentIfThenElse	3		in the class's table
+005b4640	RecurrentIfThenElse_4	RecurrentIfThenElse	4		in the class's table
+005b46e0	RecurrentIfThenElse_5	RecurrentIfThenElse	5		in the class's table
+005b4720	RecurrentIfThenElse_6	RecurrentIfThenElse	6		in the class's table
+005b4780	RecurrentIfThenElse_1	RecurrentIfThenElse	1		in the class's table
+005b48e0	RSucceed_1	RSucceed	1		in the class's table
+005b48f0	RSucceed_6	RSucceed	6		in the class's table
+005b4930	RFail_1	RFail	1		in the class's table
+005b4940	RFail_6	RFail	6		in the class's table
+005b5000	R_GUARD_3	R_GUARD	3		in the class's table
+005b6170	R_ASSERT_4	R_ASSERT	4		in the class's table
+005b6420	R_ASSERT_3	R_ASSERT	3		in the class's table
+005b6440	R_ASSERT_6	R_ASSERT	6		in the class's table
+005b66f0	R_FAIL_6	R_FAIL	6		in the class's table
+005b6990	R_SUCCEED_6	R_SUCCEED	6		in the class's table
+005b8750	R_SIT_6	R_SIT	6		in the class's table
+005b89a0	R_WAIT_6	R_WAIT	6		in the class's table
+005b8bf0	R_INHIBIT_6	R_INHIBIT	6		in the class's table
+005b8fe0	R_UNINHIBIT_6	R_UNINHIBIT	6		in the class's table
+005b9230	R_WAITINHIBIT_6	R_WAITINHIBIT	6		in the class's table
+005b9380	RProcess_0	RProcess	0		in the class's table
+005b93e0	RNegation_7	RNegation	7		in the class's table
+005b93f0	RNegation_0	RNegation	0		in the class's table
+005b95b0	RASynchronousRecurrent_7	RASynchronousRecurrent	7		in the class's table
+005b95d0	RASynchronousRecurrent_0	RASynchronousRecurrent	0		in the class's table
+005b97a0	R_GUARD_0	R_GUARD	0		in the class's table
+005b97c0	R_KILL_0	R_KILL	0		in the class's table
+005b9970	R_ASSERT_0	R_ASSERT	0		in the class's table
+005b9990	R_FAIL_0	R_FAIL	0		in the class's table
+005b9b40	R_SUCCEED_0	R_SUCCEED	0		in the class's table
+005b9cf0	R_SIT_0	R_SIT	0		in the class's table
+005b9ea0	R_WAIT_0	R_WAIT	0		in the class's table
+005ba050	R_INHIBIT_0	R_INHIBIT	0		in the class's table
+005ba200	R_UNINHIBIT_0	R_UNINHIBIT	0		in the class's table
+005ba3b0	R_WAITINHIBIT_0	R_WAITINHIBIT	0		in the class's table
+005bbef0	RShipAI_3	RShipAI	3		in the class's table
+005bf430	RShipAI_5	RShipAI	5		in the class's table
+005bf4a0	RShipAI_1	RShipAI	1		in the class's table
+005bf880	RFlyToPoint_2	RFlyToPoint	2		in the class's table
+005bfd70	FlyToShipThenSucceedProcess_2	FlyToShipThenSucceedProcess	2		in the class's table
+005c0b90	RFlyToPointBehind_2	RFlyToPointBehind	2		in the class's table
+005c0dd0	RFlyToPointBehindThenSucceed_2	RFlyToPointBehindThenSucceed	2		in the class's table
+005c1060	RFleeShip_2	RFleeShip	2		in the class's table
+005c1540	RFlyToPointBehindX_2	RFlyToPointBehindX	2		in the class's table
+005c2390	RFlyToOrbit_2	RFlyToOrbit	2		in the class's table
+005c2780	RBuzzAroundShip_2	RBuzzAroundShip	2		in the class's table
+005c2fb0	RBuzzAroundPoint_2	RBuzzAroundPoint	2		in the class's table
+005c3770	LoiterAroundCurrentLocation_2	LoiterAroundCurrentLocation	2		in the class's table
+005c4510	RFlyByRelativePosition_2	RFlyByRelativePosition	2		in the class's table
+005c49d0	RFlyToRelativePosition_2	RFlyToRelativePosition	2		in the class's table
+005c56f0	RFlyBeelineFrom_2	RFlyBeelineFrom	2		in the class's table
+005c5cc0	RPrepareFlybyApproach_2	RPrepareFlybyApproach	2		in the class's table
+005c6cd0	RPrepareFlybyApproachC_2	RPrepareFlybyApproachC	2		in the class's table
+005c7d90	SafeSlowToStopProcess_2	SafeSlowToStopProcess	2		in the class's table
+005c8410	RSlowToStop_2	RSlowToStop	2		in the class's table
+005c8810	RStopX_2	RStopX	2		in the class's table
+005c8990	RCircularFlyAway_2	RCircularFlyAway	2		in the class's table
+005c95f0	RAtStop_2	RAtStop	2		in the class's table
+005c9810	RWithinRange_2	RWithinRange	2		in the class's table
+005c9960	ROutOfRange_2	ROutOfRange	2		in the class's table
+005c9b70	RCantGetAwayFrom_2	RCantGetAwayFrom	2		in the class's table
+005ca050	RTractorShip_2	RTractorShip	2		in the class's table
+005ca310	TractorShipSucceedWhenTractored_2	TractorShipSucceedWhenTractored	2		in the class's table
+005ca4f0	StopTractoringShip_2	StopTractoringShip	2		in the class's table
+005ca530	SucceedWhenShipTractored_2	SucceedWhenShipTractored	2		in the class's table
+005ca600	FailWhenShipNotTractored_2	FailWhenShipNotTractored	2		in the class's table
+005ca6c0	RCanSee_2	RCanSee	2		in the class's table
+005ca790	RTurnToShip_2	RTurnToShip	2		in the class's table
+005ca9f0	SetAttackingFlagProcess_2	SetAttackingFlagProcess	2		in the class's table
+005caa60	SetEscortingFlagProcess_2	SetEscortingFlagProcess	2		in the class's table
+005caad0	SetFleeingFlagProcess_2	SetFleeingFlagProcess	2		in the class's table
+005cab40	SetFakingFlagProcess_2	SetFakingFlagProcess	2		in the class's table
+005cabb0	SetLoiteringFlagProcess_2	SetLoiteringFlagProcess	2		in the class's table
+005cac20	SetFightingTractoringFlagProcess_2	SetFightingTractoringFlagProcess	2		in the class's table
+005cac90	SetFacingAndShootingFlagProcess_2	SetFacingAndShootingFlagProcess	2		in the class's table
+005cad00	SetLeavingTerrainToWarpFlagProcess_2	SetLeavingTerrainToWarpFlagProcess	2		in the class's table
+005cad70	SetRetrievingFightersFlagProcess_2	SetRetrievingFightersFlagProcess	2		in the class's table
+005cade0	SetSearchingForCloakedShipFlagProcess_2	SetSearchingForCloakedShipFlagProcess	2		in the class's table
+005cae50	RTurnAIOn_2	RTurnAIOn	2		in the class's table
+005d0df0	RTractorFight1_2	RTractorFight1	2		in the class's table
+005d1ac0	FailWhenWeaponsNotOperable_2	FailWhenWeaponsNotOperable	2		in the class's table
+005d1d90	FailWhenShipHulked_2	FailWhenShipHulked	2		in the class's table
+005d25f0	SucceedWhenStopped_2	SucceedWhenStopped	2		in the class's table
+005d2640	TurnShipAIOff_2	TurnShipAIOff	2		in the class's table
+005d34d0	ShipLearningPlan_9	ShipLearningPlan	9		in the class's table
+005d3540	ShipLearningPlan_10	ShipLearningPlan	10		in the class's table
+005d35b0	ShipLearningPlan_11	ShipLearningPlan	11		in the class's table
+005d3600	ShipLearningPlan_12	ShipLearningPlan	12		in the class's table
+005d3660	ShipLearningPlan_13	ShipLearningPlan	13		in the class's table
+005d36b0	ShipLearningPlan_14	ShipLearningPlan	14		in the class's table
+005d3710	ShipLearningPlan_7	ShipLearningPlan	7		in the class's table
+005d3720	ShipLearningPlan_8	ShipLearningPlan	8		in the class's table
+005d4080	FailWhenShipNoLongerExists_2	FailWhenShipNoLongerExists	2		in the class's table
+005d4150	SucceedWhenShipNoLongerExists_2	SucceedWhenShipNoLongerExists	2		in the class's table
+005d4220	SucceedWhenWingmanBossDies_2	SucceedWhenWingmanBossDies	2		in the class's table
+005d4ed0	RShipAI_4	RShipAI	4		in the class's table
+005d4ee0	RShipAI_0	RShipAI	0		in the class's table
+005d4f50	RFlyToPoint_0	RFlyToPoint	0		in the class's table
+005d4f80	FlyToShipThenSucceedProcess_0	FlyToShipThenSucceedProcess	0		in the class's table
+005d4fb0	RFlyToPointBehind_0	RFlyToPointBehind	0		in the class's table
+005d4fe0	RFlyToPointBehindThenSucceed_0	RFlyToPointBehindThenSucceed	0		in the class's table
+005d5010	RFleeShip_0	RFleeShip	0		in the class's table
+005d5040	RFlyToPointBehindX_0	RFlyToPointBehindX	0		in the class's table
+005d5070	RFlyToOrbit_0	RFlyToOrbit	0		in the class's table
+005d50a0	RBuzzAroundShip_0	RBuzzAroundShip	0		in the class's table
+005d50d0	RBuzzAroundPoint_0	RBuzzAroundPoint	0		in the class's table
+005d5100	LoiterAroundCurrentLocation_0	LoiterAroundCurrentLocation	0		in the class's table
+005d5130	RFlyByRelativePosition_0	RFlyByRelativePosition	0		in the class's table
+005d5160	RFlyToRelativePosition_0	RFlyToRelativePosition	0		in the class's table
+005d5190	RFlyBeelineFrom_0	RFlyBeelineFrom	0		in the class's table
+005d51c0	RPrepareFlybyApproach_0	RPrepareFlybyApproach	0		in the class's table
+005d51f0	RPrepareFlybyApproachC_0	RPrepareFlybyApproachC	0		in the class's table
+005d5260	SafeSlowToStopProcess_0	SafeSlowToStopProcess	0		in the class's table
+005d5290	RSlowToStop_0	RSlowToStop	0		in the class's table
+005d52c0	RStopX_0	RStopX	0		in the class's table
+005d52f0	RCircularFlyAway_0	RCircularFlyAway	0		in the class's table
+005d5320	RAtStop_0	RAtStop	0		in the class's table
+005d5350	RWithinRange_0	RWithinRange	0		in the class's table
+005d5380	ROutOfRange_0	ROutOfRange	0		in the class's table
+005d53b0	RCantGetAwayFrom_0	RCantGetAwayFrom	0		in the class's table
+005d5400	RTractorShip_0	RTractorShip	0		in the class's table
+005d5430	TractorShipSucceedWhenTractored_0	TractorShipSucceedWhenTractored	0		in the class's table
+005d5460	StopTractoringShip_0	StopTractoringShip	0		in the class's table
+005d5490	SucceedWhenShipTractored_0	SucceedWhenShipTractored	0		in the class's table
+005d54c0	FailWhenShipNotTractored_0	FailWhenShipNotTractored	0		in the class's table
+005d54f0	RCanSee_0	RCanSee	0		in the class's table
+005d5520	RTurnToShip_0	RTurnToShip	0		in the class's table
+005d5550	SetAttackingFlagProcess_0	SetAttackingFlagProcess	0		in the class's table
+005d5580	SetEscortingFlagProcess_0	SetEscortingFlagProcess	0		in the class's table
+005d55b0	SetFleeingFlagProcess_0	SetFleeingFlagProcess	0		in the class's table
+005d55e0	SetFakingFlagProcess_0	SetFakingFlagProcess	0		in the class's table
+005d5610	SetLoiteringFlagProcess_0	SetLoiteringFlagProcess	0		in the class's table
+005d5640	SetFightingTractoringFlagProcess_0	SetFightingTractoringFlagProcess	0		in the class's table
+005d5670	SetFacingAndShootingFlagProcess_0	SetFacingAndShootingFlagProcess	0		in the class's table
+005d56a0	SetLeavingTerrainToWarpFlagProcess_0	SetLeavingTerrainToWarpFlagProcess	0		in the class's table
+005d56d0	SetRetrievingFightersFlagProcess_0	SetRetrievingFightersFlagProcess	0		in the class's table
+005d5700	SetSearchingForCloakedShipFlagProcess_0	SetSearchingForCloakedShipFlagProcess	0		in the class's table
+005d5730	RTurnAIOn_0	RTurnAIOn	0		in the class's table
+005d57a0	RTractorFight1_0	RTractorFight1	0		in the class's table
+005d57d0	FailWhenWeaponsNotOperable_0	FailWhenWeaponsNotOperable	0		in the class's table
+005d5800	FailWhenShipHulked_0	FailWhenShipHulked	0		in the class's table
+005d5830	SucceedWhenStopped_0	SucceedWhenStopped	0		in the class's table
+005d5860	TurnShipAIOff_0	TurnShipAIOff	0		in the class's table
+005d5890	FailWhenShipNoLongerExists_0	FailWhenShipNoLongerExists	0		in the class's table
+005d58c0	SucceedWhenShipNoLongerExists_0	SucceedWhenShipNoLongerExists	0		in the class's table
+005d58f0	SucceedWhenWingmanBossDies_0	SucceedWhenWingmanBossDies	0		in the class's table
+005d5920	RPrepareFlybyApproachC_0	RPrepareFlybyApproachC	0		in the class's table
+005d5b50	RResourceInstruction_1	RResourceInstruction	1		in the class's table
+005d5bf0	RResourceInstruction_2	RResourceInstruction	2		in the class's table
+005d5da0	RCompoundInstruction_1	RCompoundInstruction	1		in the class's table
+005d5e00	RCompoundInstruction_2	RCompoundInstruction	2		in the class's table
+005d6740	RInstruction_1	RInstruction	1		in the class's table
+005d6750	RInstruction_2	RInstruction	2		in the class's table
+005d6760	RInstruction_0	RInstruction	0		in the class's table
+005d67b0	RCompoundInstruction_0	RCompoundInstruction	0		in the class's table
+005d67d0	RResourceInstruction_0	RResourceInstruction	0		in the class's table
+005d6840	MonitorFleeAndAttackConditions_0	MonitorFleeAndAttackConditions	0		in the class's table
+005d8830	RUpdateShipCoordsX_2	RUpdateShipCoordsX	2		in the class's table
+005d8970	RUpdateShipCoords_2	RUpdateShipCoords	2		in the class's table
+005d8ec0	UpdateShipCoordsPYZ_2	UpdateShipCoordsPYZ	2		in the class's table
+005d9430	RPrepareFlybyApproachB_2	RPrepareFlybyApproachB	2		in the class's table
+005db940	RDiveDirectlyAt_2	RDiveDirectlyAt	2		in the class's table
+005dbe10	REvasiveDive_2	REvasiveDive	2		in the class's table
+005dc640	RVeerAway_2	RVeerAway	2		in the class's table
+005dda70	REvasiveVeer_2	REvasiveVeer	2		in the class's table
+005df270	SucceedAfterWaitingNSeconds_2	SucceedAfterWaitingNSeconds	2		in the class's table
+005df360	FailAfterWaitingNSeconds_2	FailAfterWaitingNSeconds	2		in the class's table
+005df450	RFlyToAttackSite_2	RFlyToAttackSite	2		in the class's table
+005e07c0	RStickToAttackSite_2	RStickToAttackSite	2		in the class's table
+005e2430	RStickToTargetShip_2	RStickToTargetShip	2		in the class's table
+005e2870	REvasiveEscape_2	REvasiveEscape	2		in the class's table
+005e3250	RDiveToSide_2	RDiveToSide	2		in the class's table
+005e39b0	RFleeEnemies_2	RFleeEnemies	2		in the class's table
+005e3fd0	RFollowPattern_2	RFollowPattern	2		in the class's table
+005e5b00	FollowAsWingman_2	FollowAsWingman	2		in the class's table
+005e72f0	RGoTo_2	RGoTo	2		in the class's table
+005e78e0	RCameraFollow_2	RCameraFollow	2		in the class's table
+005e9bf0	RCameraFollow2_2	RCameraFollow2	2		in the class's table
+005ea5c0	RHideFromShipBehindPlanet_2	RHideFromShipBehindPlanet	2		in the class's table
+005ee020	RFindClosestNearbyPlanet_2	RFindClosestNearbyPlanet	2		in the class's table
+005ee130	RCruise_2	RCruise	2		in the class's table
+005ee3f0	RStopAndFace_2	RStopAndFace	2		in the class's table
+005eeaa0	RStopFaceSucceed_2	RStopFaceSucceed	2		in the class's table
+005eee90	CoastThenStop_2	CoastThenStop	2		in the class's table
+005ef270	RFlyInDirection_2	RFlyInDirection	2		in the class's table
+005ef670	RSpinAt_2	RSpinAt	2		in the class's table
+005f0980	SpinInPlace_2	SpinInPlace	2		in the class's table
+005f0cd0	LoopBackProcess_2	LoopBackProcess	2		in the class's table
+005f19d0	RUpdateShipCoordsX_0	RUpdateShipCoordsX	0		in the class's table
+005f1a00	RUpdateShipCoords_0	RUpdateShipCoords	0		in the class's table
+005f1a30	UpdateShipCoordsPYZ_0	UpdateShipCoordsPYZ	0		in the class's table
+005f1a60	RPrepareFlybyApproachB_0	RPrepareFlybyApproachB	0		in the class's table
+005f1a90	RDiveDirectlyAt_0	RDiveDirectlyAt	0		in the class's table
+005f1ac0	REvasiveDive_0	REvasiveDive	0		in the class's table
+005f1af0	RVeerAway_0	RVeerAway	0		in the class's table
+005f1b20	REvasiveVeer_0	REvasiveVeer	0		in the class's table
+005f1b50	SucceedAfterWaitingNSeconds_0	SucceedAfterWaitingNSeconds	0		in the class's table
+005f1b80	FailAfterWaitingNSeconds_0	FailAfterWaitingNSeconds	0		in the class's table
+005f1bb0	RFlyToAttackSite_0	RFlyToAttackSite	0		in the class's table
+005f1c20	RStickToAttackSite_0	RStickToAttackSite	0		in the class's table
+005f1c50	RStickToTargetShip_0	RStickToTargetShip	0		in the class's table
+005f1c80	REvasiveEscape_0	REvasiveEscape	0		in the class's table
+005f1cb0	RDiveToSide_0	RDiveToSide	0		in the class's table
+005f1ce0	RFleeEnemies_0	RFleeEnemies	0		in the class's table
+005f1d10	RFollowPattern_0	RFollowPattern	0		in the class's table
+005f1d40	FollowAsWingman_0	FollowAsWingman	0		in the class's table
+005f1db0	RGoTo_0	RGoTo	0		in the class's table
+005f1dd0	RCameraFollow_0	RCameraFollow	0		in the class's table
+005f1e00	RCameraFollow2_0	RCameraFollow2	0		in the class's table
+005f1e30	RHideFromShipBehindPlanet_0	RHideFromShipBehindPlanet	0		in the class's table
+005f1e50	RFindClosestNearbyPlanet_0	RFindClosestNearbyPlanet	0		in the class's table
+005f1e80	RCruise_0	RCruise	0		in the class's table
+005f1eb0	RStopAndFace_0	RStopAndFace	0		in the class's table
+005f1ee0	RStopFaceSucceed_0	RStopFaceSucceed	0		in the class's table
+005f1f10	CoastThenStop_0	CoastThenStop	0		in the class's table
+005f1f40	RFlyInDirection_0	RFlyInDirection	0		in the class's table
+005f1f70	RSpinAt_0	RSpinAt	0		in the class's table
+005f1fa0	SpinInPlace_0	SpinInPlace	0		in the class's table
+005f1fd0	LoopBackProcess_0	LoopBackProcess	0		in the class's table
+005f2000	RFlyToAttackSite_0	RFlyToAttackSite	0		in the class's table
+005f21a0	RDiveToHit_2	RDiveToHit	2		in the class's table
+005f28a0	RShipOrbitShip_2	RShipOrbitShip	2		in the class's table
+005f2c50	RShipOrbitAndFaceShip_2	RShipOrbitAndFaceShip	2		in the class's table
+005f3030	SucceedWhenDoneBoarding_2	SucceedWhenDoneBoarding	2		in the class's table
+005f3140	SucceedWhenFacingShieldDown_2	SucceedWhenFacingShieldDown	2		in the class's table
+005f3220	SucceedWhenFacingShieldUp_2	SucceedWhenFacingShieldUp	2		in the class's table
+005f32e0	SucceedWhenFacingShieldUpOrHullGTCutoff_2	SucceedWhenFacingShieldUpOrHullGTCutoff	2		in the class's table
+005f3400	RInTransporterRange_2	RInTransporterRange	2		in the class's table
+005f34c0	SucceedWhenTransportable_2	SucceedWhenTransportable	2		in the class's table
+005f3580	LowerFacingShield_2	LowerFacingShield	2		in the class's table
+005f3650	SucceedWhenBoardingPartyDone_2	SucceedWhenBoardingPartyDone	2		in the class's table
+005f3720	SucceedWhenBoardingPartyKilled_2	SucceedWhenBoardingPartyKilled	2		in the class's table
+005f37f0	SucceedWhenAllOfBoardingPartyOnTargetShip_2	SucceedWhenAllOfBoardingPartyOnTargetShip	2		in the class's table
+005f4170	StartBoarding_2	StartBoarding	2		in the class's table
+005f4300	RetrieveBoardingParty_2	RetrieveBoardingParty	2		in the class's table
+005f43c0	SetTargetShip_2	SetTargetShip	2		in the class's table
+005f4550	GetTransporterRange_2	GetTransporterRange	2		in the class's table
+005f4730	GetShipPosition_2	GetShipPosition	2		in the class's table
+005f4860	IfSeesThenSucceedElseFail_2	IfSeesThenSucceedElseFail	2		in the class's table
+005f4920	AdjustLoiterRadius_2	AdjustLoiterRadius	2		in the class's table
+005f4c20	FindPlanetInQSS_2	FindPlanetInQSS	2		in the class's table
+005f4f60	FindPlanetInSystem_2	FindPlanetInSystem	2		in the class's table
+005f50b0	HelmsmanMaintainCourseProc_2	HelmsmanMaintainCourseProc	2		in the class's table
+005f7640	GoToPointWhileTractoringAnotherShip_2	GoToPointWhileTractoringAnotherShip	2		in the class's table
+005f9d50	BlowUpNearEnemy_2	BlowUpNearEnemy	2		in the class's table
+005fa1f0	BlowUpWhenEnemyNear_2	BlowUpWhenEnemyNear	2		in the class's table
+005fa300	FailWhenNotClosingDistanceTo_2	FailWhenNotClosingDistanceTo	2		in the class's table
+005fa6a0	BlowUp_2	BlowUp	2		in the class's table
+005fa940	ClearShipToldToAttack_2	ClearShipToldToAttack	2		in the class's table
+005fa980	SetShipToldToAttack_2	SetShipToldToAttack	2		in the class's table
+005faa40	SucceedWhenTransportersPowerfulEnough_2	SucceedWhenTransportersPowerfulEnough	2		in the class's table
+005fab40	SucceedWhenShipDestroyed_2	SucceedWhenShipDestroyed	2		in the class's table
+005fabf0	CameraFlyByProcess_2	CameraFlyByProcess	2		in the class's table
+005fb000	CameraPanProcess_2	CameraPanProcess	2		in the class's table
+005fd250	CircleBehindEnemy_2	CircleBehindEnemy	2		in the class's table
+005fd780	CircleBehindEnemyPlan_7	CircleBehindEnemyPlan	7		in the class's table
+005fda00	CircleBehindEnemyPlan_0	CircleBehindEnemyPlan	0		in the class's table
+005ff900	LeaveTerrainProcess_2	LeaveTerrainProcess	2		in the class's table
+005ffd10	LeaveTerrainPlan_0	LeaveTerrainPlan	0		in the class's table
+00600710	HelmsmanOrbitEnemyProcess_2	HelmsmanOrbitEnemyProcess	2		in the class's table
+00600a20	HelmsmanOrbitEnemyPlanAux_0	HelmsmanOrbitEnemyPlanAux	0		in the class's table
+006013b0	TurningWarManeuver1Process_2	TurningWarManeuver1Process	2		in the class's table
+00601b50	TurningWarManeuver1Plan_0	TurningWarManeuver1Plan	0		in the class's table
+00602090	TurningWarManeuver2Process_2	TurningWarManeuver2Process	2		in the class's table
+00602b60	TurningWarManeuver2Plan_0	TurningWarManeuver2Plan	0		in the class's table
+00603120	TurningWarManeuver3Process_2	TurningWarManeuver3Process	2		in the class's table
+00603cb0	TurningWarManeuver3Plan_7	TurningWarManeuver3Plan	7		in the class's table
+00603f90	TurningWarManeuver3Plan_0	TurningWarManeuver3Plan	0		in the class's table
+00604780	TurningWarManeuver4Plan_7	TurningWarManeuver4Plan	7		in the class's table
+006047b0	TurningWarManeuver4Plan_0	TurningWarManeuver4Plan	0		in the class's table
+00607dd0	TurningWarManeuverPlan_7	TurningWarManeuverPlan	7		in the class's table
+00607e10	TurningWarManeuverPlan_0	TurningWarManeuverPlan	0		in the class's table
+006083d0	FaceAndFollowEnemyProcess_2	FaceAndFollowEnemyProcess	2		in the class's table
+00609730	FaceAndFollowEnemyPlan_7	FaceAndFollowEnemyPlan	7		in the class's table
+006098c0	FaceAndFollowEnemyPlan_0	FaceAndFollowEnemyPlan	0		in the class's table
+00609f10	FlyToDistantShipPlan_7	FlyToDistantShipPlan	7		in the class's table
+00609f50	FlyToDistantShipPlan_0	FlyToDistantShipPlan	0		in the class's table
+0060a870	SucceedWhenWeCanSeeEnemyAndHeIsWithinRange_2	SucceedWhenWeCanSeeEnemyAndHeIsWithinRange	2		in the class's table
+0060a9a0	AttackFleeingEnemyProcess_2	AttackFleeingEnemyProcess	2		in the class's table
+0060af00	AttackFleeingEnemyPlan_7	AttackFleeingEnemyPlan	7		in the class's table
+0060af60	AttackFleeingEnemyPlan_0	AttackFleeingEnemyPlan	0		in the class's table
+0060ba30	RDiveToHit_0	RDiveToHit	0		in the class's table
+0060ba60	RShipOrbitShip_0	RShipOrbitShip	0		in the class's table
+0060ba90	RShipOrbitAndFaceShip_0	RShipOrbitAndFaceShip	0		in the class's table
+0060bac0	SucceedWhenDoneBoarding_0	SucceedWhenDoneBoarding	0		in the class's table
+0060baf0	SucceedWhenFacingShieldDown_0	SucceedWhenFacingShieldDown	0		in the class's table
+0060bb20	SucceedWhenFacingShieldUp_0	SucceedWhenFacingShieldUp	0		in the class's table
+0060bb50	SucceedWhenFacingShieldUpOrHullGTCutoff_0	SucceedWhenFacingShieldUpOrHullGTCutoff	0		in the class's table
+0060bb80	RInTransporterRange_0	RInTransporterRange	0		in the class's table
+0060bbb0	SucceedWhenTransportable_0	SucceedWhenTransportable	0		in the class's table
+0060bbe0	LowerFacingShield_0	LowerFacingShield	0		in the class's table
+0060bc10	SucceedWhenBoardingPartyDone_0	SucceedWhenBoardingPartyDone	0		in the class's table
+0060bc40	SucceedWhenBoardingPartyKilled_0	SucceedWhenBoardingPartyKilled	0		in the class's table
+0060bc70	SucceedWhenAllOfBoardingPartyOnTargetShip_0	SucceedWhenAllOfBoardingPartyOnTargetShip	0		in the class's table
+0060bca0	StartBoarding_0	StartBoarding	0		in the class's table
+0060bcd0	RetrieveBoardingParty_0	RetrieveBoardingParty	0		in the class's table
+0060bd00	SetTargetShip_0	SetTargetShip	0		in the class's table
+0060bd30	GetTransporterRange_0	GetTransporterRange	0		in the class's table
+0060bd60	GetShipPosition_0	GetShipPosition	0		in the class's table
+0060bd90	IfSeesThenSucceedElseFail_0	IfSeesThenSucceedElseFail	0		in the class's table
+0060bdc0	AdjustLoiterRadius_0	AdjustLoiterRadius	0		in the class's table
+0060bdf0	FindPlanetInQSS_0	FindPlanetInQSS	0		in the class's table
+0060be20	FindPlanetInSystem_0	FindPlanetInSystem	0		in the class's table
+0060be80	HelmsmanMaintainCourseProc_0	HelmsmanMaintainCourseProc	0		in the class's table
+0060bfd0	GoToPointWhileTractoringAnotherShip_0	GoToPointWhileTractoringAnotherShip	0		in the class's table
+0060c000	BlowUpNearEnemy_0	BlowUpNearEnemy	0		in the class's table
+0060c030	BlowUpWhenEnemyNear_0	BlowUpWhenEnemyNear	0		in the class's table
+0060c060	FailWhenNotClosingDistanceTo_0	FailWhenNotClosingDistanceTo	0		in the class's table
+0060c090	BlowUp_0	BlowUp	0		in the class's table
+0060c0c0	ClearShipToldToAttack_0	ClearShipToldToAttack	0		in the class's table
+0060c0f0	SetShipToldToAttack_0	SetShipToldToAttack	0		in the class's table
+0060c120	SucceedWhenTransportersPowerfulEnough_0	SucceedWhenTransportersPowerfulEnough	0		in the class's table
+0060c150	SucceedWhenShipDestroyed_0	SucceedWhenShipDestroyed	0		in the class's table
+0060c180	CameraFlyByProcess_0	CameraFlyByProcess	0		in the class's table
+0060c1b0	CameraPanProcess_0	CameraPanProcess	0		in the class's table
+0060c1e0	CircleBehindEnemy_0	CircleBehindEnemy	0		in the class's table
+0060c210	CircleBehindEnemyPlan_1	CircleBehindEnemyPlan	1		in the class's table
+0060c270	LeaveTerrainProcess_0	LeaveTerrainProcess	0		in the class's table
+0060c2a0	LeaveTerrainPlan_1	LeaveTerrainPlan	1		in the class's table
+0060c2d0	HelmsmanOrbitEnemyProcess_0	HelmsmanOrbitEnemyProcess	0		in the class's table
+0060c300	HelmsmanOrbitEnemyPlanAux_1	HelmsmanOrbitEnemyPlanAux	1		in the class's table
+0060c330	HelmsmanOrbitEnemyPlan_1	HelmsmanOrbitEnemyPlan	1		in the class's table
+0060c360	TurningWarManeuver1Process_0	TurningWarManeuver1Process	0		in the class's table
+0060c390	TurningWarManeuver1Plan_1	TurningWarManeuver1Plan	1		in the class's table
+0060c3f0	TurningWarManeuver2Process_0	TurningWarManeuver2Process	0		in the class's table
+0060c420	TurningWarManeuver2Plan_1	TurningWarManeuver2Plan	1		in the class's table
+0060c450	TurningWarManeuver3Process_0	TurningWarManeuver3Process	0		in the class's table
+0060c480	TurningWarManeuver3Plan_1	TurningWarManeuver3Plan	1		in the class's table
+0060c4b0	TurningWarManeuver4Plan_1	TurningWarManeuver4Plan	1		in the class's table
+0060c4e0	TurningWarManeuverPlan_1	TurningWarManeuverPlan	1		in the class's table
+0060c510	FaceAndFollowEnemyProcess_0	FaceAndFollowEnemyProcess	0		in the class's table
+0060c540	FaceAndFollowEnemyPlan_1	FaceAndFollowEnemyPlan	1		in the class's table
+0060c570	FlyToDistantShipPlan_1	FlyToDistantShipPlan	1		in the class's table
+0060c5d0	SucceedWhenWeCanSeeEnemyAndHeIsWithinRange_0	SucceedWhenWeCanSeeEnemyAndHeIsWithinRange	0		in the class's table
+0060c600	AttackFleeingEnemyProcess_0	AttackFleeingEnemyProcess	0		in the class's table
+0060c630	AttackFleeingEnemyPlan_1	AttackFleeingEnemyPlan	1		in the class's table
+0060ca90	RSquadronAI_3	RSquadronAI	3		in the class's table
+0060da40	RGoToPtAvoidingEnemies_2	RGoToPtAvoidingEnemies	2		in the class's table
+0060ee10	StopSquadronPlan_0	StopSquadronPlan	0		in the class's table
+0060ef10	RSquadronAI_0	RSquadronAI	0		in the class's table
+0060ef60	RStopSquadron_0	RStopSquadron	0		in the class's table
+0060ef90	RGoToPtAvoidingEnemies_0	RGoToPtAvoidingEnemies	0		in the class's table
+0060efc0	StopSquadronPlan_1	StopSquadronPlan	1		in the class's table
+00620d60	FindEnemyTarget_2	FindEnemyTarget	2		in the class's table
+00621410	FollowMonitorTarget_2	FollowMonitorTarget	2		in the class's table
+00623430	RShootAtEnemies_2	RShootAtEnemies	2		in the class's table
+00623500	RShootPhaser1x_2	RShootPhaser1x	2		in the class's table
+00623870	RShootPhoton1x_2	RShootPhoton1x	2		in the class's table
+00623c90	RBlindlyShoot_2	RBlindlyShoot	2		in the class's table
+006240b0	RShootAtWhatUserTargeted_2	RShootAtWhatUserTargeted	2		in the class's table
+00624e10	AIGunner_2	AIGunner	2		in the class's table
+00628910	ShootTractorBasedSpecialWeapon_2	ShootTractorBasedSpecialWeapon	2		in the class's table
+00628b60	Shoot_GHRC_QCB_Process_2	Shoot_GHRC_QCB_Process	2		in the class's table
+0062a5f0	ShootGDDSWhenCloseToTargetShip_2	ShootGDDSWhenCloseToTargetShip	2		in the class's table
+0062a9c0	FailWhenGDDSOffOrAfterCollision_2	FailWhenGDDSOffOrAfterCollision	2		in the class's table
+0062add0	ShootAMFP_2	ShootAMFP	2		in the class's table
+0062bf10	FindEnemyTarget_0	FindEnemyTarget	0		in the class's table
+0062bf40	FollowMonitorTarget_0	FollowMonitorTarget	0		in the class's table
+0062bf70	RShootAtEnemies_0	RShootAtEnemies	0		in the class's table
+0062bfa0	RShootPhaser1x_0	RShootPhaser1x	0		in the class's table
+0062bfd0	RShootPhoton1x_0	RShootPhoton1x	0		in the class's table
+0062c000	RBlindlyShoot_0	RBlindlyShoot	0		in the class's table
+0062c030	RShootAtWhatUserTargeted_0	RShootAtWhatUserTargeted	0		in the class's table
+0062c060	AIGunner_0	AIGunner	0		in the class's table
+0062c090	ShootTractorBasedSpecialWeapon_0	ShootTractorBasedSpecialWeapon	0		in the class's table
+0062c0c0	Shoot_GHRC_QCB_Process_0	Shoot_GHRC_QCB_Process	0		in the class's table
+0062c0f0	ShootGDDSWhenCloseToTargetShip_0	ShootGDDSWhenCloseToTargetShip	0		in the class's table
+0062c120	FailWhenGDDSOffOrAfterCollision_0	FailWhenGDDSOffOrAfterCollision	0		in the class's table
+0062c150	ShootAMFP_0	ShootAMFP	0		in the class's table
+0062ca40	RTurnToClearDirection_2	RTurnToClearDirection	2		in the class's table
+0062ceb0	RTurnToClearDirectionNear_2	RTurnToClearDirectionNear	2		in the class's table
+0062d420	RWarpOut_2	RWarpOut	2		in the class's table
+0062e360	RWarpIn2_2	RWarpIn2	2		in the class's table
+00635a00	SetupInitialWarpDirection_2	SetupInitialWarpDirection	2		in the class's table
+00635f40	RWarpFromAToB_2	RWarpFromAToB	2		in the class's table
+006368f0	maybe_SetWarpDestinationNearTargetShip				its own log message (a guess)
+00637dd0	SetupWarpToPlanet_2	SetupWarpToPlanet	2		in the class's table
+006381d0	SetupWarpToLocationInSameSystem_2	SetupWarpToLocationInSameSystem	2		in the class's table
+006383c0	SetupWingmanWarpToBossInSameSystem_2	SetupWingmanWarpToBossInSameSystem	2		in the class's table
+00638740	SetupWarpToPlanetInSameSystem_2	SetupWarpToPlanetInSameSystem	2		in the class's table
+00638ae0	SetupWarpToLocation_2	SetupWarpToLocation	2		in the class's table
+00638e10	SetupWarpWhereTargetShipWarpingTo_2	SetupWarpWhereTargetShipWarpingTo	2		in the class's table
+00639000	SetupWarpWhereTargetShipAt_2	SetupWarpWhereTargetShipAt	2		in the class's table
+006391b0	SetupFindingClearDirectionBeforeWarping_2	SetupFindingClearDirectionBeforeWarping	2		in the class's table
+00639290				Rwarp.cpp	names its source file
+006394a0	AfterFindingClearDirectionPriorToWarp_2	AfterFindingClearDirectionPriorToWarp	2	Rwarp.cpp	in the class's table
+00639cd0	InterSystemWarpCruise_2	InterSystemWarpCruise	2		in the class's table
+0063a8e0	AfterWarpin_2	AfterWarpin	2		in the class's table
+0063a930	WarpAIInit_2	WarpAIInit	2		in the class's table
+0063a9d0	WarpCleanup_2	WarpCleanup	2		in the class's table
+0063acf0	SucceedIfTargetShipWarpsToSameSystem_ElseFail_2	SucceedIfTargetShipWarpsToSameSystem_ElseFail	2		in the class's table
+0063ae10	SucceedIfInSameSystem_ElseFail_2	SucceedIfInSameSystem_ElseFail	2		in the class's table
+0063af00	CheckWithScriptsBeforeWarping_2	CheckWithScriptsBeforeWarping	2		in the class's table
+0063af40	IsPlayerShip_2	IsPlayerShip	2		in the class's table
+0063aff0	ResetPlayerShip_2	ResetPlayerShip	2		in the class's table
+0063b0b0	SetNonPlayerWarpPower_2	SetNonPlayerWarpPower	2		in the class's table
+0063c050	RTurnToClearDirection_0	RTurnToClearDirection	0		in the class's table
+0063c080	RTurnToClearDirectionNear_0	RTurnToClearDirectionNear	0		in the class's table
+0063c0b0	RWarpOut_0	RWarpOut	0		in the class's table
+0063c0e0	RWarpIn2_0	RWarpIn2	0		in the class's table
+0063c110	SetupInitialWarpDirection_0	SetupInitialWarpDirection	0		in the class's table
+0063c140	RWarpFromAToB_0	RWarpFromAToB	0		in the class's table
+0063c170	SetupWarpToPlanet_0	SetupWarpToPlanet	0		in the class's table
+0063c1a0	SetupWarpToLocationInSameSystem_0	SetupWarpToLocationInSameSystem	0		in the class's table
+0063c1d0	SetupWingmanWarpToBossInSameSystem_0	SetupWingmanWarpToBossInSameSystem	0		in the class's table
+0063c200	SetupWarpToPlanetInSameSystem_0	SetupWarpToPlanetInSameSystem	0		in the class's table
+0063c230	SetupWarpToLocation_0	SetupWarpToLocation	0		in the class's table
+0063c260	SetupWarpWhereTargetShipWarpingTo_0	SetupWarpWhereTargetShipWarpingTo	0		in the class's table
+0063c290	SetupWarpWhereTargetShipAt_0	SetupWarpWhereTargetShipAt	0		in the class's table
+0063c2c0	SetupFindingClearDirectionBeforeWarping_0	SetupFindingClearDirectionBeforeWarping	0		in the class's table
+0063c2f0	AfterFindingClearDirectionPriorToWarp_0	AfterFindingClearDirectionPriorToWarp	0		in the class's table
+0063c320	InterSystemWarpCruise_0	InterSystemWarpCruise	0		in the class's table
+0063c340	AfterWarpin_0	AfterWarpin	0		in the class's table
+0063c370	WarpAIInit_0	WarpAIInit	0		in the class's table
+0063c3a0	WarpCleanup_0	WarpCleanup	0		in the class's table
+0063c3c0	SucceedIfTargetShipWarpsToSameSystem_ElseFail_0	SucceedIfTargetShipWarpsToSameSystem_ElseFail	0		in the class's table
+0063c3f0	SucceedIfInSameSystem_ElseFail_0	SucceedIfInSameSystem_ElseFail	0		in the class's table
+0063c420	CheckWithScriptsBeforeWarping_0	CheckWithScriptsBeforeWarping	0		in the class's table
+0063c450	IsPlayerShip_0	IsPlayerShip	0		in the class's table
+0063c480	ResetPlayerShip_0	ResetPlayerShip	0		in the class's table
+0063c4b0	SetNonPlayerWarpPower_0	SetNonPlayerWarpPower	0		in the class's table
+0063c770	WingmanBoardShipPlan_7	WingmanBoardShipPlan	7		in the class's table
+0063c780	WingmanBoardShipPlan_0	WingmanBoardShipPlan	0		in the class's table
+0063d640	MonitorFollowAsWingmanAfterShipCapturedPlan_2	MonitorFollowAsWingmanAfterShipCapturedPlan	2		in the class's table
+0063d820	FollowAsWingmanAfterShipCapturedPlan_7	FollowAsWingmanAfterShipCapturedPlan	7		in the class's table
+0063d840	FollowAsWingmanAfterShipCapturedPlan_0	FollowAsWingmanAfterShipCapturedPlan	0		in the class's table
+0063db70	MonitorCaptureShip_2	MonitorCaptureShip	2		in the class's table
+0063de10	CaptureShipPlan_0	CaptureShipPlan	0		in the class's table
+0063e5c0	MonitorFollowAsWingmanAuxPlan_2	MonitorFollowAsWingmanAuxPlan	2		in the class's table
+0063e7a0	FollowAsWingmanAuxPlan_7	FollowAsWingmanAuxPlan	7		in the class's table
+0063e950	FollowAsWingmanAuxPlan_0	FollowAsWingmanAuxPlan	0		in the class's table
+0063ec90	WingmanLoiterAroundPlan_7	WingmanLoiterAroundPlan	7		in the class's table
+0063ecf0	WingmanLoiterAroundPlan_0	WingmanLoiterAroundPlan	0		in the class's table
+0063f0c0	WingmanInSystemWarpToBossPlan_7	WingmanInSystemWarpToBossPlan	7		in the class's table
+0063f130	WingmanInSystemWarpToBossPlan_0	WingmanInSystemWarpToBossPlan	0		in the class's table
+0063f980	GetWingmansBoss_2	GetWingmansBoss	2		in the class's table
+0063fa30	GetWingmanRelativePositionForWarping_2	GetWingmanRelativePositionForWarping	2		in the class's table
+0063fbf0	WingmanWarpToWhereBossIsWarpingToPlan_7	WingmanWarpToWhereBossIsWarpingToPlan	7		in the class's table
+0063fc50	WingmanWarpToWhereBossIsWarpingToPlan_0	WingmanWarpToWhereBossIsWarpingToPlan	0		in the class's table
+00640630	MonitorWingmansBossForCloaking_2	MonitorWingmansBossForCloaking	2		in the class's table
+006406f0	FollowAsWingmanPlan_0	FollowAsWingmanPlan	0		in the class's table
+00640a30	CeasefireWingmanAuxPlan_7	CeasefireWingmanAuxPlan	7		in the class's table
+00640be0	CeasefireWingmanAuxPlan_0	CeasefireWingmanAuxPlan	0		in the class's table
+00640ec0	CeasefireWingmanPlan_0	CeasefireWingmanPlan	0		in the class's table
+00641200	WingmanWaitInFormationForEnemyToAttackPlan_0	WingmanWaitInFormationForEnemyToAttackPlan	0		in the class's table
+006417d0	MonitorDefendTargetAttackPlan_2	MonitorDefendTargetAttackPlan	2		in the class's table
+00641c00	DefendTargetAttackPlan_0	DefendTargetAttackPlan	0		in the class's table
+006427a0	MonitorDefendTargetEscortPlan_2	MonitorDefendTargetEscortPlan	2		in the class's table
+00642a40	DefendTargetEscortPlan_0	DefendTargetEscortPlan	0		in the class's table
+00643180	WatchForWingmanBossDoingOutOfSystemWarp_2	WatchForWingmanBossDoingOutOfSystemWarp	2		in the class's table
+006432f0	WingmanLeaveTerrainBeforeWarpingPlan_7	WingmanLeaveTerrainBeforeWarpingPlan	7		in the class's table
+00643480	WingmanLeaveTerrainBeforeWarpingPlan_0	WingmanLeaveTerrainBeforeWarpingPlan	0		in the class's table
+00643a50	WingmanWarpToMotherShipInAnotherSystem_7	WingmanWarpToMotherShipInAnotherSystem	7		in the class's table
+00643b10	WingmanWarpToMotherShipInAnotherSystem_0	WingmanWarpToMotherShipInAnotherSystem	0		in the class's table
+00644400	WingmanBoardShipPlan_1	WingmanBoardShipPlan	1		in the class's table
+00644420	MonitorFollowAsWingmanAfterShipCapturedPlan_0	MonitorFollowAsWingmanAfterShipCapturedPlan	0		in the class's table
+00644450	FollowAsWingmanAfterShipCapturedPlan_1	FollowAsWingmanAfterShipCapturedPlan	1		in the class's table
+00644480	MonitorCaptureShip_0	MonitorCaptureShip	0		in the class's table
+006444d0	CaptureShipPlan_1	CaptureShipPlan	1		in the class's table
+006444f0	MonitorFollowAsWingmanAuxPlan_0	MonitorFollowAsWingmanAuxPlan	0		in the class's table
+00644520	FollowAsWingmanAuxPlan_1	FollowAsWingmanAuxPlan	1		in the class's table
+00644550	WingmanLoiterAroundPlan_1	WingmanLoiterAroundPlan	1		in the class's table
+00644580	WingmanInSystemWarpToBossPlan_1	WingmanInSystemWarpToBossPlan	1		in the class's table
+006445b0	GetWingmansBoss_0	GetWingmansBoss	0		in the class's table
+006445e0	GetWingmanRelativePositionForWarping_0	GetWingmanRelativePositionForWarping	0		in the class's table
+00644610	WingmanWarpToWhereBossIsWarpingToPlan_1	WingmanWarpToWhereBossIsWarpingToPlan	1		in the class's table
+00644640	MonitorWingmansBossForCloaking_0	MonitorWingmansBossForCloaking	0		in the class's table
+00644670	FollowAsWingmanPlan_1	FollowAsWingmanPlan	1		in the class's table
+006446a0	CeasefireWingmanAuxPlan_1	CeasefireWingmanAuxPlan	1		in the class's table
+006446d0	CeasefireWingmanPlan_1	CeasefireWingmanPlan	1		in the class's table
+00644700	WingmanWaitInFormationForEnemyToAttackPlan_1	WingmanWaitInFormationForEnemyToAttackPlan	1		in the class's table
+00644730	MonitorDefendTargetAttackPlan_0	MonitorDefendTargetAttackPlan	0		in the class's table
+00644760	DefendTargetAttackPlan_1	DefendTargetAttackPlan	1		in the class's table
+00644790	MonitorDefendTargetEscortPlan_0	MonitorDefendTargetEscortPlan	0		in the class's table
+006447c0	DefendTargetEscortPlan_1	DefendTargetEscortPlan	1		in the class's table
+006447f0	WatchForWingmanBossDoingOutOfSystemWarp_0	WatchForWingmanBossDoingOutOfSystemWarp	0		in the class's table
+00644820	WingmanLeaveTerrainBeforeWarpingPlan_1	WingmanLeaveTerrainBeforeWarpingPlan	1		in the class's table
+00644850	WingmanWarpToMotherShipInAnotherSystem_1	WingmanWarpToMotherShipInAnotherSystem	1		in the class's table
+00652fb0	maybe_drawTextureBox				its own log message (a guess)
+0065f340				ship.cpp	names its source file
+0065f4f0				ship.cpp	names its source file
+0065f670				ship.cpp	names its source file
+00661b80				ship.cpp	names its source file
+00663790				ship.cpp	names its source file
+00665bd0	maybe_setupDamageAreas				its own log message (a guess)
+006668f0	maybe_MurderSuicide				its own log message (a guess)
+00666ba0	maybe_shipParseBoardingPartyResourceMultiplier				its own log message (a guess)
+00666e40	maybe_Generator				its own log message (a guess)
+006674b0	maybe_ResourceHitPoints				its own log message (a guess)
+0066a6b0	maybe_deathCondition				its own log message (a guess)
+0066ac20	maybe_DisableWithShip				its own log message (a guess)
+0066acd0	maybe_ImmuneNormal				its own log message (a guess)
+0066ad80	maybe_ImmunePhaser				its own log message (a guess)
+0066ae30	maybe_ImmunePhoton				its own log message (a guess)
+0066aee0	maybe_ReceivesHullDamage				its own log message (a guess)
+0066afa0	maybe_redAlert				its own log message (a guess)
+0066b080	maybe_yellowAlert				its own log message (a guess)
+0066b160	maybe_greenAlert				its own log message (a guess)
+0066b240	maybe_activateTime				its own log message (a guess)
+0066b390	maybe_RadarSection				its own log message (a guess)
+0066d110				ship.cpp	names its source file
+0066ef20				ship.cpp	names its source file
+0066fdb0				ship.cpp	names its source file
+00670ba0	maybe_updateShip				its own log message (a guess)
+00672af0				ship.cpp	names its source file
+00676da0	maybe_shipSetBridgeInterface				its own log message (a guess)
+00677de0				ship.cpp	names its source file
+0067f4b0				ship.cpp	names its source file
+0067f590				ship.cpp	names its source file
+006807e0				ship.cpp	names its source file
+00680c30				ship.cpp	names its source file
+00682160	maybe_Photon				its own log message (a guess)
+006840b0	maybe_arrayNew				its own log message (a guess)
+00684340	maybe_arrayClear				its own log message (a guess)
+006843c0	maybe_arrayFree				its own log message (a guess)
+00684540	maybe_arrayGetNumElements				its own log message (a guess)
+00684670	maybe_soundInit				its own log message (a guess)
+0068ad00				Soundfx.c	names its source file
+00697f70	maybe_spaceGetPlanetPosition				its own log message (a guess)
+00698d40	maybe_editAddObject				its own log message (a guess)
+00699190	maybe_makeChild				its own log message (a guess)
+006a07d0	maybe_stringsInit				its own log message (a guess)
+006a0890	maybe_stringsOpen				its own log message (a guess)
+006a0a60	maybe_stringsGet				its own log message (a guess)
+006b19b0	isDeveloperMenuShown				worked out by hand
+006b7200	toggleFrameRate				worked out by hand
+006b75d0	toggleDeveloperMenu				worked out by hand
+006ca730				Voice.c	names its source file
+00709f89	_malloc				recognised library code
+00709f9b	__nh_malloc				recognised library code
+0070a040	_strncmp				recognised library code
+0070a078	__ftol				recognised library code
+0070a737	__exit				recognised library code
+0070a876	operator_new				recognised library code
+0070a8ca	type_info_0	type_info	0		in the class's table
+0070adf0	_strchr				recognised library code
+0070b000	_strstr				recognised library code
+0070b0d0	_strncpy				recognised library code
+0070b1d0	_strrchr				recognised library code
+0070bf18	__global_unwind2				recognised library code
+0070bf5a	__local_unwind2				recognised library code
+0070bfc2	__abnormal_termination				recognised library code
+0070bfe5	__NLG_Notify1				recognised library code
+0070c09f	ScreenControl_0	ScreenControl	0		in the class's table
+0070c0b0	__strcmpi				recognised library code
+0070c356	__non_rtti_object_0	__non_rtti_object	0		in the class's table
+0070c3a7	bad_typeid_0	bad_typeid	0		in the class's table
+0070c5d6	bad_cast_0	bad_cast	0		in the class's table
+0070ca80	__aullshr				recognised library code
+0070cde0	__alldiv				recognised library code
+0070d314	_longjmp				recognised library code
+0070d390	__setjmp3				recognised library code
+0070d4f0	_strncat				recognised library code
+0070d788	_setbuf				recognised library code
+0070d8b7	__CxxThrowException@8				recognised library code
+0070dbe0	__allshr				recognised library code
+0070dfe4	entry				recognised library code
+0070e0da	__amsg_exit				recognised library code
+0070e5bc	___timet_from_ft				recognised library code
+0070e6c0	flsall				recognised library code
+0070ecae	__fassign				recognised library code
+0070efb3	__cfltcvt				recognised library code
+00710d50	__trandisp1				recognised library code
+00710db7	__trandisp2				recognised library code
+00710f37	__startOneArgErrorHandling				recognised library code
+00710fc5	__fload_withFB				recognised library code
+0071102b	__math_exit				recognised library code
+00711da0	_memset				recognised library code
+00712140	_strcmp				recognised library code
+00712230	__cintrindisp2				recognised library code
+0071226e	__cintrindisp1				recognised library code
+007122a4	__ctrandisp2				recognised library code
+00712415	__ctrandisp1				recognised library code
+00712441	__fload				recognised library code
+00712cdb	__frnd				recognised library code
+00712f30	__allmul				recognised library code
+00713000	_strlen				recognised library code
+00714920	__CallSettingFrame@12				recognised library code
+007155cd	exception_0	exception	0		in the class's table
+00715670	operator=				recognised library code
+0071568f	~exception				recognised library code
+007156a5	exception_1	exception	1		in the class's table
+00715b51	__freebuf				recognised library code
+00716f8c	__mbsnbicoll				recognised library code
+0071775d	__copysign				recognised library code
+00717c80	__aulldiv				recognised library code
+00717cf0	__aullrem				recognised library code
+00718900	__allshl				recognised library code
+007196ba	___add_12				recognised library code
+0071a26e	std_logic_error_1	std::logic_error	1		in the class's table
+0071a27b	std_logic_error_2	std::logic_error	2		in the class's table
+0071a2d5	std_logic_error_0	std::logic_error	0		in the class's table
+0071a38b	std_length_error_2	std::length_error	2		in the class's table
+0071a3a8	std_length_error_0	std::length_error	0		in the class's table
+0071a473	std_out_of_range_2	std::out_of_range	2		in the class's table
+0071a490	std_out_of_range_0	std::out_of_range	0		in the class's table
+0071b940	__strrev				recognised library code
