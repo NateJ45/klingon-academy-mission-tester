@@ -1,0 +1,7 @@
+# The normal order, to compare resten-first with: Petras, then back to Schroeder.
+safe on
+warp Petras
+wait 10
+warp Schroeder
+expect system Schroeder
+done

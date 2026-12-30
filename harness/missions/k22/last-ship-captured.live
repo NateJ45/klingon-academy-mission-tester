@@ -1,0 +1,12 @@
+# Capturing the last of Melkor's ships at Quwotlh should count the same as destroying it.
+safe on
+jump Quwotlh
+wait 3
+destroy IKM voyje
+wait 3
+destroy IKM Qinguq
+wait 3
+capture IKM tanu vop
+wait 1
+expect Objective3_eState 2
+done

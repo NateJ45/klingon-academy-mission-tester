@@ -109,8 +109,21 @@ fn run(command: &str, script: &Path, rest: &[&str]) -> Result<ExitCode, String> 
     }
     let mut game = ready()?;
     // Without a file of steps, the script just runs, which suits a build with a test in it.
-    if let Some(file) = rest.first() {
-        let steps = fs::read_to_string(file).map_err(|e| format!("cannot read {file}: {e}"))?;
+    let steps = match rest.first() {
+        Some(file) => {
+            Some(fs::read_to_string(file).map_err(|e| format!("cannot read {file}: {e}"))?)
+        }
+        None => None,
+    };
+    if let (Some(file), Some(commands)) = (rest.first(), &steps)
+        && file.ends_with(".live")
+    {
+        // The build has live control in it, which reads its commands from this file.
+        let lines = commands.lines().map(String::from).collect();
+        Rc::make_mut(&mut game.files).insert("ka-live.txt".into(), lines);
+        game.start();
+        game.pass(5000.0);
+    } else if let Some(steps) = steps {
         let lines = steps.lines().map(|l| l.split('#').next().unwrap_or(""));
         let acts: Result<Vec<explore::Act>, String> = lines
             .filter(|l| !l.trim().is_empty())
@@ -204,8 +217,19 @@ fn print(found: &explore::Findings) -> ExitCode {
     );
     let mut outcomes: Vec<_> = found.outcomes.iter().collect();
     outcomes.sort_by_key(|(o, (n, _))| (o.ended, std::cmp::Reverse(*n)));
+    let way_out = |r: &explore::Route| match &r.way_out {
+        None => format!("DEAD END: {} tries found no ending", explore::WAYS_TRIED),
+        Some(acts) if acts.is_empty() => "one more round through every system ends it".into(),
+        Some(acts) => {
+            let acts: Vec<String> = acts.iter().map(|a| a.to_string()).collect();
+            format!("this still ends it: {}", acts.join("; "))
+        }
+    };
     for (outcome, (n, r)) in &outcomes {
         println!("\n{n:5} x {}\n        {}", describe(outcome), route(r));
+        if !outcome.ended {
+            println!("        {}", way_out(r));
+        }
     }
     if !found.stuck.is_empty() {
         println!(
@@ -216,7 +240,12 @@ fn print(found: &explore::Findings) -> ExitCode {
     let mut stuck: Vec<_> = found.stuck.iter().collect();
     stuck.sort_by_key(|(_, (n, _))| std::cmp::Reverse(*n));
     for (outcome, (n, r)) in stuck {
-        println!("\n{n:5} x {}\n        {}", describe(outcome), route(r));
+        println!(
+            "\n{n:5} x {}\n        {}\n        {}",
+            describe(outcome),
+            route(r),
+            way_out(r)
+        );
     }
     if !found.problems.is_empty() {
         println!("\nProblems in the script:");

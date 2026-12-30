@@ -11,6 +11,7 @@ while ($true) {
     if ($null -eq $line) { if (Test-Path $done) { exit }; Start-Sleep -Milliseconds 100; continue }
     $part = $line -split ' ', 3
     if ($part.Count -lt 3 -or $part[0] -notmatch '^\d+$' -or -not $part[2].Trim()) { continue }
+    if ($part[2] -match 'LIVE (system|systems|ship|ships|value|values) ') { continue }   # those are for the live control window
     if ($null -eq $first) { $first = [long]$part[0] }
     $color = if ($part[2] -match 'BUG MARK|OBJECTIVE') { 'Yellow' }
              elseif ($part[2] -match '^SCRIPT DEBUG') { 'Green' }

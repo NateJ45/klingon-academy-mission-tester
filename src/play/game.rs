@@ -776,7 +776,8 @@ impl Game {
             "getsubstring" => {
                 let whole = text(0);
                 let from = (int(1).max(0) as usize).min(whole.len());
-                let end = (from + int(2).max(0) as usize).min(whole.len());
+                // the character at the end position is part of the answer
+                let end = (int(2) + 1).clamp(from as i32, whole.len() as i32) as usize;
                 whole.get(from..end).unwrap_or("").into()
             }
             "getlinefromfile" => {

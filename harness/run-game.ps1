@@ -7,7 +7,7 @@ param(
     [string]$Input_ = '',          # file with lines like "tap 0x1c", or "wait 2" (seconds), or "shot name"
     [int]$Seconds = 25,
     [string]$GameArgs = '-s',        # sound off
-    [string]$InputUntil = '',         # stop sending input once this text shows up in the game log
+    [string[]]$InputUntil = @(),       # stop sending input once one of these texts shows up in the game log
     [string[]]$Until = @(),            # stop early once one of these texts shows up in the game log
     [int]$Speed = 1,                   # how many times faster than normal the game's clock runs (1 to 16)
     [int]$IdleSeconds = 120            # refuse to start if the PC was used more recently than this

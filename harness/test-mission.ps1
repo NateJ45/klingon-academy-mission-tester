@@ -14,11 +14,14 @@ $root = Split-Path $PSScriptRoot
 if (-not (Test-Path "$root\game-data\settings.json")) { throw 'run setup.ps1 first' }
 $settings = Get-Content "$root\game-data\settings.json" -Raw | ConvertFrom-Json
 $game = $settings.game
-$steps = "$PSScriptRoot\missions\$Mission\$Test.txt"
-if (-not (Test-Path $steps)) { throw "there is no test $steps" }
+# a test is a .live file with one simple command per line, or a .txt file in the game's script language
+$steps = "$PSScriptRoot\missions\$Mission\$Test.live"
+$live = Test-Path $steps
+if (-not $live) { $steps = "$PSScriptRoot\missions\$Mission\$Test.txt" }
+if (-not (Test-Path $steps)) { throw "there is no test $Test for $Mission" }
 if (-not (Test-Path "$game\KA-TEST-COPY.txt")) { throw "$game is not marked as a test copy" }
 $out = "$root\target\runs\$Mission-$Test" + $(if ($Fixed) { '-fixed' })
-$fixes = @(if ($Fixed) { "-fixes=$Mission" })
+$fixes = @(if ($Fixed -or $Mission -eq 'k12') { "-fixes=$Mission" })   # mission 12 doesn't compile without its fix
 $build = "$out\build"
 if (Test-Path $out) { Remove-Item $out -Recurse -Force }
 New-Item -ItemType Directory $build | Out-Null
@@ -37,12 +40,18 @@ if ($LASTEXITCODE) { throw 'could not patch the menu script' }
 Copy-Item "$root\target\i686-pc-windows-msvc\release\dinput.dll" "$game\dinput.dll" -Force
 Copy-Item "$build\${Mission}x.int" "$game\SCRIPTS\$($Mission.ToUpper())X.INT" -Force
 Copy-Item "$build\main.int" "$game\SCRIPTS\MAIN.INT" -Force
-& "$PSScriptRoot\run-game.ps1" -Game $game -Out $out -Input_ "$PSScriptRoot\skip-movies.txt" -Seconds $Seconds -Speed $Speed -InputUntil 'KATEST' -Until 'KATEST DONE', 'Debrief menu' |
+if ($live) { Copy-Item $steps "$game\ka-live.txt" -Force } elseif (Test-Path "$game\ka-live.txt") { Remove-Item "$game\ka-live.txt" -Force }
+& "$PSScriptRoot\run-game.ps1" -Game $game -Out $out -Input_ "$PSScriptRoot\skip-movies.txt" -Seconds $Seconds -Speed $Speed -InputUntil 'KATEST', 'LIVE' -Until 'KATEST DONE', 'LIVE DONE', 'Debrief menu' |
     Where-Object { $_ -notmatch '^  window' }
 if (-not (Test-Path "$out\game.log")) { exit 3 }
 '--- steps'
-Select-String -Path "$out\game.log" -Pattern 'KATEST (warp|destroying|hailing|arrived|mission|DONE)|Mission Ends in' |
+Select-String -Path "$out\game.log" -Pattern 'KATEST (warp|destroying|hailing|arrived|mission|DONE)|LIVE (does|ok|FAILED|made|destroying|arrived|DONE)|Mission Ends in' |
     ForEach-Object { $_.Line -replace '^\d+ \S+ (SCRIPT DEBUG: )?', '  ' }
+if ($live) {
+    $log = Get-Content "$out\game.log"
+    if ($log -match 'LIVE FAILED') { 'the test failed'; exit 1 }
+    if ($log -match 'LIVE DONE') { 'the test passed'; exit 0 }
+}
 Push-Location $root
 try { cargo run -q -- check $out; $code = $LASTEXITCODE } finally { Pop-Location }
 exit $code

@@ -7,7 +7,7 @@ if (!out) { console.log('node build-plain.js <scripts folder> <out folder> [-fix
 const all = Array.from({ length: 25 }, (_, i) => 'k' + String(i + 1).padStart(2, '0'));
 const todo = (only.length ? only : all).map(m => m.toLowerCase());
 const run = (cmd, args, cwd) => new Promise(done => {
-  const p = spawn(cmd, args, { cwd, stdio: 'ignore', timeout: 60000 });
+  const p = spawn(cmd, args, { cwd, stdio: ['ignore', 'ignore', cmd === 'node' ? 'inherit' : 'ignore'], timeout: 60000 });
   p.on('error', () => done(1)); p.on('close', done);
 });
 async function build(name) {
@@ -17,7 +17,8 @@ async function build(name) {
   fs.mkdirSync(dir, { recursive: true });
   const target = path.join(dir, name + 'x.int');
   fs.rmSync(target, { force: true });
-  const patch = fixed && fs.existsSync(path.join(__dirname, '..', 'fixes', name + '.js'));
+  // mission 12 doesn't compile without its fix
+  const patch = (fixed || name === 'k12') && fs.existsSync(path.join(__dirname, '..', 'fixes', name + '.js'));
   await run('node', [path.join(__dirname, 'preprocess.js'), main, path.join(dir, 'plain.ssw'), '-D__DEBUG', ...(patch ? ['-fixes=' + name] : [])]);
   fs.copyFileSync(path.join(dir, 'plain.ssw'), path.join(dir, name + 'x.ssw'));
   await run(path.resolve(scripts, 'compile.exe'), [name + 'x.ssw'], dir);

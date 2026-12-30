@@ -194,6 +194,8 @@ pub fn perform(game: &mut Game, act: &Act) -> bool {
 
 /// Longer than any mission takes to notice that its work is done.
 const LONG_WAIT: f32 = 1500.0;
+/// How many ways to look for an ending when a run got none.
+pub const WAYS_TRIED: u64 = 12;
 
 /// Everything a player could do right now.
 fn choices(game: &Game) -> Vec<Act> {
@@ -313,11 +315,13 @@ fn play(from: &[Game], acts: &[Act], seed: u64) -> Game {
     game
 }
 
-#[derive(Clone)]
+#[derive(Clone, Default)]
 pub struct Route {
     /// The answers given on the way, the briefing's first. All first answers count as none.
     pub answers: Vec<usize>,
     pub acts: Vec<Act>,
+    /// When the run got no ending: what could still be done afterwards to get one.
+    pub way_out: Option<Vec<Act>>,
 }
 
 impl Route {
@@ -354,6 +358,47 @@ fn shorten(route: &mut Route, same: impl Fn(&[Act]) -> bool) {
 }
 
 /// Plays the runs with these numbers. The same numbers always give the same runs.
+/// Does random things, until the mission is over or the steps run out.
+fn roam(game: &mut Game, dice: &mut Game, steps: i32) -> Vec<Act> {
+    let mut acts = Vec::new();
+    while !game.over && (acts.len() as i32) < steps {
+        let options = choices(game);
+        let mut act = options[dice.random(options.len() as i32) as usize - 1].clone();
+        if dice.random(3) == 1 {
+            act = Wait([5, 30, 90, 300][dice.random(4) as usize - 1]);
+        }
+        perform(game, &act);
+        acts.push(act);
+    }
+    acts
+}
+
+/// Something the player can still do from here that ends the mission, if a few tries find one.
+/// Every try ends with a last round through all the systems, so an empty list means just that.
+fn way_out(game: &Game, seed: u64) -> Option<Vec<Act>> {
+    let ends = |acts: &[Act]| {
+        let mut game = game.clone();
+        for act in acts {
+            perform(&mut game, act);
+        }
+        play_on(&mut game);
+        game.ended
+    };
+    let mut dice = game.clone();
+    (0..WAYS_TRIED).find_map(|n| {
+        dice.set_seed(seed ^ (n << 32) ^ 0x0DD);
+        let acts = roam(&mut game.clone(), &mut dice, if n == 0 { 0 } else { 12 });
+        ends(&acts).then(|| {
+            let mut route = Route {
+                acts,
+                ..Route::default()
+            };
+            shorten(&mut route, ends);
+            route.acts
+        })
+    })
+}
+
 pub fn explore(from: &[Game], runs: std::ops::Range<u64>) -> Findings {
     let mut found = Findings::default();
     let plain = play(from, &[], 0);
@@ -374,18 +419,8 @@ pub fn explore(from: &[Game], runs: std::ops::Range<u64>) -> Findings {
                 perform(&mut game, act);
             }
         }
-        let steps = if heads_home { 0 } else { steps };
-        for _ in 0..steps {
-            let options = choices(&game);
-            let mut act = options[dice.random(options.len() as i32) as usize - 1].clone();
-            if dice.random(3) == 1 {
-                act = Wait([5, 30, 90, 300][dice.random(4) as usize - 1]);
-            }
-            if game.over {
-                break;
-            }
-            perform(&mut game, &act);
-            acts.push(act);
+        if !heads_home {
+            acts = roam(&mut game, &mut dice, steps);
         }
         found.runs += 1;
         // These count only as a check for getting stuck, because going back for what was missed
@@ -407,8 +442,9 @@ pub fn explore(from: &[Game], runs: std::ops::Range<u64>) -> Findings {
                 let entry = found.stuck.entry(key.clone());
                 entry.and_modify(|o| o.0 += 1).or_insert_with(|| {
                     let mut route = Route {
-                        answers: Vec::new(),
                         acts: acts.clone(),
+                        way_out: way_out(&game, seed),
+                        ..Route::default()
                     };
                     shorten(&mut route, |acts| same(&from_here(acts)));
                     route.note_answers(&from_here(&route.acts));
@@ -418,8 +454,8 @@ pub fn explore(from: &[Game], runs: std::ops::Range<u64>) -> Findings {
         }
         play_on(&mut game);
         let route = Route {
-            answers: Vec::new(),
             acts,
+            ..Route::default()
         };
         let key = outcome(&game);
         found
@@ -428,6 +464,9 @@ pub fn explore(from: &[Game], runs: std::ops::Range<u64>) -> Findings {
             .and_modify(|o| o.0 += 1)
             .or_insert_with(|| {
                 let mut route = route.clone();
+                if !key.ended {
+                    route.way_out = way_out(&game, seed);
+                }
                 shorten(&mut route, |acts| outcome(&play(from, acts, seed)) == key);
                 route.note_answers(&play(from, &route.acts, seed));
                 (1, route)
@@ -482,8 +521,12 @@ fn keep_shorter<K: Ord>(all: &mut BTreeMap<K, (u32, Route)>, key: K, n: u32, rou
             old.0 += n;
             let length = |r: &Route| r.acts.len() + r.answers.len();
             if length(&route) < length(&old.1) {
-                old.1 = route.clone();
+                old.1 = Route {
+                    way_out: old.1.way_out.take(),
+                    ..route.clone()
+                };
             }
+            old.1.way_out = old.1.way_out.take().or_else(|| route.way_out.clone());
         })
         .or_insert((n, route));
 }
