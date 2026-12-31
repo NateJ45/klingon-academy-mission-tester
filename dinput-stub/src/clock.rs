@@ -4,6 +4,9 @@
 //! functions. This points both at a clock of ours that runs `KA_TEST_SPEED` times as fast. It
 //! changes the running game only, and only when the program and both entries are as expected.
 //! Speeches, delays, warps and movies all follow this clock.
+//!
+//! Windows counts this time from when it started, so it is a large number on a PC that has been on
+//! for days. `KA_TEST_UPTIME` adds that many hours to it, to see whether the game minds.
 
 use std::ffi::c_void;
 use std::sync::Mutex;
@@ -14,6 +17,9 @@ const ENTRIES: [(usize, &[u8], &[u8]); 2] = [
     (0x0073_1210, b"winmm.dll\0", b"timeGetTime\0"),
 ];
 pub const FASTEST: u32 = 16;
+/// The script engine multiplies the time by 1000 in a 32-bit number and divides it again, so its
+/// clock goes back to zero each time this many microseconds have passed: every 71.6 minutes.
+const SCRIPT_WRAP: u64 = 1 << 32;
 
 #[link(name = "kernel32")]
 unsafe extern "system" {
@@ -43,6 +49,11 @@ impl Clock {
         self.ours_then = self.at(real);
         self.real_then = real;
         self.speed = speed;
+    }
+
+    /// Moves our time on by whole hours, as if Windows had been on for longer.
+    fn add_hours(&mut self, hours: u32) {
+        self.ours_then = self.ours_then.wrapping_add(hours.wrapping_mul(3_600_000));
     }
 }
 
@@ -112,10 +123,42 @@ pub fn set_speed(speed: u32) -> String {
     format!("CLOCK runs at {speed} times normal speed")
 }
 
-/// Reads `KA_TEST_SPEED`. Without it the clock is left alone.
+/// How far to move `now` on so the script engine's clock goes back to zero in `secs` seconds.
+fn until_wrap(now: u32, secs: u32) -> u32 {
+    let left = (SCRIPT_WRAP - u64::from(now) * 1000 % SCRIPT_WRAP).div_ceil(1000) as u32;
+    let want = secs * 1000;
+    if left >= want {
+        left - want
+    } else {
+        left + (SCRIPT_WRAP / 1000) as u32 - want
+    }
+}
+
+/// Reads `KA_TEST_SPEED`, `KA_TEST_UPTIME` (hours) and `KA_TEST_WRAP` (seconds until the script
+/// engine's clock goes back to zero). Without them the clock is left alone.
 pub fn install() -> Option<String> {
-    let speed = std::env::var("KA_TEST_SPEED").ok()?.parse().ok()?;
-    (speed > 1).then(|| set_speed(speed))
+    let number = |name| std::env::var(name).ok()?.parse::<u32>().ok();
+    let speed = number("KA_TEST_SPEED").unwrap_or(1);
+    let hours = number("KA_TEST_UPTIME").unwrap_or(0);
+    let wrap = number("KA_TEST_WRAP").unwrap_or(0).min(4000);
+    if speed <= 1 && hours == 0 && wrap == 0 {
+        return None;
+    }
+    let result = set_speed(speed);
+    let mut clocks = CLOCKS.lock().unwrap_or_else(|e| e.into_inner());
+    if (hours == 0 && wrap == 0) || clocks.is_empty() {
+        return Some(result);
+    }
+    clocks.iter_mut().for_each(|c| c.add_hours(hours));
+    if wrap > 0 {
+        for c in clocks.iter_mut() {
+            let on = until_wrap(c.at(read(c.real)), wrap);
+            c.ours_then = c.ours_then.wrapping_add(on);
+        }
+    }
+    Some(format!(
+        "{result}, {hours} hours added, script clock back to zero in {wrap} s (0: not moved)"
+    ))
 }
 
 #[cfg(test)]
@@ -146,6 +189,30 @@ mod tests {
             speed: 2,
         };
         assert_eq!(c.at(0), 10);
+    }
+
+    #[test]
+    fn the_script_clock_wraps_when_asked() {
+        let script = |ms: u32| ms.wrapping_mul(1000) / 1000;
+        for now in [0, 5_000, 4_290_000, 38_000_000, 400_000_000] {
+            let then = now + until_wrap(now, 90) + 90_000;
+            assert!(script(then - 2) > 4_290_000, "{now}");
+            assert!(script(then + 1) < 5, "{now}");
+        }
+    }
+
+    #[test]
+    fn hours_can_be_added() {
+        let mut c = Clock {
+            real: 0,
+            real_then: 1000,
+            ours_then: 1000,
+            speed: 1,
+        };
+        c.add_hours(100);
+        assert_eq!(c.at(1500), 360_001_500);
+        c.set_speed(2000, 2);
+        assert_eq!(c.at(2010), 360_002_020);
     }
 
     #[test]

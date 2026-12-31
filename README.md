@@ -43,6 +43,7 @@ powershell -ExecutionPolicy Bypass -File harness\test-mission.ps1 -Mission k04 -
 The game covers your main screen. It won't start if you used the PC in the last two minutes, and it closes the game if you touch the mouse or keyboard.
 
 - Add `-Speed 4` to run the game's clock four times as fast. A short test then takes about half a minute. **Voices still play at their normal speed,** so in a mission where a timer runs during a conversation, a fast run can turn out differently. Mission 4's normal route fails at speed 4 for that reason. Use it for a quick look, and repeat at normal speed before you call something a bug or a fix.
+- Add `-Fps 30` to hold the game to 30 frames per second, to check whether something depends on the frame rate. More in [docs/live-control.md](docs/live-control.md).
 - Add `-Fixed` to run the test with our fixes in the mission.
 
 | Test | What it checks | Original | Fixed |
@@ -51,6 +52,10 @@ The game covers your main screen. It won't start if you used the PC in the last 
 | `k04 hail-fleet-early` | Hailing Poktarl's fleet once before the distress call too | mission fails | passes |
 | `k04 ignore-distress-call` | Clearing Bernard and skipping Halsey | never ends | mission fails, as it should |
 | `k06 resten-first` | Going to Resten before anywhere else | stuck there for good | can leave |
+| `k06 engage-on-battle-power` | Pressing Engage with battle power on, after a fight | the ship stays where it is | no fix yet |
+| `k06 back-to-petras` | Leaving Petras for Janus right after the fight | passes | not needed |
+| `k06 cargo-arrives` | The whole route, until the cargo ship arrives | usually passes, your fleet has to win a battle first | not needed |
+| `k06 fleet-attacks-station` | Your fleet destroying the station without your help | usually passes, the battle has luck in it | not needed |
 | `k06 petras-first` | The normal order, to compare it with | can leave | not needed |
 | `k14 korrok-left-early` | Leaving the enemies at Korrok behind | never ends | mission fails, as it should |
 | `k22 last-ship-captured` | Capturing Melkor's last ship | doesn't count | counts |

@@ -1,0 +1,14 @@
+# Your fleet attacks the station at Regula while you do nothing. How long it takes shows how well the
+# computer flies and shoots, so compare it at different frame rates with -Fps.
+safe on
+jump Petras
+wait 3
+destroy enemies
+until obj01 2
+jump Janus
+wait 3
+warp Regula
+wait 5
+destroy enemies
+until obj03 2
+done
