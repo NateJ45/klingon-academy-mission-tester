@@ -28,6 +28,7 @@ variable Live_strUntilIs := "";
 variable Live_lMade := 0;
 variable Live_strGoal := "";
 variable Live_bWarp := FALSE;
+variable Live_bMap := FALSE;
 
 procedure Live_Get(variable strName) begin
    if (strName == "system") then return strCurrentSystem;
@@ -137,7 +138,9 @@ end
 procedure Live_Warp begin
    AICommandWith2Arg("LoadPowerMacro", hPlayerShip, 7);
    SetWarpName(hPlayerShip, Live_strGoal, -1);
-   AICommandWith5Arg("WarpToLocationInAnotherSystem", hPlayerShip, Live_strGoal, 3000000, 1000, 3000000);
+   // the map screen gives only the system, and the game picks the place
+   if (Live_bMap) then warpnow(hPlayerShip, Live_strGoal, -1);
+   else AICommandWith5Arg("WarpToLocationInAnotherSystem", hPlayerShip, Live_strGoal, 3000000, 1000, 3000000);
 end
 
 // Lines after "# live control" were sent while playing. A mission that starts later must not do them again.
@@ -175,12 +178,16 @@ procedure Live_Do(variable strLine) begin
       Live_bWarp := FALSE;
       MoveTo(hPlayerShip, strRest, -1);
    end
-   else if (strVerb == "warp") then begin
+   else if (strVerb == "warp") or (strVerb == "mapwarp") then begin
       Live_strGoal := strRest;
       Live_lGoal := 0;
       Live_bWarp := TRUE;
+      Live_bMap := (strVerb == "mapwarp");
       call Live_Warp;
    end
+   // like the button on the helm screen: goes with whatever power and throttle the ship has
+   else if (strVerb == "engage") then warpnow(hPlayerShip, strRest, -1);
+   else if (strVerb == "power") then AICommandWith2Arg("LoadPowerMacro", hPlayerShip, atoi(strRest) - 1);
    else if (strVerb == "wait") then Live_lWait := atoi(strRest);
    else if (strVerb == "ending") then Live_lEnding := atoi(strRest);
    else if (strVerb == "until") then begin

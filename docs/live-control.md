@@ -27,6 +27,9 @@ A saved spot is not a full save game. It doesn't bring back which ships were des
 |---|---|
 | `jump <system>` | Goes there at once. Ships that follow you stay behind. |
 | `warp <system>` | Warps the way a player does, so ships that follow you come along. Takes longer. |
+| `mapwarp <system>` | Warps the way the map screen does: only the system is given, and the game picks the place. |
+| `power <1 to 8>` | Chooses a power setting, numbered as in the Engineer menu: 1 is Battle Standard, 8 is Warp Out. |
+| `engage <system>` | Asks for a warp once, like the Engage button on the helm screen, with the power and throttle as they are. The other two warp commands give the warp engines power first. |
 | `destroy <ship>`, `destroy enemies` | Destroys one ship, or every enemy here. |
 | `capture <ship>` | Does what the game does when your marines take a ship. |
 | `wreck <ship>` | Turns it into a wreck. |
@@ -66,6 +69,18 @@ done
 ```
 
 Run it in the game with `harness\test-mission.ps1 -Mission k22 -Test last-ship-captured`. The test passes if every `expect`, `until` and `ending` is right. Add `-Fixed` to run it with the fixes from the `fixes` folder, and `-Speed 4` for a quick look. Repeat the test at normal speed before you trust the result, because voices don't speed up with the clock.
+
+## Try it at another frame rate, or with an older clock
+
+`test-mission.ps1` can change three things about the PC the game thinks it's on. Every run also prints the frame rate it really had, because the settings alone don't tell you.
+
+| Option | What it does |
+|---|---|
+| `-Fps 30` | Holds the game to 30 frames per second. Without it there is no limit from us, but the graphics wrapper or Windows may still set one. |
+| `-Uptime 100` | Pretends Windows has been on for 100 hours longer. |
+| `-Wrap 90` | Makes the script engine's clock go back to zero 90 seconds after the game starts. On a normal PC that happens every 71.6 minutes. |
+
+To check a mission for frame rate trouble, run the same test at `-Fps 30` and without a limit, and compare. Do each at least three times before you blame the frame rate: battles have luck in them.
 
 A conversation stops the game's clock until someone answers. An unattended test has nobody to answer, so do the check before the conversation starts.
 

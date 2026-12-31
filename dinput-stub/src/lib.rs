@@ -9,6 +9,7 @@
 //! move <dx> <dy>      press <button>    release <button>
 //! hotkey menu         hotkey fps        hotkey mark
 //! speed <1 to 16>
+//! fps <highest frame rate, 0 for no limit>
 //! ```
 //!
 //! With `KA_PLAY=1` it does the opposite: the real mouse and keyboard work as usual, and
@@ -20,6 +21,7 @@
 
 mod clock;
 mod crash;
+mod frames;
 mod gamelog;
 mod real;
 mod tools;
@@ -155,6 +157,7 @@ fn play(line: &str) {
     }
     match (verb, a, b) {
         ("speed", Some(n), _) => gamelog::note(&clock::set_speed(n.max(1) as u32)),
+        ("fps", Some(n), _) => gamelog::note(&frames::set_limit(n.max(0) as u32)),
         ("down", Some(c), _) => state().key(c as usize, true),
         ("up", Some(c), _) => state().key(c as usize, false),
         ("tap", Some(c), _) => {
@@ -451,6 +454,10 @@ fn start() {
             log(&result);
             gamelog::note(&result);
         }
+        let result = frames::install();
+        log(&result);
+        gamelog::note(&result);
+        frames::watch(log);
         follow_input();
         real::watch_hotkeys();
     });

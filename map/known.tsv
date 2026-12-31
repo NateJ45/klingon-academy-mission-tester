@@ -18,3 +18,6 @@
 00778C88	data	g_developerMenuMain	the first page: its name, then 16 lines of {function, name, page}
 009A50A0	data	g_keyCommands	table of key commands, 16 bytes each: function, name, flag
 009A5F04	data	g_keyListCount	how many key lists are stacked up
+009A6CD8	data	g_frameMilliseconds	how long the last frame took, in whole milliseconds
+00639290	function	isReadyToWarp	power, throttle and damage checks. Runs after the warp scene has started, and a no gives the player no reason
+00557990	function	warpToStoredTarget	what the script command warpnow ends in

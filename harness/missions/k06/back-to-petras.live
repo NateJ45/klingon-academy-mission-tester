@@ -1,0 +1,9 @@
+# Warps the way the map screen does: clears Petras and leaves for Janus at once. You must not end up back in Petras.
+safe on
+mapwarp Petras
+wait 3
+destroy enemies
+mapwarp Janus
+expect system Janus
+until obj02 2
+done

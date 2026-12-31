@@ -1,0 +1,18 @@
+# The proper route: clear Petras, meet the fleet at Janus, clear Regula. Then the cargo ship must arrive.
+safe on
+warp Petras
+expect system Petras
+wait 5
+destroy enemies
+until obj01 2
+warp Janus
+expect system Janus
+until obj02 2
+warp Regula
+expect system Regula
+wait 5
+destroy enemies
+until obj03 2
+until obj04 2
+until System04_CargoArrived 1
+done

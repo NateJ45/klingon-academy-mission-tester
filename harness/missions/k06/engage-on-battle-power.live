@@ -1,0 +1,13 @@
+# With battle power on, the warp engines get nothing. Engage should warp, or be refused with a reason.
+# The original game turns the ship, plays the warp scene and leaves you in Petras.
+safe on
+warp Petras
+wait 5
+destroy enemies
+until obj01 2
+power 1
+wait 5
+engage Janus
+wait 30
+expect system Janus
+done

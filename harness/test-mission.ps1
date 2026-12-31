@@ -7,6 +7,9 @@ param(
     [Parameter(Mandatory)][string]$Test,
     [switch]$Fixed,
     [int]$Speed = 1,
+    [int]$Uptime = 0,                  # pretends Windows has been on for this many hours longer
+    [int]$Wrap = 0,                    # makes the script engine's clock go back to zero this many seconds after the game starts
+    [int]$Fps = 0,                     # holds the game to this many frames per second once the movies are over; 0 is no limit
     [int]$Seconds = 420
 )
 $ErrorActionPreference = 'Stop'
@@ -41,10 +44,14 @@ Copy-Item "$root\target\i686-pc-windows-msvc\release\dinput.dll" "$game\dinput.d
 Copy-Item "$build\${Mission}x.int" "$game\SCRIPTS\$($Mission.ToUpper())X.INT" -Force
 Copy-Item "$build\main.int" "$game\SCRIPTS\MAIN.INT" -Force
 if ($live) { [IO.File]::WriteAllText("$game\ka-live.txt", ((Get-Content $steps) -join "`n") + "`n") } elseif (Test-Path "$game\ka-live.txt") { Remove-Item "$game\ka-live.txt" -Force }
-& "$PSScriptRoot\run-game.ps1" -Game $game -Out $out -Input_ "$PSScriptRoot\skip-movies.txt" -Seconds $Seconds -Speed $Speed -InputUntil 'KATEST', 'LIVE' -Until 'KATEST DONE', 'LIVE DONE', 'Debrief menu' |
+$env:KA_TEST_UPTIME = $Uptime
+$env:KA_TEST_WRAP = $Wrap
+& "$PSScriptRoot\run-game.ps1" -Game $game -Out $out -Input_ "$PSScriptRoot\skip-movies.txt" -Seconds $Seconds -Speed $Speed -Fps $Fps -InputUntil 'KATEST', 'LIVE' -Until 'KATEST DONE', 'LIVE DONE', 'Debrief menu' |
     Where-Object { $_ -notmatch '^  window' }
 if (-not (Test-Path "$out\game.log")) { exit 3 }
 if ($Speed -gt 1) { "note: at speed $Speed the voices lag behind the clock, so repeat this at normal speed before you trust it" }
+$rates = @(Select-String -Path "$out\dinput.log" -Pattern 'FRAMES (\d+) per second, (\d+) to (\d+) ms' | ForEach-Object { [int]$_.Matches[0].Groups[1].Value } | Sort-Object)
+if ($rates) { "frames per second: usually $($rates[[int][Math]::Floor($rates.Count / 2)]), lowest $($rates[0]), highest $($rates[-1])" }
 '--- steps'
 Select-String -Path "$out\game.log" -Pattern 'KATEST (warp|destroying|hailing|arrived|mission|DONE)|LIVE (does|ok|FAILED|made|destroying|arrived|DONE)|Mission Ends in' |
     ForEach-Object { $_.Line -replace '^\d+ \S+ (SCRIPT DEBUG: )?', '  ' }

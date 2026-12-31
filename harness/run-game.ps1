@@ -10,6 +10,7 @@ param(
     [string[]]$InputUntil = @(),       # stop sending input once one of these texts shows up in the game log
     [string[]]$Until = @(),            # stop early once one of these texts shows up in the game log
     [int]$Speed = 1,                   # how many times faster than normal the game's clock runs (1 to 16)
+    [int]$Fps = 0,                     # holds the game to this many frames per second once the input script is done; 0 is no limit
     [int]$IdleSeconds = 120            # refuse to start if the PC was used more recently than this
 )
 $ErrorActionPreference = 'Stop'
@@ -73,6 +74,8 @@ try {
             else { [IO.File]::AppendAllText($feed, "$line`n") }
         }
     }
+    # Not from the start: at a low frame rate the game misses the key presses that skip its movies.
+    if ($Fps) { [IO.File]::AppendAllText($feed, "fps $Fps`n") }
     while (((Get-Date) - $start).TotalSeconds -lt $Seconds) {
         $p.Refresh(); if ($p.HasExited) { break }
         # Our input never reaches Windows, so any new input here is a person who wants the PC back.
