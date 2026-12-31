@@ -1,4 +1,4 @@
-# Has Ghidra read ka.exe from the TEST COPY, names what is known, and writes map\functions.tsv. Run setup.ps1 first.
+# Has Ghidra read ka.exe from the TEST COPY, names what is known, and writes map\functions.tsv and map\ranges.tsv. Run setup.ps1 first.
 #   powershell -ExecutionPolicy Bypass -File map\build-map.ps1 -Ghidra C:\Tools\ghidra\ghidra_12.2_PUBLIC -Projects C:\ghidra-projects
 # The first run reads the whole program, which takes a minute or two. Later runs only do the naming.
 # The Ghidra project holds game code, so keep it out of this repo and don't share it.
@@ -21,7 +21,7 @@ $what = if (Test-Path "$Projects\klingon-academy.gpr") { '-process', 'ka.exe', '
 $log = "$Projects\map.log"
 if (Test-Path $log) { Remove-Item $log }
 & $run $Projects klingon-academy @what -scriptPath $PSScriptRoot -postScript NameEverything.java `
-    "$PSScriptRoot\commands.tsv" "$PSScriptRoot\known.tsv" "$PSScriptRoot\functions.tsv" -log $log | Out-Null
+    "$PSScriptRoot\commands.tsv" "$PSScriptRoot\known.tsv" "$PSScriptRoot\functions.tsv" "$PSScriptRoot\ranges.tsv" -log $log | Out-Null
 $result = Select-String -Path $log -Pattern 'MAP functions=.*' | Select-Object -Last 1
 if (-not $result) { throw "Ghidra did not finish the naming. See $log" }
 $result.Matches[0].Value

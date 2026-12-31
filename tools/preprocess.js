@@ -1,6 +1,7 @@
-// node preprocess.js <main .ssl> <out.ssw> [-DNAME ...] : small C preprocessor for mission source. -D__DEBUG keeps the log lines.
+// node preprocess.js <main .ssl> <out.ssw> [-DNAME ...] : small C preprocessor for mission source. -D__DEBUG keeps the log lines. -fixes=k04 puts in the fixes from fixes/k04.js.
 const fs=require('fs'),path=require('path');const [,,main,out,...fl]=process.argv;const M=new Map();
-for(const f of fl){const [k,v='1']=f.slice(2).split('=');M.set(k,{b:v})}
+const F=require('./fixes.js');let fixes=[];
+for(const f of fl){if(f.startsWith('-fixes=')){fixes=F.load(f.slice(7));continue}const [k,v='1']=f.slice(2).split('=');M.set(k,{b:v})}
 const res=[];const warn=new Set();
 const TK=/"(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|[A-Za-z_]\w*|\d[\w.]*|\s+|##|[^\s\w]/g;const tok=s=>s.match(TK)||[];
 function strip(t){return t.replace(/"(?:\\.|[^"\\\n])*"|\/\*[\s\S]*?\*\/|\/\/[^\n]*/g,m=>m[0]==='"'?m:m.startsWith('/*')?' '+'\n'.repeat((m.match(/\n/g)||[]).length):'')}
@@ -18,7 +19,7 @@ function find1(d,f){let p=d;for(const s of f.replace(/\\/g,'/').split('/')){if(s
 let pend='';function flush(){if(pend){res.push(exp(pend));pend=''}}
 const bal=s=>{let d=0;for(const x of tok(s)){if(x==='(')d++;else if(x===')')d--}return d};
 function run(f){stackDirs.push(path.dirname(f));try{run1(f)}finally{stackDirs.pop()}}
-function run1(f){const L=strip(fs.readFileSync(f,'latin1').replace(/\r/g,'').replace(/\\[ \t]*\n/g,' ')).split('\n');const st=[];const on=()=>st.every(z=>z.a);
+function run1(f){const L=strip(F.applyTo(path.basename(f),fs.readFileSync(f,'latin1'),fixes).replace(/\r/g,'').replace(/\\[ \t]*\n/g,' ')).split('\n');const st=[];const on=()=>st.every(z=>z.a);
  let ln=0;for(const l of L){ln++;M.set("__FILE__",{b:JSON.stringify(path.basename(f))});M.set("__LINE__",{b:String(ln)});const m=l.match(/^\s*#\s*(\w+)\s*(.*?)\s*$/);if(m){const [,d,r]=m;
   if(d==='ifdef'||d==='ifndef'||d==='if'){const v=on()&&(d==='if'?cond(r):M.has(r.split(/\s/)[0])===(d==='ifdef'));st.push({a:v,t:v,p:on()});continue}
   if(d==='elif'){const s=st.at(-1);s.a=false;const ok=st.slice(0,-1).every(z=>z.a);s.a=ok&&!s.t&&cond(r);s.t=s.t||s.a;continue}

@@ -1,6 +1,7 @@
 // node build-debug.js <scripts folder> <out folder> [k01 k16 ...] : builds the debug version of the missions
-// Each one keeps its debug lines, and also logs every change to an objective.
+// Each one keeps its debug lines, logs every change to an objective, and can be steered while it runs (live.js).
 const fs = require('fs'), path = require('path'), { spawn } = require('child_process');
+const { logEnding } = require('./hook.js'), { addLive } = require('./live.js');
 const [, , scripts, out, ...only] = process.argv;
 const all = Array.from({ length: 25 }, (_, i) => 'k' + String(i + 1).padStart(2, '0'));
 const todo = (only.length ? only : all).map(m => m.toLowerCase());
@@ -43,9 +44,10 @@ function split(text) {
 async function build(m) {
   const dir = path.join(out, 'build', m), src = path.join(dir, m + 'x.ssw');
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-  const [bad, why] = await run('node', [path.join(__dirname, '..', 'tools', 'preprocess.js'), path.join(scripts, m, m + '.ssl'), src, '-D__DEBUG']);
+  const [bad, why] = await run('node', [path.join(__dirname, '..', 'tools', 'preprocess.js'), path.join(scripts, m, m + '.ssl'), src, '-D__DEBUG', ...(m === 'k12' ? ['-fixes=k12'] : [])]);
   if (bad) return `${m}: could not read the source. ${why.split('\n').find(l => /Error/.test(l)) || ''}`;
-  fs.writeFileSync(src, logObjectives(fs.readFileSync(src, 'latin1')), 'latin1');
+  const source = fs.readFileSync(src, 'latin1').replace(/\r\n/g, '\n');
+  fs.writeFileSync(src, addLive(logEnding(logObjectives(source), 'LIVE')).replace(/\n/g, '\r\n'), 'latin1');
   const [, text] = await run(path.join(scripts, 'compile.exe'), [m + 'x.ssw'], dir);
   const made = path.join(dir, m + 'x.int');
   if (!fs.existsSync(made)) return `${m}: did not build. ${text.split('\n').find(l => /error!/i.test(l))?.trim() || ''}`;

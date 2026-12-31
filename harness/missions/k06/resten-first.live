@@ -1,0 +1,7 @@
+# Going to Resten before anywhere else should not trap the player there.
+safe on
+warp Resten
+wait 10
+warp Petras
+expect system Petras
+done

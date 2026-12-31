@@ -7,10 +7,11 @@ What the parts of `ka.exe` 1.0.2 do, so an odd line in the log or a crash addres
 | `commands.tsv` | Every mission script command: its number in a compiled script, how many arguments it takes, whether it gives a value, and its function in the game. |
 | `known.tsv` | Functions and memory locations worked out by hand. **Add yours here.** |
 | `functions.tsv` | Every function with a known name, class or source file, and how it's known. Made by the script, so don't edit it. |
+| `ranges.tsv` | Where each function starts and ends, for looking up a crash address. Also made by the script. |
 
 So far, out of about 8,600 functions:
 
-- **511 script commands** have a number, and 498 of those lead to a function in the game. The other 13 were left out of the released game. Every command that 24 of the campaign missions use is in the table.
+- **511 script commands** have a number, and 498 of those lead to a function in the game. The other 13 were left out of the released game. Every command that the 25 campaign missions use is in the table.
 - **463 classes** have been found, with 1,108 functions that belong to them.
 - 65 functions have a guessed name, and 38 more mention their source file.
 - About 6,800 functions are still unknown.
@@ -30,7 +31,7 @@ Names from the script compiler are in small letters, because that's how the comp
 
 ## Look something up
 
-A crash report gives an address. Find the last entry in `functions.tsv` at or before it, and that's probably the function. It's only a hint, because functions without a name aren't in the list. For certainty, press G in Ghidra and type the address.
+A crash report looks the address up by itself, and says which function it's in when the map knows it. By hand: find the last entry in `functions.tsv` at or before the address. To be certain, press G in Ghidra and type it.
 
 ## Build it yourself
 

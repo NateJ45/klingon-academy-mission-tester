@@ -1,5 +1,5 @@
 // Names what is known in ka.exe 1.0.2, then writes a list of every named function.
-// Script arguments: <commands.tsv> <known.tsv> <functions.tsv to write>
+// Script arguments: <commands.tsv> <known.tsv> <functions.tsv to write> <ranges.tsv to write>
 //@category Klingon Academy
 import ghidra.app.cmd.disassemble.DisassembleCommand;
 import ghidra.app.script.GhidraScript;
@@ -163,7 +163,10 @@ public class NameEverything extends GhidraScript {
         List<String> out = new ArrayList<>();
         out.add("# Every function in ka.exe 1.0.2 that has a name or a known class or source file. Made by NameEverything.java.");
         out.add("# address\tname\tclass\tplace in the class's table\tsource file\thow it is known");
+        List<String> ranges = new ArrayList<>();
+        ranges.add("# Where every function in ka.exe 1.0.2 starts, and its last byte. Made by NameEverything.java.");
         for (Function f : currentProgram.getFunctionManager().getFunctions(true)) {
+            if (!f.isExternal()) ranges.add(f.getEntryPoint() + "\t" + f.getBody().getRangeContaining(f.getEntryPoint()).getMaxAddress());
             // the compiler's clean-up code for errors is not a function of its own
             if (f.getName().startsWith("Unwind@") || f.getName().startsWith("Catch@") || f.isExternal()) continue;
             total++;
@@ -179,6 +182,7 @@ public class NameEverything extends GhidraScript {
             if (!how.isEmpty()) out.add(a + "\t" + (named ? f.getName() : "") + "\t" + owner + "\t" + file + "\t" + how);
         }
         Files.write(Path.of(args[2]), out);
+        Files.write(Path.of(args[3]), ranges);
         printf("MAP functions=%d commands=%d known=%d fromText=%d library=%d inClass=%d classes=%d sourceFiles=%d missed=%d%n",
             total, commands, known, fromText, library, inClass, classes.size(), new HashSet<>(files.values()).size(), missed);
     }

@@ -1,0 +1,25 @@
+# Tries every live command once, to check the tools themselves.
+safe on
+wait 2
+values
+spawn enemy KDNC IKS pumwI'
+wait 1
+near Extra 1
+wait 1
+hail Extra 1
+wait 2
+wreck Extra 1
+wait 3
+spawn friend KDNC IKS pumwI'
+wait 1
+look
+set Mission_FreightersKilled 1
+expect Mission_FreightersKilled 1
+objective 2 OBJ01
+speed 4
+jump Korrok
+expect system Korrok
+speed 1
+wait 5
+look
+done

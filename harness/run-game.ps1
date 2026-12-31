@@ -7,7 +7,9 @@ param(
     [string]$Input_ = '',          # file with lines like "tap 0x1c", or "wait 2" (seconds), or "shot name"
     [int]$Seconds = 25,
     [string]$GameArgs = '-s',        # sound off
-    [string]$Until = '',               # stop early once this text shows up in the game log
+    [string[]]$InputUntil = @(),       # stop sending input once one of these texts shows up in the game log
+    [string[]]$Until = @(),            # stop early once one of these texts shows up in the game log
+    [int]$Speed = 1,                   # how many times faster than normal the game's clock runs (1 to 16)
     [int]$IdleSeconds = 120            # refuse to start if the PC was used more recently than this
 )
 $ErrorActionPreference = 'Stop'
@@ -56,7 +58,7 @@ $idle = [KaWin]::Idle()
 if ($idle -lt $IdleSeconds) { "PC in use (last input $idle s ago), not starting"; exit 3 }
 $env:KA_TEST_DEBUG = "$Out\game.log"; Remove-Item $env:KA_TEST_DEBUG -ErrorAction SilentlyContinue
 $env:KA_TEST_CRASH = "$Out\crash.txt"; Remove-Item $env:KA_TEST_CRASH -ErrorAction SilentlyContinue
-$env:KA_TEST_LOG = $log; $env:KA_TEST_INPUT = $feed
+$env:KA_TEST_SPEED = $Speed; $env:KA_TEST_LOG = $log; $env:KA_TEST_INPUT = $feed
 $start = Get-Date
 $p = Start-Process "$Game\ka.exe" -ArgumentList $GameArgs -WorkingDirectory $Game -PassThru
 "pid $($p.Id)"
@@ -64,6 +66,7 @@ try {
     if ($Input_) {
         foreach ($line in Get-Content $Input_) {
             $p.Refresh(); if ($p.HasExited) { break }
+            if ($InputUntil -and (Test-Path $env:KA_TEST_DEBUG) -and (Select-String -Path $env:KA_TEST_DEBUG -SimpleMatch $InputUntil -List)) { break }
             if ($line -match '^\s*(#|$)') { continue }
             if ($line -match '^wait\s+([\d.]+)') { Start-Sleep -Milliseconds ([double]$Matches[1] * 1000) }
             elseif ($line -match '^shot\s+(\S+)') { "$([int]((Get-Date)-$start).TotalSeconds)s $line"; Save-Shot $Matches[1] }
@@ -74,7 +77,10 @@ try {
         $p.Refresh(); if ($p.HasExited) { break }
         # Our input never reaches Windows, so any new input here is a person who wants the PC back.
         if ([KaWin]::Idle() -lt 3) { 'someone is using the PC, stopping'; break }
-        if ($Until -and (Test-Path $env:KA_TEST_DEBUG) -and (Select-String -Path $env:KA_TEST_DEBUG -SimpleMatch $Until -Quiet)) { "saw '$Until'"; break }
+        if ($Until -and (Test-Path $env:KA_TEST_DEBUG)) {
+            $seen = Select-String -Path $env:KA_TEST_DEBUG -SimpleMatch $Until -List
+            if ($seen) { "saw '$($seen.Pattern)'"; break }
+        }
         Start-Sleep -Milliseconds 1000
     }
     $p.Refresh()

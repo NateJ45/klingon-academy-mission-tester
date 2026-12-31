@@ -1,0 +1,18 @@
+# Leaving Korrok after the meeting, but before the enemies there are destroyed, should still lead to an ending.
+safe on
+warp Chaj Daq
+wait 20
+destroy enemies
+until obj08 2
+until obj01 2
+warp Gorth'nar
+wait 3
+near IKC Van'a'
+until obj02 2
+warp Korrok
+until obj03 2
+values
+warp Qitlh VaS
+until obj04 1
+ending 120
+done
