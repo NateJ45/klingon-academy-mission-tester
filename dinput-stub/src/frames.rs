@@ -82,7 +82,46 @@ unsafe extern "C" fn on_frame() -> usize {
     *last = Some(hold(*last, LIMIT.load(Ordering::Relaxed)));
     drop(last);
     let real: unsafe extern "C" fn() -> usize = unsafe { std::mem::transmute(TARGET) };
-    unsafe { real() }
+    let ship = unsafe { real() };
+    if let Some(at) = position(ship) {
+        let mut flight = FLIGHT.lock().unwrap_or_else(|e| e.into_inner());
+        if flight.worth_noting(at) {
+            crate::gamelog::note(&format!("AT {:.0} {:.0} {:.0}", at[0], at[1], at[2]));
+        }
+    }
+    ship
+}
+
+static FLIGHT: Mutex<Flight> = Mutex::new(Flight { last: None });
+
+/// Where the player's ship was last noted. Only a ship at warp gets far enough to be noted often.
+struct Flight {
+    last: Option<([f32; 3], Instant)>,
+}
+impl Flight {
+    fn worth_noting(&mut self, at: [f32; 3]) -> bool {
+        let now = Instant::now();
+        if let Some((from, then)) = self.last {
+            let far = at.iter().zip(from).any(|(a, b)| (a - b).abs() > 1_000.0);
+            if !far || now - then < Duration::from_millis(250) {
+                return false;
+            }
+        }
+        self.last = Some((at, now));
+        true
+    }
+}
+
+/// The position of the ship the main loop's call returned.
+fn position(ship: usize) -> Option<[f32; 3]> {
+    if ship == 0 || unsafe { IsBadReadPtr(ship + 0x104, 4) } != 0 {
+        return None;
+    }
+    let body = unsafe { ((ship + 0x104) as *const usize).read() };
+    if body == 0 || unsafe { IsBadReadPtr(body + 0xDC, 12) } != 0 {
+        return None;
+    }
+    Some(unsafe { ((body + 0xDC) as *const [f32; 3]).read() })
 }
 
 /// The five bytes of a call at `from` to `to`.
