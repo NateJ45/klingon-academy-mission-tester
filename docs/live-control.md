@@ -30,6 +30,8 @@ A saved spot is not a full save game. It doesn't bring back which ships were des
 | `mapwarp <system>` | Warps the way the map screen does: only the system is given, and the game picks the place. |
 | `power <1 to 8>` | Chooses a power setting, numbered as in the Engineer menu: 1 is Battle Standard, 8 is Warp Out. |
 | `engage <system>` | Asks for a warp once, like the Engage button on the helm screen, with the power and throttle as they are. The other two warp commands give the warp engines power first. |
+| `flyto <system> <x> <y> <z>` | Warps to an exact spot in another system, like the number menu does. The system name has to be one word. |
+| `hop <x> <y> <z>` | Warps to an exact spot in this system. |
 | `destroy <ship>`, `destroy enemies` | Destroys one ship, or every enemy here. |
 | `capture <ship>` | Does what the game does when your marines take a ship. |
 | `wreck <ship>` | Turns it into a wreck. |
@@ -40,6 +42,8 @@ A saved spot is not a full save game. It doesn't bring back which ships were des
 | `objective <state> <name>` | Changes how an objective is shown: 0 not decided, 2 passed, 5 failed. The mission often keeps its own value too, so you may need `set` as well. |
 | `safe on`, `safe off` | Makes your ship invulnerable, or not. |
 | `speed <1 to 8>` | Speeds up the game. 1 is normal. Voices don't speed up. |
+| `slow <1 to 8>` | Slows the game down, so each frame covers less game time. `slow 4` at 60 frames per second takes steps about as small as 240 frames per second does. |
+| `notimelimit` | Turns off the mission's time limit. |
 | `values`, `look` | Lists the mission's values, or the ships here, in the log. |
 | `wait <seconds>` | Waits, in game time. |
 | `expect <value> <what it should be>` | Checks a value. `expect system Korrok` checks where you are. |
@@ -81,6 +85,19 @@ Run it in the game with `harness\test-mission.ps1 -Mission k22 -Test last-ship-c
 | `-Wrap 90` | Makes the script engine's clock go back to zero 90 seconds after the game starts. On a normal PC that happens every 71.6 minutes. |
 
 To check a mission for frame rate trouble, run the same test at `-Fps 30` and without a limit, and compare. Do each at least three times before you blame the frame rate: battles have luck in them.
+
+### Warps that never end at small time steps
+
+In December 2026 a player at about 245 frames per second flew mission 6 and entered Janus, but the warp never ended. We haven't reproduced that exact flight. We did get a warp inside Janus to stop dead, by making the time steps as small as theirs with `slow 4` at 60 frames per second:
+
+| Clock | Warp from 14020397 545376 8559800 to 13454712 -20309 8559800 |
+|---|---|
+| Normal, about 20 ms of game time per frame | Finished, 2 of 2, in about 8 seconds. Four other short warps nearby finished too |
+| `slow 4`, about 5 ms | Didn't finish, 2 of 2, where about 33 seconds should have been enough. One was given 47 seconds. The other had more than two minutes, and stopped dead about 47,700 units short |
+
+Both warps finished within six seconds once the clock went back to normal. We haven't measured step sizes in between. This was done with a slowed clock, not at a real 245 frames per second. To repeat it, start the `hop` and give `slow 4` as soon as the log says "OK to warp out". The log has an `AT x y z` line whenever your ship has moved more than 1,000 units, up to four times a second, and "AFTERWARPIN" when a warp ends.
+
+In debug mode the log also has a `KEY` line for each number key you press while the game is in front, so a menu choice can be repeated later.
 
 A conversation stops the game's clock until someone answers. An unattended test has nobody to answer, so do the check before the conversation starts.
 

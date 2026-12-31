@@ -188,6 +188,13 @@ procedure Live_Do(variable strLine) begin
    // like the button on the helm screen: goes with whatever power and throttle the ship has
    else if (strVerb == "engage") then warpnow(hPlayerShip, strRest, -1);
    else if (strVerb == "power") then AICommandWith2Arg("LoadPowerMacro", hPlayerShip, atoi(strRest) - 1);
+   // the exact spot the number menu picks, for a system name of one word: flyto Janus 14020397 545376 8559800
+   else if (strVerb == "flyto") then
+      AICommandWith5Arg("WarpToLocationInAnotherSystem", hPlayerShip, strFirst, atoi(GetNthWordInString(strLine, 2)), atoi(GetNthWordInString(strLine, 3)), atoi(GetNthWordInString(strLine, 4)));
+   // a warp inside this system: hop 13454712 -20309 8559800
+   else if (strVerb == "hop") then
+      AICommandWith4Arg("WarpToLocationInSameSystem", hPlayerShip, atoi(strFirst), atoi(GetNthWordInString(strLine, 2)), atoi(GetNthWordInString(strLine, 3)));
+   else if (strVerb == "notimelimit") then CloseMissionDeadline;
    else if (strVerb == "wait") then Live_lWait := atoi(strRest);
    else if (strVerb == "ending") then Live_lEnding := atoi(strRest);
    else if (strVerb == "until") then begin
@@ -210,6 +217,8 @@ procedure Live_Do(variable strLine) begin
    else if (strVerb == "values") then call Live_Values;
    else if (strVerb == "look") then call Live_Look;
    else if (strVerb == "speed") then SetGameSpeed(1.2 * atoi(strRest));
+   // slows the clock, so each frame covers less game time, as at a high frame rate: slow 4 at 60 frames is like 240
+   else if (strVerb == "slow") then SetGameSpeed(1.2 / atoi(strRest));
    else if (strVerb == "safe") then ShipSetInvulnerable(hPlayerShip, strRest != "off");
    else if (strVerb == "spawn") then call Live_Spawn(strFirst, strMore);
    else if (strLine == "destroy enemies") then call Live_DestroyEnemies;

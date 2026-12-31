@@ -25,6 +25,11 @@ const CTRL: i32 = 0x11;
 /// Ctrl with F10, F11 and F12.
 const HOTKEYS: [(i32, &str); 3] = [(0x79, "menu"), (0x7A, "fps"), (0x7B, "mark")];
 
+/// The number keys, on the top row and on the number pad. The game's orders are given with these.
+fn number_keys() -> impl Iterator<Item = (i32, i32)> {
+    (0..10).flat_map(|n| [(0x30 + n, n), (0x60 + n, n)])
+}
+
 pub fn wanted() -> bool {
     std::env::var("KA_PLAY").is_ok_and(|v| v == "1")
 }
@@ -33,6 +38,7 @@ pub fn watch_hotkeys() {
     let play = wanted();
     std::thread::spawn(move || {
         let mut down = [false; 3];
+        let mut numbers = [false; 20];
         loop {
             std::thread::sleep(Duration::from_millis(30));
             tools::keep_menu_keys();
@@ -45,7 +51,17 @@ pub fn watch_hotkeys() {
             let held = |key| unsafe { GetAsyncKeyState(key) } < 0;
             let mut owner = 0;
             unsafe { GetWindowThreadProcessId(GetForegroundWindow(), &mut owner) };
-            let ours = owner == unsafe { GetCurrentProcessId() } && held(CTRL);
+            let in_front = owner == unsafe { GetCurrentProcessId() };
+            // The lowest bit says the key went down since the last look, so quick taps count too.
+            // Asking also clears it, so ask even when another program is in front.
+            for (i, (key, number)) in number_keys().enumerate() {
+                let state = unsafe { GetAsyncKeyState(key) };
+                if in_front && !numbers[i] && (state < 0 || state & 1 != 0) {
+                    gamelog::note(&format!("KEY {number}"));
+                }
+                numbers[i] = state < 0;
+            }
+            let ours = in_front && held(CTRL);
             for (i, (key, name)) in HOTKEYS.iter().enumerate() {
                 let now = ours && held(*key);
                 if now && !down[i] {
